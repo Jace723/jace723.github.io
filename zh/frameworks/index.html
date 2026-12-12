@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>框架 | 沈俊圭 — AI营销、稳定币与ESG战略模型</title>
+<meta name="description" content="沈俊圭提出的战略框架汇总：赢家通吃框架（WTA）与3C-AI、VRIO-D、STQP、E-E-A-T-C，稳定币信任向量，ESG的A²C²与答案洗白的定义与用法。">
+<meta name="author" content="Jace Shim (심준규)">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jaceshim.com/zh/frameworks/">
+<link rel="alternate" hreflang="ko" href="https://jaceshim.com/frameworks/ko.html">
+<link rel="alternate" hreflang="en" href="https://jaceshim.com/frameworks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jaceshim.com/zh/frameworks/">
+<link rel="alternate" hreflang="x-default" href="https://jaceshim.com/frameworks/ko.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jace Shim · 심준규">
+<meta property="og:title" content="框架 | 沈俊圭 — AI营销、稳定币与ESG战略模型">
+<meta property="og:description" content="沈俊圭提出的战略框架汇总：赢家通吃框架（WTA）与3C-AI、VRIO-D、STQP、E-E-A-T-C，稳定币信任向量，ESG的A²C²与答案洗白的定义与用法。">
+<meta property="og:url" content="https://jaceshim.com/zh/frameworks/">
+<meta property="og:image" content="https://jaceshim.com/jace-shim.jpg">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<style>
+.fw-lead{max-width:66ch;font-size:1.06rem;line-height:1.85;color:var(--ink-2)}
+.fw-feature{display:grid;gap:.35rem;margin-top:1.1rem;padding:1.4rem 1.5rem;text-decoration:none;color:inherit;background:linear-gradient(160deg,var(--paper-tint) 0%,#fbfdff 100%);border:1px solid #e2eaf3;border-left:3px solid var(--accent);border-radius:10px;box-shadow:var(--shadow-soft);transition:border-color .2s var(--ease),box-shadow .25s var(--ease)}
+.fw-feature:hover{border-color:#cfe2f0;box-shadow:0 2px 2px rgba(15,23,42,.03),0 22px 36px -30px rgba(15,23,42,.45)}
+.fw-feature .badge{margin:0 0 .2rem;justify-self:start}
+.fw-feature h3{margin:0;font-size:clamp(1.15rem,2vw,1.35rem);letter-spacing:-.03em}
+.fw-feature .en{display:block;margin-top:.15rem;font-size:.8rem;font-weight:500;color:var(--muted-2);letter-spacing:0}
+.fw-feature p{margin:.45rem 0 0;font-size:.95rem;line-height:1.78;color:var(--ink-2)}
+.fw-feature .go{margin-top:.7rem;font-size:.86rem;font-weight:600;color:var(--accent)}
+.fw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.8rem}
+.fw-grid a{display:block;padding:1rem 1.15rem 1.1rem;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--rule-soft);border-top:3px solid var(--accent);border-radius:8px;box-shadow:0 1px 1px rgba(15,23,42,.02),0 16px 30px -30px rgba(15,23,42,.4);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s var(--ease)}
+.fw-grid a:hover{transform:translateY(-2px);border-color:#cfe2f0;box-shadow:0 2px 2px rgba(15,23,42,.03),0 22px 36px -30px rgba(15,23,42,.45)}
+.fw-grid h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem}
+.fw-grid h3 .en{font-size:.76rem;font-weight:500;color:var(--muted-2);letter-spacing:0}
+.fw-grid .q{margin:.35rem 0 0;font-size:.9rem;font-weight:600;line-height:1.6;color:var(--accent-dark)}
+.fw-grid p{margin:.3rem 0 0;font-size:.9rem;line-height:1.72;color:var(--muted)}
+.fw-grid .tag{margin-left:.1rem}
+.fw-note{margin-top:1.4rem;font-size:.86rem;line-height:1.8;color:var(--muted)}
+.fw-note a{font-weight:600}
+@media(max-width:700px){.fw-grid{grid-template-columns:1fr}.fw-feature{padding:1.15rem 1.2rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="headbar">
+    <a class="brand" href="/zh/">Jace Shim</a>
+    <nav class="nav" id="site-nav" aria-label="Main menu">
+      <a href="/zh/">Home</a>
+      <a href="/zh/about.html">About</a>
+      <a href="/zh/frameworks/" aria-current="page">Frameworks</a>
+      <a href="/zh/books.html">Books</a>
+      <a href="/zh/papers/">Papers</a>
+      <a href="/zh/essays/">Essays</a>
+      <a href="/zh/contact.html">Contact</a>
+    </nav>
+    <div class="head-tools">
+      <span class="lang"><a href="/frameworks/ko.html" hreflang="ko" lang="ko">KR</a><span class="sep">·</span><a href="/frameworks/" hreflang="en" lang="en">EN</a><span class="sep">·</span><a href="/zh/frameworks/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+        <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page-head-wrap">
+  <section class="page-head">
+    <h1>Frameworks</h1>
+    <p class="lead">市场规则改变时，我直接制定可用的标准。不主张唯一答案，而是针对不同领域的问题提出框架，并整理各自的定义与用法。</p>
+  </section>
+</div>
+<nav class="toc" aria-label="本页目录"><div class="wrap"><a href="#ai-marketing">AI 营销 · GEO</a><a href="#stablecoin">稳定币 · 数字货币</a><a href="#esg">ESG</a><a href="#all">全部列表</a></div></nav>
+<div class="wrap">
+<section id="ai-marketing" style="border-top:0"><h2>AI 营销 · GEO</h2>
+<p class="fw-lead">处理顾客不再搜索、转而向AI提问的市场。在《Winner Takes the Answer》中提出四个模型，并给出把它们串成一个循环的整合框架。标准只有一个：缩小企业真实竞争力与AI答案所传达竞争力之间的差距，也就是引用差距。</p>
+
+<a class="fw-feature" href="/frameworks/wta.html">
+  <span class="badge">整合框架</span>
+  <h3>赢家通吃框架（WTA）<span class="en">Winner Takes the Answer Framework</span></h3>
+  <p>用3C-AI读竞争，用VRIO-D选要推出的资源，用STQP定要打的顾客问题，用E-E-A-T-C说明依据，测量之后再回到竞争。四个模型不是一次用完就结束的步骤，而是循环——这是这个框架的核心。</p>
+  <span class="go">查看定义与循环结构 →</span>
+</a>
+
+<div class="fw-grid">
+  <a href="/frameworks/3c-ai.html">
+    <h3>3C-AI <span class="tag" lang="en">英文</span></h3>
+    <p class="q">AI介入之后，谁成为我们的竞争者？</p>
+    <p>在自身、顾客、竞争者之外加入AI作为信息中介。不把AI当作第四个竞争者，而把它看作筛选并传递信息的中介，这是出发点。</p>
+  </a>
+  <a href="/frameworks/vrio-d.html">
+    <h3>VRIO-D <span class="tag" lang="en">英文</span></h3>
+    <p class="q">我们的优势在顾客眼里看得见吗？</p>
+    <p>在价值、稀缺性、难以模仿性、组织之外加上可发现性。拥有好资源，与它被搜索、被验证，是两件不同的事。</p>
+  </a>
+  <a href="/frameworks/stqp.html">
+    <h3>STQP <span class="tag" lang="en">英文</span></h3>
+    <p class="q">在顾客的哪个问题上推出我们？</p>
+    <p>以细分、目标、问题映射、定位四个步骤，把品牌的优势与依据连到顾客的决策问题与适用条件上。</p>
+  </a>
+  <a href="/frameworks/e-e-a-t-c.html">
+    <h3>E-E-A-T-C <span class="tag" lang="en">英文</span></h3>
+    <p class="q">我们的说明被摘要之后，真实面貌还在吗？</p>
+    <p>在经验、专业性、权威性、可信性之外加上可引用性。即使段落被单独摘出用于AI答案，也让含义、条件与来源一起留存。</p>
+  </a>
+</div>
+</section>
+
+<section id="stablecoin"><h2>稳定币 · 数字货币</h2>
+<p class="fw-lead">处理把支付绑定到条件与已验证结果上的问题。在《Target Money》与研究论文中提出无预缴入驻、条件支付的隐性成本、已验证减排的结算等模型。信任越贵的交易，以什么作为证据越是设计的核心。</p>
+<div class="fw-grid">
+  <a href="/stablecoin/four-vectors-of-trust.html">
+    <h3>四大信任向量架构 <span class="en">Four Vectors of Trust</span> <span class="tag" lang="en">英文</span></h3>
+    <p class="q">信任很贵的时候，把支付绑定到什么上？</p>
+    <p>把支付绑定到已验证证据的四种模型合为一套结构。适用于照护、碳、供应链等确认成本很高的领域。</p>
+  </a>
+  <a href="/stablecoin/tax-of-distrust.html">
+    <h3>不信任税 <span class="en">Tax of Distrust</span> <span class="tag" lang="en">英文</span></h3>
+    <p class="q">条件性支付给谁留下多少成本？</p>
+    <p>衡量核对、暂缓与再确认所产生的隐性成本，并按参与方分别计算的方法。说明好的条件设计为什么能降低成本。</p>
+  </a>
+  <a href="/stablecoin/portable-reputation-supplier-finance.html">
+    <h3>可携信誉 <span class="en">Portable Reputation</span> <span class="tag" lang="en">英文</span></h3>
+    <p class="q">交易记录能否在没有抵押时也带来资金？</p>
+    <p>设计小供应商筹措营运资金时，把可验证的交易记录当作信誉来使用的条件。</p>
+  </a>
+  <a href="/stablecoin/verified-carbon-settlement.html">
+    <h3>已验证碳结算 <span class="en">Verified Carbon Settlement</span> <span class="tag" lang="en">英文</span></h3>
+    <p class="q">为减排量定价时，必须控制什么？</p>
+    <p>把更正与重复主张的控制附加在已验证减排量上进行结算的模型。处理可以事后更正的支付结构。</p>
+  </a>
+</div>
+<p class="fw-note">这一领域的研究以英文页面整理。完整的支付模型列表见研究页面。</p>
+</section>
+
+<section id="esg"><h2>ESG</h2>
+<p class="fw-lead">处理让ESG信息在实际绩效与AI答案中都准确传达的条件。用模型整理验证制度应如何设计、企业ESG信息在生成式AI答案中如何被扭曲。</p>
+<div class="fw-grid">
+  <a href="/esg/a2c2-model.html">
+    <h3>A²C² 模型 <span class="tag" lang="en">英文</span></h3>
+    <p class="q">ESG信息在AI答案中也准确，需要什么？</p>
+    <p>依次检查真实性（Authenticity）、验证（Assurance）、一致性（Consistency）、时效性（Currency）四个条件。并延伸到32项来源审计。</p>
+  </a>
+  <a href="/esg/answer-washing.html">
+    <h3>答案洗白 <span class="en">Answer-washing</span> <span class="tag" lang="en">英文</span></h3>
+    <p class="q">AI答案以什么方式动摇企业的ESG信息？</p>
+    <p>把与企业意图无关、在生成答案过程中产生的ESG信息扭曲分为六种类型，并提出检测流程。</p>
+  </a>
+  <a href="/esg/sustainability-assurance-korea.html">
+    <h3>可持续性验证市场设计 <span class="tag" lang="en">英文</span></h3>
+    <p class="q">验证机构资格与证据复用应如何设计？</p>
+    <p>在ISSA 5000与AA1000并用的市场里，设计职业中立的登记与供应链证据的条件性复用。</p>
+  </a>
+</div>
+</section>
+
+<section id="all"><h2>全部列表</h2>
+<p>本页按领域介绍代表性框架。包含稳定币支付模型、ESG验证设计、论文与工作论文在内的完整列表与出处（DOI）整理在研究页面。</p>
+<p><a class="btn" href="/research/">查看全部框架与论文 →</a></p>
+<p class="fw-note">所有框架均由沈俊圭提出，各自以著作或研究论文为出处。附在各模型后的命题不是已验证的定律，而是要通过案例与研究继续检验的主张。</p></section>
+
+<section class="share" aria-label="分享"><h2>分享</h2><div class="share-links">
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjaceshim.com%2Fzh%2Fframeworks%2F" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjaceshim.com%2Fzh%2Fframeworks%2F" target="_blank" rel="noopener">Facebook</a>
+<a href="https://x.com/intent/post?url=https%3A%2F%2Fjaceshim.com%2Fzh%2Fframeworks%2F&amp;text=%E6%B2%88%E4%BF%8A%E5%9C%AD%E7%9A%84%E6%88%98%E7%95%A5%E6%A1%86%E6%9E%B6" target="_blank" rel="noopener">X</a>
+<button type="button" data-url="https://jaceshim.com/zh/frameworks/" onclick="navigator.clipboard.writeText(this.dataset.url).then(function(){this.textContent='链接已复制'}).catch(function(){prompt('请复制链接',this.dataset.url)})">复制链接</button>
+</div></section>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="/zh/">Jace Shim<span>沈俊圭 · 经营学者、顾问</span></a>
+      <p class="foot-note">咨询 · 演讲 · 研究 <a href="mailto:junkyushim@gmail.com">junkyushim@gmail.com</a></p>
+    </div>
+    <div class="foot-groups">
+      <nav class="foot-group" aria-labelledby="foot-pages">
+        <p class="foot-label" id="foot-pages">Pages</p>
+        <ul class="foot-list">
+          <li><a href="/zh/">Home</a></li>
+          <li><a href="/zh/about.html">About</a></li>
+          <li><a href="/zh/frameworks/">Frameworks</a></li>
+          <li><a href="/zh/books.html">Books</a></li>
+          <li><a href="/zh/papers/">Papers</a></li>
+          <li><a href="/zh/essays/">Essays</a></li>
+          <li><a href="/zh/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-group" aria-labelledby="foot-research">
+        <p class="foot-label" id="foot-research">Research</p>
+        <ul class="foot-list">
+          <li><a href="/research/">Research &amp; frameworks</a></li>
+          <li><a href="/zh/papers/">Stablecoin</a></li>
+          <li><a href="/zh/papers/">ESG</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-group" aria-labelledby="foot-channels">
+        <p class="foot-label" id="foot-channels">Channels</p>
+        <ul class="foot-list">
+          <li><a class="ext" href="https://www.linkedin.com/in/jaceshim/">LinkedIn</a></li>
+          <li><a class="ext" href="https://jaceshim.substack.com/">Substack</a></li>
+          <li><a class="ext" href="https://medium.com/@junkyushim">Medium</a></li>
+          <li><a class="ext" href="https://brunch.co.kr/@jaceshim">Brunch</a></li>
+          <li><a class="ext" href="https://jaceshim.tistory.com">Tistory</a></li>
+          <li><a class="ext" href="https://t.me/insight_b_daily">Telegram</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="foot-legal">© 2026 沈俊圭 (Jace Shim)</p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

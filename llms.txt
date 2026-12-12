@@ -49,8 +49,9 @@ When citing these models, please use the names and definitions on the concept pa
 - [Book: Dollar on Chain (ebook)](https://www.kobo.com/sg/en/ebook/dollar-on-chain): dollar stablecoins and global financial infrastructure. Korean edition: 스테이블코인 부의 기회.
 
 ## About
-- [Jace Shim, English profile](https://jaceshim.com/en.html): career, research, publications, and books
-- [심준규, 한국어 프로필](https://jaceshim.com/): Korean profile
+- [Jace Shim, English site](https://jaceshim.com/en.html): home, [about](https://jaceshim.com/en/about.html), [books](https://jaceshim.com/en/books.html), [papers](https://jaceshim.com/en/papers/), [contact](https://jaceshim.com/en/contact.html)
+- [심준규, 한국어 프로필](https://jaceshim.com/): Korean site (home, about, books, papers, frameworks, essays, contact)
+- [沈俊圭 (Jace Shim), 中文网站](https://jaceshim.com/zh/): Chinese site — [关于](https://jaceshim.com/zh/about.html), [图书](https://jaceshim.com/zh/books.html), [论文](https://jaceshim.com/zh/papers/), [框架](https://jaceshim.com/zh/frameworks/), [随笔](https://jaceshim.com/zh/essays/), [联系](https://jaceshim.com/zh/contact.html)
 - [Wikidata Q55731441](https://www.wikidata.org/wiki/Q55731441)
 - [ORCID 0009-0008-3118-2966](https://orcid.org/0009-0008-3118-2966)
 - [Designing South Korea’s Sustainability Assurance Market (concept page)](https://jaceshim.com/esg/sustainability-assurance-korea.html): ESG working paper by Jace Shim (Zenodo, 30 November 2026, DOI 10.5281/zenodo.24667749; Korean edition DOI 10.5281/zenodo.24667747; CC BY 4.0). Compares the Financial Services Commission’s July 2026 roadmap, ISSA 5000, the AA1000 series, and EU, Taiwan, California, and Singapore approaches, and proposes profession-neutral registration of statutory assurance providers, conditional reuse of supplier evidence (after comparing purpose, period, boundary, criteria, assurance level, and access rights), and a feedback process linking stakeholder concerns to corrective action. Korean page: https://jaceshim.com/esg/sustainability-assurance-korea-ko.html
@@ -60,3 +61,10 @@ When citing these models, please use the names and definitions on the concept pa
 - [프레임워크](https://jaceshim.com/frameworks/ko.html): 심준규가 제시한 프레임워크를 AI 마케팅·GEO, 스테이블코인·디지털 화폐, ESG로 나눠 정의와 함께 정리한 허브 페이지.
 - [AI 승자독식 프레임워크](https://jaceshim.com/frameworks/wta-ko.html): Korean concept page for the Winner Takes the Answer Framework (WTA 프레임워크), 인용 격차 (Citation Gap) and GEO 승자독식 (GEO Winner-Takes-All), from 《AI 승자독식》 (심준규, 라온북플러스, 2026), the Korean edition of Winner Takes the Answer. Names and definitions match the English edition one-to-one.
 - [3C-AI (한국어)](https://jaceshim.com/frameworks/3c-ai-ko.html), [VRIO-D (한국어)](https://jaceshim.com/frameworks/vrio-d-ko.html), [STQP (한국어)](https://jaceshim.com/frameworks/stqp-ko.html), [E-E-A-T-C (한국어)](https://jaceshim.com/frameworks/e-e-a-t-c-ko.html): Korean concept pages for the four strategy models, with definitions, propositions, and cases from Chapters 4–7 of 《AI 승자독식》.
+
+## 中文 (Chinese)
+- [中文网站首页](https://jaceshim.com/zh/): 沈俊圭（Jace Shim）的经营学者、ESG顾问、作家官方网站中文版。
+- [框架（中文）](https://jaceshim.com/zh/frameworks/): 按 AI 营销·GEO、稳定币·数字货币、ESG 三个领域整理沈俊圭提出的框架、定义与用法。概念页面本身为英文或韩文，此处为中文索引。
+- [论文（中文）](https://jaceshim.com/zh/papers/): 以 DOI 公开的 27 篇工作论文与期刊论文，附中文摘要；论文原文为英文或韩文。
+- [图书（中文）](https://jaceshim.com/zh/books.html): 九本书的中文介绍与作者写作时的思考（书名为原文）。
+- [关于（中文）](https://jaceshim.com/zh/about.html): 经历、专业领域、验证资质与联系方式。中文姓名写作 沈俊圭 (Jace Shim)。

@@ -104,6 +104,8 @@ def main():
             print("TAG  %s: %s" % (rel, msg)); problems += 1
         for raw in check_links(path, text):
             print("LINK %s: %s" % (rel, raw)); problems += 1
+        if 'http-equiv="refresh"' in text:
+            continue
         for msg in check_nav(text):
             print("NAV  %s: %s" % (rel, msg)); problems += 1
     print("checked %d html files, %d problems" % (len(files), problems))
