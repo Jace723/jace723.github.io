@@ -730,3 +730,20 @@ body.en-home .share-bar a:hover, body.en-home .share-bar button:hover { color: v
   .toc, .share, .navwrap { display: none; }
   .hero { background: #fff; border: 0; padding: 0 0 1rem; }
 }
+
+/* Footer -------------------------------------------------------------------
+   Article pages still carry a legacy `footer .wrap{display:flex}` rule in
+   their own inline styles; these selectors keep the shared footer layout. */
+.site-foot { padding: clamp(1.9rem, 3.4vw, 2.7rem) 0 2.1rem; margin-top: 0; border-top: 1px solid var(--rule-soft); }
+.site-foot .wrap { display: block; width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.site-foot .foot-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.9rem 2rem; }
+.site-foot .foot-brand { color: var(--ink); }
+.site-foot .foot-brand span { color: var(--muted-2); }
+.site-foot a { color: inherit; text-decoration: none; }
+.site-foot .foot-note { color: var(--muted); }
+.site-foot .foot-note a { color: var(--accent); }
+.site-foot .foot-group { display: block; margin: 0; font-size: inherit; gap: 0; }
+.site-foot .foot-label { color: var(--muted-2); }
+.site-foot .foot-list a { color: var(--ink-2); }
+.site-foot .foot-list a:hover { color: var(--accent); }
+.site-foot .foot-legal { color: var(--muted-2); }
