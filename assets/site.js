@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  /* mobile menu — the button toggles the drawer below the masthead */
+  /* mobile menu — the button toggles the nav drawer below the header bar */
   function initMenu() {
     var head = document.querySelector(".site-head");
     var toggle = document.querySelector(".nav-toggle");

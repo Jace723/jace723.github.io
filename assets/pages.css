@@ -325,7 +325,7 @@ td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
   border-top: 1px solid var(--rule-soft);
   border-bottom: 1px solid var(--rule-soft);
   position: sticky;
-  top: 0;
+  top: var(--head-h, 66px);
   z-index: 30;
 }
 .toc .wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.7rem var(--gutter); }
@@ -727,7 +727,7 @@ body.en-home .share-bar a:hover, body.en-home .share-bar button:hover { color: v
 }
 
 @media print {
-  .toc, .share, .navwrap { display: none; }
+  .toc, .share, .nav { display: none; }
   .hero { background: #fff; border: 0; padding: 0 0 1rem; }
 }
 
@@ -747,3 +747,6 @@ body.en-home .share-bar a:hover, body.en-home .share-bar button:hover { color: v
 .site-foot .foot-list a { color: var(--ink-2); }
 .site-foot .foot-list a:hover { color: var(--accent); }
 .site-foot .foot-legal { color: var(--muted-2); }
+
+/* page header box on the framework hubs — same measure as the other menu pages */
+.page-head-wrap { max-width: var(--max, 1080px); }
