@@ -26,9 +26,13 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="site-head">
-  <div class="masthead"><a class="brand" href="index.html">Jace Shim</a></div>
+  <div class="masthead"><a class="brand" href="index.html">Jace Shim</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
   <div class="navwrap">
-    <nav class="nav" aria-label="주 메뉴">
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
       <span class="navgrp">
   <a href="./">Home</a>
   <a href="books.html" aria-current="page">Books</a>
@@ -67,7 +71,7 @@
           <h2>AI · 마케팅</h2>
           <p>생성형 AI가 검색과 추천을 바꾼 뒤, 기업이 어떤 문장으로 소개되는가.</p>
         </header>
-      <article class="book-item" id="book-01" data-cat="ai">
+      <article class="book-item feature-book" id="book-01" data-cat="ai">
         <div class="cover"><img src="assets/books/book-01.jpg" alt="『AI 승자독식』 표지" width="800" height="1200" loading="lazy"></div>
         <div>
           <div class="item-head">

@@ -109,10 +109,40 @@ footer{background:var(--dark);color:#e0e9ee;padding:1.4rem 0;margin-top:2rem}foo
 .notice{background:#11283b;color:#e0e9ee;border-radius:6px;padding:1rem 1.3rem;margin-top:1rem;font-size:.95rem}.notice b{color:#edcc8a;display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "DefinedTerm", "@id": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html#term", "name": "Scoped Payment Hold Rule", "alternateName": ["Scoped payment hold", "Oracle payment pause rule"], "description": "The scoped payment hold rule, proposed by Jace Shim (2026), limits a payment hold to the obligations whose evidence is materially uncertain, with wider suspension reserved for uncertainty that cannot be isolated. It compares the expected loss from an erroneous release with the cost of holding and reviewing a legitimate payment: hold when q × L exceeds H, subject to contractual requirements that override the comparison.", "url": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html", "creator": {"@id": "https://jaceshim.com/#jace-shim"}, "subjectOf": [{"@id": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html#paper"}, {"@id": "https://jaceshim.com/stablecoin/#target-money"}]}, {"@type": "WebPage", "@id": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html", "url": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html", "name": "When Should Automated Payments Pause?: Oracle uncertainty, scoped holds, and payment recovery", "inLanguage": "en", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "about": {"@id": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html#term"}, "mainEntity": {"@id": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html#paper"}, "isBasedOn": {"@id": "https://jaceshim.com/stablecoin/#target-money"}, "dateModified": "2026-11-28", "isPartOf": {"@type": "WebSite", "url": "https://jaceshim.com/", "name": "Jace Shim"}}, {"@type": "ScholarlyArticle", "@id": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html#paper", "name": "When Should Automated Payments Pause?", "alternativeHeadline": "Oracle uncertainty, scoped holds, and payment recovery", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "datePublished": "2026-11-27", "version": "1.0", "inLanguage": "en", "url": "https://zenodo.org/records/24611980", "sameAs": ["https://doi.org/10.5281/zenodo.24611980", "https://jaceshim.com/stablecoin/oracle-payment-pauses.html"], "publisher": {"@type": "Organization", "name": "Zenodo"}, "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.24611980"}, "encoding": {"@type": "MediaObject", "contentUrl": "https://jaceshim.com/stablecoin/papers/Oracle_Payment_Pauses.pdf", "encodingFormat": "application/pdf"}, "isBasedOn": {"@id": "https://jaceshim.com/stablecoin/#target-money"}, "keywords": ["oracle risk", "conditional payments", "payment holds", "stablecoin settlement"], "citation": [{"@type": "Report", "name": "BIS Bulletin 76: The oracle problem and the future of DeFi", "author": {"@type": "Organization", "name": "Bank for International Settlements"}}, {"@id": "https://doi.org/10.5281/zenodo.24591455"}, {"@id": "https://doi.org/10.5281/zenodo.24578261"}], "license": "https://creativecommons.org/licenses/by/4.0/", "copyrightHolder": {"@id": "https://jaceshim.com/#jace-shim"}, "copyrightYear": 2026}, {"@type": "FAQPage", "@id": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html#faq", "mainEntity": [{"@type": "Question", "name": "When should automated payments pause?", "acceptedAnswer": {"@type": "Answer", "text": "The scoped payment hold rule, proposed by Jace Shim (2026), limits a payment hold to the obligations whose evidence is materially uncertain, with wider suspension reserved for uncertainty that cannot be isolated. It compares the expected loss from an erroneous release with the cost of holding and reviewing a legitimate payment: hold when q × L exceeds H, subject to contractual requirements that override the comparison."}}, {"@type": "Question", "name": "Should a missing oracle update stop every payment?", "acceptedAnswer": {"@type": "Answer", "text": "Not ordinarily. The rule limits the hold to obligations whose evidence is materially uncertain and reserves wider suspension for uncertainty that cannot be isolated, such as a shared reporting outage, where all obligations relying on that source are assessed."}}, {"@type": "Question", "name": "What is the decision rule for holding a payment?", "acceptedAnswer": {"@type": "Answer", "text": "Let q be the estimated probability that an obligation is materially incorrect, L the incremental loss from paying it before review, net of realistic recovery, and H the incremental cost of a hold. Hold when q × L exceeds H, subject to contractual requirements that override the comparison. When q is poorly identified, apply a documented range and escalate cases that straddle the decision."}}, {"@type": "Question", "name": "Does a signed oracle report prove the data is accurate?", "acceptedAnswer": {"@type": "Answer", "text": "No. A signature authenticates a reporting source while leaving measurement accuracy open, and two reports can agree because both use the same meter or intermediary. The question is whether the evidence’s age, coverage, and provenance meet the agreement."}}, {"@type": "Question", "name": "How does a held payment resume?", "acceptedAnswer": {"@type": "Answer", "text": "A time limit triggers authorized review, and fresh evidence or a recorded adjudication supports release. If a transfer already cleared, the parties reconcile through the agreed adjustment or recovery process."}}, {"@type": "Question", "name": "Who proposed the scoped payment hold rule?", "acceptedAnswer": {"@type": "Answer", "text": "Jace Shim (심준규) proposed it in the working paper When Should Automated Payments Pause? Oracle uncertainty, scoped holds, and payment recovery (Version 1.0, Zenodo, 2026, DOI 10.5281/zenodo.24611980), drawing on Chapters 5 and 12 of his book Target Money."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Jace Shim", "item": "https://jaceshim.com/en.html"}, {"@type": "ListItem", "position": 2, "name": "Stablecoin research", "item": "https://jaceshim.com/stablecoin/"}, {"@type": "ListItem", "position": 3, "name": "When Should Automated Payments Pause?", "item": "https://jaceshim.com/stablecoin/oracle-payment-pauses.html"}]}, {"@type": "Book", "@id": "https://jaceshim.com/stablecoin/#target-money", "name": "Target Money", "alternateName": "타겟머니", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "publisher": {"@type": "Organization", "name": "Raon Book"}, "datePublished": "2026", "url": "https://play.google.com/store/books/details/Jace_Shim_Target_Money?id=nIUNEgAAQBAJ", "workExample": {"@type": "Book", "name": "타겟 머니", "inLanguage": "ko", "isbn": "9791124852033", "bookFormat": "https://schema.org/EBook", "datePublished": "2026-07-24", "publisher": {"@type": "Organization", "name": "라온북"}}}, {"@type": "Person", "@id": "https://jaceshim.com/#jace-shim", "name": "Jace Shim", "alternateName": "심준규", "url": "https://jaceshim.com/en.html", "sameAs": ["https://tscbgroup.com/about.html", "https://www.linkedin.com/in/jaceshim/", "https://orcid.org/0009-0008-3118-2966", "https://scholar.google.com/citations?user=YZJKsFYAAAAJ", "https://www.wikidata.org/wiki/Q55731441", "https://isni.org/isni/0000000477651338", "https://www.nl.go.kr/isni/0000000477651338", "https://librarian.nl.go.kr/LI/contents/L20101000000.do?id=KAC201524568", "https://viaf.org/viaf/11146461507227731016", "https://ko.wikipedia.org/wiki/%EC%8B%AC%EC%A4%80%EA%B7%9C", "https://brunch.co.kr/@jaceshim", "https://blog.naver.com/shim5578"]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body><header><div class="wrap bar"><a class="brand" href="../en.html">Jace Shim</a>
-<nav aria-label="Main navigation"><a href="../en.html">Home</a><a href="../research/">Research</a><a href="../frameworks/">GEO Frameworks</a><a href="./">Stablecoin research</a></nav></div></header>
-<main>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-head">
+  <div class="masthead"><a class="brand" href="../en.html">Jace Shim</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="navwrap">
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+      <span class="navgrp">
+  <a href="../en.html">Home</a>
+  <a href="../books.html">Books</a>
+  <a href="../about.html">About</a>
+  <a href="../papers/" aria-current="page">Papers</a>
+      </span>
+      <span class="navgrp">
+  <a href="../essays/">Essays</a>
+  <a href="../frameworks/">Frameworks</a>
+  <a href="../contact.html">Contact</a>
+      </span>
+      <span class="lang"><a href="../papers/" hreflang="ko" lang="ko">KR</a><span class="sep">·</span><a href="../stablecoin/oracle-payment-pauses.html" hreflang="en" lang="en" aria-current="true">EN</a></span>
+    </nav>
+  </div>
+</header>
+<main id="main">
 <div class="hero"><div class="wrap"><p class="crumb"><a href="../en.html">Jace Shim</a> › <a href="./">Stablecoin research</a> › Oracle payment pauses</p>
 <p class="eyebrow">Conceptual model · Working paper, November 2026</p>
 <h1>When Should Automated Payments Pause?</h1><p class="sub">Oracle uncertainty, scoped holds, and payment recovery</p></div></div>
@@ -141,4 +171,28 @@ footer{background:var(--dark);color:#e0e9ee;padding:1.4rem 0;margin-top:2rem}foo
 <button type="button" data-url="https://jaceshim.com/stablecoin/oracle-payment-pauses.html" onclick="navigator.clipboard.writeText(this.dataset.url).then(()=>{this.textContent='Link copied'}).catch(()=>{prompt('Copy this link',this.dataset.url)})">Copy link</button>
 </div></section>
 </div></main>
-<footer><div class="wrap"><span>심준규 · Jace Shim · Last updated 2026-11-28</span><a href="../en.html">jaceshim.com</a></div></footer></body></html>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="../en.html">Jace Shim<span>심준규 · 경영학자, 컨설턴트</span></a>
+      <nav class="foot-nav" aria-label="바닥 메뉴">
+        <a href="../en.html">Home</a>
+        <a href="../books.html">Books</a>
+        <a href="../about.html">About</a>
+        <a href="../papers/">Papers</a>
+        <a href="../essays/">Essays</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-social">
+      <a href="https://www.linkedin.com/in/jaceshim/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://jaceshim.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
+      <a href="https://medium.com/@junkyushim" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://brunch.co.kr/@jaceshim" target="_blank" rel="noopener">Brunch ↗</a>
+      <a href="https://jaceshim.tistory.com" target="_blank" rel="noopener">Tistory ↗</a>
+      <a href="https://t.me/insight_b_daily" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+    <p class="foot-legal">© 2026 심준규 (Jace Shim) · 경영학 박사 · 인하대학교 경영학과 겸임교수 · (주)더솔루션컴퍼니비 대표 · <a href="mailto:junkyushim@gmail.com" style="color:var(--muted);text-decoration:none">junkyushim@gmail.com</a></p>
+  </div>
+</footer><script src="../assets/site.js" defer></script>
+</body></html>

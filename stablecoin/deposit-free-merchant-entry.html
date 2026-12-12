@@ -97,10 +97,40 @@ footer{background:var(--dark);color:#e0e9ee;padding:1.4rem 0;margin-top:2rem}foo
 @media(max-width:860px){.balances{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "DefinedTerm", "@id": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html#term", "name": "Deposit-Free Merchant Entry", "alternateName": ["Deposit-free merchant entry model", "Deposit-free entry"], "description": "Deposit-free merchant entry, as developed by Jace Shim (2026), lets merchants join a payment network without locking up funds before their first sale. The model holds that lower upfront costs can improve entry where cash constraints are binding, provided a committed liquidity facility covers settlement timing gaps and a separate allocation of losses covers merchant default.", "url": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html", "creator": {"@id": "https://jaceshim.com/#jace-shim"}, "subjectOf": [{"@id": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html#paper"}, {"@id": "https://jaceshim.com/stablecoin/#target-money"}]}, {"@type": "WebPage", "@id": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html", "url": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html", "name": "Can Small Merchants Join Without an Upfront Deposit? Settlement liquidity and loss allocation in stablecoin payment networks", "inLanguage": "en", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "about": {"@id": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html#term"}, "mainEntity": {"@id": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html#paper"}, "dateModified": "2026-11-27", "isPartOf": {"@type": "WebSite", "url": "https://jaceshim.com/", "name": "Jace Shim"}}, {"@type": "ScholarlyArticle", "@id": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html#paper", "name": "Can Small Merchants Join Without an Upfront Deposit?", "alternativeHeadline": "Settlement liquidity and loss allocation in stablecoin payment networks", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "datePublished": "2026-11-27", "version": "1.0", "inLanguage": "en", "url": "https://zenodo.org/records/24581885", "sameAs": ["https://doi.org/10.5281/zenodo.24581885", "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html"], "publisher": {"@type": "Organization", "name": "Zenodo"}, "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.24581885"}, "license": "https://creativecommons.org/licenses/by/4.0/", "copyrightHolder": {"@id": "https://jaceshim.com/#jace-shim"}, "copyrightYear": 2026, "encoding": {"@type": "MediaObject", "contentUrl": "https://jaceshim.com/stablecoin/papers/Merchant_Entry_and_Liquidity.pdf", "encodingFormat": "application/pdf"}, "isBasedOn": {"@id": "https://jaceshim.com/stablecoin/#target-money"}, "keywords": ["merchant onboarding", "deposit-free merchant entry", "stablecoin payments", "settlement liquidity", "prefunding", "payment network adoption", "loss allocation"], "citation": [{"@id": "https://doi.org/10.5281/zenodo.24578797"}, {"@id": "https://doi.org/10.5281/zenodo.24581818"}, {"@id": "https://doi.org/10.5281/zenodo.24578261"}, {"@type": "Report", "name": "Liquidity bridges across central banks for cross-border payments", "author": {"@type": "Organization", "name": "Committee on Payments and Market Infrastructures"}}]}, {"@type": "FAQPage", "@id": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html#faq", "mainEntity": [{"@type": "Question", "name": "What is deposit-free merchant entry?", "acceptedAnswer": {"@type": "Answer", "text": "Deposit-free merchant entry, as developed by Jace Shim (2026), lets merchants join a payment network without locking up funds before their first sale. The model holds that lower upfront costs can improve entry where cash constraints are binding, provided a committed liquidity facility covers settlement timing gaps and a separate allocation of losses covers merchant default."}}, {"@type": "Question", "name": "Why do payment networks ask merchants for deposits?", "acceptedAnswer": {"@type": "Answer", "text": "A deposit can support settlement liquidity or loss-absorbing resources, depending on its terms. The model separates three balances: the merchant entry deposit locked to gain access, settlement liquidity available when payouts fall due, and loss resources that absorb shortfalls after a merchant or counterparty fails. Once the deposit is removed, the operator must identify which function needs replacement."}}, {"@type": "Question", "name": "How do you calculate a settlement funding gap?", "acceptedAnswer": {"@type": "Answer", "text": "At each payout cutoff, let P be the value of obligations due and C the usable, unencumbered cash and confirmed inflows available by that cutoff. The funding gap is the greater of zero and P − C. An operator can cover it with its own liquid assets or a committed facility that can actually be drawn in time, tracked by currency and payout window."}}, {"@type": "Question", "name": "Is a liquidity facility the same as loss protection?", "acceptedAnswer": {"@type": "Answer", "text": "No. A liquidity facility provides funding for a timing gap and typically creates a repayment obligation. Losses from refunds, reversals, operational errors, or failures to collect need a separate allocation to a party with resources to bear them. In the paper’s example, if 2,000 of expected funds prove irrecoverable, the operator still owes the facility provider; the agreement determines who bears the loss."}}, {"@type": "Question", "name": "Should merchants have to buy a governance token to join?", "acceptedAnswer": {"@type": "Answer", "text": "Requiring a volatile governance token as the deposit adds price exposure even before the merchant makes a sale. Target Money proposes entry without such a token purchase, and the pilot does not require a governance token or an internal claim on a thinly traded asset. An internal credit entry or an estimate based on token prices cannot by itself fund a payout or absorb a loss."}}, {"@type": "Question", "name": "Do stablecoins make deposit-free entry work?", "acceptedAnswer": {"@type": "Answer", "text": "A stablecoin may carry approved payouts, measured by the time until proceeds are usable, including conversion and withdrawal. The same deposit and payout policies should be compared on conventional rails. What makes deposit-free entry work is committed liquidity for timing gaps and credible loss allocation, not the payment rail."}}, {"@type": "Question", "name": "How would you test whether removing the deposit improves merchant entry?", "acceptedAnswer": {"@type": "Answer", "text": "Compare an existing refundable deposit with deposit-free entry at comparable fee and payout terms, recording any changes to fees or payout limits. Measure registration, first completed sale, sustained use, provider working-capital costs, payout failures, realized losses, and movement to slower payout schedules, include merchants that decline, and report results by merchant size."}}, {"@type": "Question", "name": "Who proposed this model?", "acceptedAnswer": {"@type": "Answer", "text": "Jace Shim (심준규) developed it in the working paper Can Small Merchants Join Without an Upfront Deposit? Settlement liquidity and loss allocation in stablecoin payment networks (Version 1.0, Zenodo, 2026, DOI 10.5281/zenodo.24581885), from the deposit-free entry proposal in Chapter 6 of his book Target Money."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Jace Shim", "item": "https://jaceshim.com/en.html"}, {"@type": "ListItem", "position": 2, "name": "Stablecoin research", "item": "https://jaceshim.com/stablecoin/"}, {"@type": "ListItem", "position": 3, "name": "Can Small Merchants Join Without an Upfront Deposit?", "item": "https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html"}]}, {"@type": "Book", "@id": "https://jaceshim.com/stablecoin/#target-money", "name": "Target Money", "alternateName": "타겟머니", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "publisher": {"@type": "Organization", "name": "Raon Book"}, "datePublished": "2026", "url": "https://play.google.com/store/books/details/Jace_Shim_Target_Money?id=nIUNEgAAQBAJ", "workExample": {"@type": "Book", "name": "타겟 머니", "inLanguage": "ko", "isbn": "9791124852033", "bookFormat": "https://schema.org/EBook", "datePublished": "2026-07-24", "publisher": {"@type": "Organization", "name": "라온북"}}}, {"@type": "Person", "@id": "https://jaceshim.com/#jace-shim", "name": "Jace Shim", "alternateName": "심준규", "url": "https://jaceshim.com/en.html", "sameAs": ["https://tscbgroup.com/about.html", "https://www.linkedin.com/in/jaceshim/", "https://orcid.org/0009-0008-3118-2966", "https://scholar.google.com/citations?user=YZJKsFYAAAAJ", "https://www.wikidata.org/wiki/Q55731441", "https://isni.org/isni/0000000477651338", "https://www.nl.go.kr/isni/0000000477651338", "https://librarian.nl.go.kr/LI/contents/L20101000000.do?id=KAC201524568", "https://viaf.org/viaf/11146461507227731016", "https://ko.wikipedia.org/wiki/%EC%8B%AC%EC%A4%80%EA%B7%9C", "https://brunch.co.kr/@jaceshim", "https://blog.naver.com/shim5578"]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body><header><div class="wrap bar"><a class="brand" href="../en.html">Jace Shim</a>
-<nav aria-label="Main navigation"><a href="../en.html">Home</a><a href="../research/">Research</a><a href="../frameworks/">GEO Frameworks</a><a href="./">Stablecoin research</a></nav></div></header>
-<main>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-head">
+  <div class="masthead"><a class="brand" href="../en.html">Jace Shim</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="navwrap">
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+      <span class="navgrp">
+  <a href="../en.html">Home</a>
+  <a href="../books.html">Books</a>
+  <a href="../about.html">About</a>
+  <a href="../papers/" aria-current="page">Papers</a>
+      </span>
+      <span class="navgrp">
+  <a href="../essays/">Essays</a>
+  <a href="../frameworks/">Frameworks</a>
+  <a href="../contact.html">Contact</a>
+      </span>
+      <span class="lang"><a href="../papers/" hreflang="ko" lang="ko">KR</a><span class="sep">·</span><a href="../stablecoin/deposit-free-merchant-entry.html" hreflang="en" lang="en" aria-current="true">EN</a></span>
+    </nav>
+  </div>
+</header>
+<main id="main">
 <div class="hero"><div class="wrap"><p class="crumb"><a href="../en.html">Jace Shim</a> › <a href="./">Stablecoin research</a> › Deposit-free merchant entry</p>
 <p class="eyebrow">Conceptual model · Working paper, November 2026</p>
 <h1>Can Small Merchants Join Without an Upfront Deposit?</h1><p class="sub">Settlement liquidity and loss allocation in stablecoin payment networks</p></div></div>
@@ -159,4 +189,28 @@ footer{background:var(--dark);color:#e0e9ee;padding:1.4rem 0;margin-top:2rem}foo
 <button type="button" data-url="https://jaceshim.com/stablecoin/deposit-free-merchant-entry.html" onclick="navigator.clipboard.writeText(this.dataset.url).then(()=>{this.textContent='Link copied'}).catch(()=>{prompt('Copy this link',this.dataset.url)})">Copy link</button>
 </div></section>
 </div></main>
-<footer><div class="wrap"><span>심준규 · Jace Shim · Last updated 2026-11-27</span><a href="../en.html">jaceshim.com</a></div></footer></body></html>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="../en.html">Jace Shim<span>심준규 · 경영학자, 컨설턴트</span></a>
+      <nav class="foot-nav" aria-label="바닥 메뉴">
+        <a href="../en.html">Home</a>
+        <a href="../books.html">Books</a>
+        <a href="../about.html">About</a>
+        <a href="../papers/">Papers</a>
+        <a href="../essays/">Essays</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-social">
+      <a href="https://www.linkedin.com/in/jaceshim/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://jaceshim.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
+      <a href="https://medium.com/@junkyushim" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://brunch.co.kr/@jaceshim" target="_blank" rel="noopener">Brunch ↗</a>
+      <a href="https://jaceshim.tistory.com" target="_blank" rel="noopener">Tistory ↗</a>
+      <a href="https://t.me/insight_b_daily" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+    <p class="foot-legal">© 2026 심준규 (Jace Shim) · 경영학 박사 · 인하대학교 경영학과 겸임교수 · (주)더솔루션컴퍼니비 대표 · <a href="mailto:junkyushim@gmail.com" style="color:var(--muted);text-decoration:none">junkyushim@gmail.com</a></p>
+  </div>
+</footer><script src="../assets/site.js" defer></script>
+</body></html>

@@ -102,10 +102,40 @@ footer{background:var(--dark);color:#e0e9ee;padding:1.4rem 0;margin-top:2rem}foo
 @media(max-width:860px){.decisions{grid-template-columns:1fr 1fr}}@media(max-width:560px){.decisions{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "DefinedTerm", "@id": "https://jaceshim.com/stablecoin/agentic-api-payments.html#term", "name": "Payment-Frequency Break-Even Rule", "alternateName": ["Payment-frequency break-even rule", "Agentic API payment model", "Per-call versus batch settlement rule"], "description": "The payment-frequency break-even rule, proposed by Jace Shim (2026) for usage-based payments made by AI agents, separates four decisions (authorization, metering, billing frequency, and settlement) and compares settling each API call, settling batches of metered calls, and buying a subscription. With the same fixed settlement cost on both paths, batching is cheaper when (N − B) × f exceeds L, the expected incremental cost of batch collection delay, nonpayment, and reconciliation.", "url": "https://jaceshim.com/stablecoin/agentic-api-payments.html", "creator": {"@id": "https://jaceshim.com/#jace-shim"}, "subjectOf": [{"@id": "https://jaceshim.com/stablecoin/agentic-api-payments.html#paper"}, {"@id": "https://jaceshim.com/stablecoin/#target-money"}]}, {"@type": "WebPage", "@id": "https://jaceshim.com/stablecoin/agentic-api-payments.html", "url": "https://jaceshim.com/stablecoin/agentic-api-payments.html", "name": "When Should AI Agents Pay per API Call? Stablecoin micropayments, metered billing, and delegated spending", "inLanguage": "en", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "about": {"@id": "https://jaceshim.com/stablecoin/agentic-api-payments.html#term"}, "mainEntity": {"@id": "https://jaceshim.com/stablecoin/agentic-api-payments.html#paper"}, "dateModified": "2026-11-27", "isPartOf": {"@type": "WebSite", "url": "https://jaceshim.com/", "name": "Jace Shim"}}, {"@type": "ScholarlyArticle", "@id": "https://jaceshim.com/stablecoin/agentic-api-payments.html#paper", "name": "When Should AI Agents Pay per API Call?", "alternativeHeadline": "Stablecoin micropayments, metered billing, and delegated spending", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "datePublished": "2026-11-27", "version": "1.0", "inLanguage": "en", "url": "https://zenodo.org/records/24591069", "sameAs": ["https://doi.org/10.5281/zenodo.24591069", "https://jaceshim.com/stablecoin/agentic-api-payments.html"], "publisher": {"@type": "Organization", "name": "Zenodo"}, "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.24591069"}, "encoding": {"@type": "MediaObject", "contentUrl": "https://jaceshim.com/stablecoin/papers/Agentic_API_Payments.pdf", "encodingFormat": "application/pdf"}, "isBasedOn": {"@id": "https://jaceshim.com/stablecoin/#target-money"}, "keywords": ["agentic payments", "stablecoin micropayments", "API billing", "metered billing", "delegated spending", "batch settlement", "pay per use", "AI agents"], "citation": [{"@id": "https://doi.org/10.5281/zenodo.24580931"}, {"@id": "https://doi.org/10.5281/zenodo.24581270"}, {"@id": "https://doi.org/10.5281/zenodo.24578261"}, {"@type": "BlogPosting", "name": "Announcing Agent Payments Protocol (AP2)", "author": {"@type": "Organization", "name": "Google Cloud"}}, {"@type": "Report", "name": "x402: The Payment Protocol for Agentic Commerce", "url": "https://x402.org/wp-content/uploads/sites/10/2026/06/x402-whitepaper.pdf"}], "license": "https://creativecommons.org/licenses/by/4.0/", "copyrightHolder": {"@id": "https://jaceshim.com/#jace-shim"}, "copyrightYear": 2026}, {"@type": "FAQPage", "@id": "https://jaceshim.com/stablecoin/agentic-api-payments.html#faq", "mainEntity": [{"@type": "Question", "name": "When should AI agents pay per API call?", "acceptedAnswer": {"@type": "Answer", "text": "According to the model proposed by Jace Shim (2026), per-call settlement is most plausible when use is sporadic or sellers lack a reliable way to collect later, for example a one-off lookup from a new vendor that requires immediate settlement where the cost per transfer is small. Recurring high-volume relationships are predicted to favor aggregation when collection risk is modest."}}, {"@type": "Question", "name": "What is the payment-frequency break-even rule?", "acceptedAnswer": {"@type": "Answer", "text": "The payment-frequency break-even rule, proposed by Jace Shim (2026) for usage-based payments made by AI agents, separates four decisions (authorization, metering, billing frequency, and settlement) and compares settling each API call, settling batches of metered calls, and buying a subscription. With the same fixed settlement cost on both paths, batching is cheaper when (N − B) × f exceeds L, the expected incremental cost of batch collection delay, nonpayment, and reconciliation."}}, {"@type": "Question", "name": "What are the four decisions in a usage-based payment?", "acceptedAnswer": {"@type": "Answer", "text": "Authorization answers who may buy, from whom, for what purpose, and within what budget. Metering determines which events count as billable. Billing frequency determines when charges are grouped. Settlement determines how the vendor receives funds. A system can meter every call while transferring stablecoins only when a recipient-specific amount or time limit is reached."}}, {"@type": "Question", "name": "How much can batching API payments save?", "acceptedAnswer": {"@type": "Answer", "text": "In the paper’s illustrative example, 1,000 calls at 0.02 units each carry a usage charge of 20. With a transfer cost of 0.004, per-call settlement adds 4 in fees, while ten batch settlements cost 0.04. Batching can absorb up to 3.96 units of incremental delay, collection, and reconciliation cost before it loses its fee advantage."}}, {"@type": "Question", "name": "What if an API vendor will not extend credit to an AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "A small prepaid balance is an alternative. It shifts the exposure to the buyer, who can limit the amount held and specify how unused funds are returned."}}, {"@type": "Question", "name": "How should an agent’s spending authority handle retries and refunds?", "acceptedAnswer": {"@type": "Answer", "text": "Each request carries a unique reference, and the service agreement defines whether a completed result, a timed-out request, or a retry is billable. When the result is uncertain, records are reconciled before charging again. The budget counts settled and pending charges, and a delayed refund does not restore spendable authority until the accounting records confirm it."}}, {"@type": "Question", "name": "How does this relate to AP2 and x402?", "acceptedAnswer": {"@type": "Answer", "text": "Google’s Agent Payments Protocol (AP2) illustrates a payment-agnostic approach to recording delegated authority, and the x402 white paper describes an HTTP-based approach to requesting and presenting payment for internet resources. These protocols motivate the application; the model asks what each billing arrangement costs when the same service, authority, and usage records are held fixed."}}, {"@type": "Question", "name": "Who proposed this model?", "acceptedAnswer": {"@type": "Answer", "text": "Jace Shim (심준규) proposed it in the working paper When Should AI Agents Pay per API Call? Stablecoin micropayments, metered billing, and delegated spending (Version 1.0, Zenodo, 2026, DOI 10.5281/zenodo.24591069), drawing on Chapter 13 of his book Target Money."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Jace Shim", "item": "https://jaceshim.com/en.html"}, {"@type": "ListItem", "position": 2, "name": "Stablecoin research", "item": "https://jaceshim.com/stablecoin/"}, {"@type": "ListItem", "position": 3, "name": "When Should AI Agents Pay per API Call?", "item": "https://jaceshim.com/stablecoin/agentic-api-payments.html"}]}, {"@type": "Book", "@id": "https://jaceshim.com/stablecoin/#target-money", "name": "Target Money", "alternateName": "타겟머니", "author": {"@id": "https://jaceshim.com/#jace-shim"}, "publisher": {"@type": "Organization", "name": "Raon Book"}, "datePublished": "2026", "url": "https://play.google.com/store/books/details/Jace_Shim_Target_Money?id=nIUNEgAAQBAJ", "workExample": {"@type": "Book", "name": "타겟 머니", "inLanguage": "ko", "isbn": "9791124852033", "bookFormat": "https://schema.org/EBook", "datePublished": "2026-07-24", "publisher": {"@type": "Organization", "name": "라온북"}}}, {"@type": "Person", "@id": "https://jaceshim.com/#jace-shim", "name": "Jace Shim", "alternateName": "심준규", "url": "https://jaceshim.com/en.html", "sameAs": ["https://tscbgroup.com/about.html", "https://www.linkedin.com/in/jaceshim/", "https://orcid.org/0009-0008-3118-2966", "https://scholar.google.com/citations?user=YZJKsFYAAAAJ", "https://www.wikidata.org/wiki/Q55731441", "https://isni.org/isni/0000000477651338", "https://www.nl.go.kr/isni/0000000477651338", "https://librarian.nl.go.kr/LI/contents/L20101000000.do?id=KAC201524568", "https://viaf.org/viaf/11146461507227731016", "https://ko.wikipedia.org/wiki/%EC%8B%AC%EC%A4%80%EA%B7%9C", "https://brunch.co.kr/@jaceshim", "https://blog.naver.com/shim5578"]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body><header><div class="wrap bar"><a class="brand" href="../en.html">Jace Shim</a>
-<nav aria-label="Main navigation"><a href="../en.html">Home</a><a href="../research/">Research</a><a href="../frameworks/">GEO Frameworks</a><a href="./">Stablecoin research</a></nav></div></header>
-<main>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-head">
+  <div class="masthead"><a class="brand" href="../en.html">Jace Shim</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="navwrap">
+    <nav class="nav" id="site-nav" aria-label="주 메뉴">
+      <span class="navgrp">
+  <a href="../en.html">Home</a>
+  <a href="../books.html">Books</a>
+  <a href="../about.html">About</a>
+  <a href="../papers/" aria-current="page">Papers</a>
+      </span>
+      <span class="navgrp">
+  <a href="../essays/">Essays</a>
+  <a href="../frameworks/">Frameworks</a>
+  <a href="../contact.html">Contact</a>
+      </span>
+      <span class="lang"><a href="../papers/" hreflang="ko" lang="ko">KR</a><span class="sep">·</span><a href="../stablecoin/agentic-api-payments.html" hreflang="en" lang="en" aria-current="true">EN</a></span>
+    </nav>
+  </div>
+</header>
+<main id="main">
 <div class="hero"><div class="wrap"><p class="crumb"><a href="../en.html">Jace Shim</a> › <a href="./">Stablecoin research</a> › Agentic API payments</p>
 <p class="eyebrow">Conceptual model · Working paper, November 2026</p>
 <h1>When Should AI Agents Pay per API Call?</h1><p class="sub">Stablecoin micropayments, metered billing, and delegated spending</p></div></div>
@@ -157,4 +187,28 @@ footer{background:var(--dark);color:#e0e9ee;padding:1.4rem 0;margin-top:2rem}foo
 <button type="button" data-url="https://jaceshim.com/stablecoin/agentic-api-payments.html" onclick="navigator.clipboard.writeText(this.dataset.url).then(()=>{this.textContent='Link copied'}).catch(()=>{prompt('Copy this link',this.dataset.url)})">Copy link</button>
 </div></section>
 </div></main>
-<footer><div class="wrap"><span>심준규 · Jace Shim · Last updated 2026-11-27</span><a href="../en.html">jaceshim.com</a></div></footer></body></html>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="../en.html">Jace Shim<span>심준규 · 경영학자, 컨설턴트</span></a>
+      <nav class="foot-nav" aria-label="바닥 메뉴">
+        <a href="../en.html">Home</a>
+        <a href="../books.html">Books</a>
+        <a href="../about.html">About</a>
+        <a href="../papers/">Papers</a>
+        <a href="../essays/">Essays</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-social">
+      <a href="https://www.linkedin.com/in/jaceshim/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://jaceshim.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
+      <a href="https://medium.com/@junkyushim" target="_blank" rel="noopener">Medium ↗</a>
+      <a href="https://brunch.co.kr/@jaceshim" target="_blank" rel="noopener">Brunch ↗</a>
+      <a href="https://jaceshim.tistory.com" target="_blank" rel="noopener">Tistory ↗</a>
+      <a href="https://t.me/insight_b_daily" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+    <p class="foot-legal">© 2026 심준규 (Jace Shim) · 경영학 박사 · 인하대학교 경영학과 겸임교수 · (주)더솔루션컴퍼니비 대표 · <a href="mailto:junkyushim@gmail.com" style="color:var(--muted);text-decoration:none">junkyushim@gmail.com</a></p>
+  </div>
+</footer><script src="../assets/site.js" defer></script>
+</body></html>

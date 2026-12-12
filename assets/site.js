@@ -1,6 +1,47 @@
-/* jaceshim.com — small enhancements: category filters, deep links, contact form */
+/* jaceshim.com — small enhancements: mobile menu, category filters, deep links, contact form */
 (function () {
   "use strict";
+
+  /* mobile menu — the button toggles the drawer below the masthead */
+  function initMenu() {
+    var head = document.querySelector(".site-head");
+    var toggle = document.querySelector(".nav-toggle");
+    if (!head || !toggle) return;
+
+    function setOpen(open) {
+      document.body.classList.toggle("nav-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    }
+
+    toggle.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      setOpen(!document.body.classList.contains("nav-open"));
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && document.body.classList.contains("nav-open")) setOpen(false);
+    });
+
+    document.addEventListener("click", function (ev) {
+      if (!document.body.classList.contains("nav-open")) return;
+      if (!head.contains(ev.target)) setOpen(false);
+    });
+
+    var nav = document.getElementById("site-nav");
+    if (nav) {
+      nav.addEventListener("click", function (ev) {
+        if (ev.target.closest("a")) setOpen(false);
+      });
+    }
+
+    var wide = window.matchMedia("(min-width: 701px)");
+    var onChange = function () { if (wide.matches) setOpen(false); };
+    if (wide.addEventListener) wide.addEventListener("change", onChange);
+    else if (wide.addListener) wide.addListener(onChange);
+  }
+
+  initMenu();
 
   function splitCats(el) {
     return (el.getAttribute("data-cat") || "").split(/\s+/).filter(Boolean);
