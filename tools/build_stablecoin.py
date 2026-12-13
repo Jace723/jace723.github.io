@@ -82,7 +82,7 @@ def svg_desktop(L):
     Cc = dict(x=706, w=246)
     for n in L["l1"] + L["l2"]:
         n.pop("up", None)
-    out = [f'<svg class="d" viewBox="0 0 952 396" width="952" height="396" role="img" aria-label="{esc(L["alt"])}">']
+    out = [f'<svg class="d" viewBox="-6 -6 964 408" width="964" height="408" role="img" aria-label="{esc(L["alt"])}">']
     # layer 1
     out.append('<line x1="0" y1="24" x2="0" y2="136" stroke="#111827" stroke-width="2"/>')
     out.append(f'<text x="14" y="35" font-size="9" font-weight="700" letter-spacing="1.6" fill="#6d7684">{esc(L["layer1_no"])}</text>')
@@ -147,7 +147,7 @@ LABELS = {
         layer1_no="LAYER 01 · PAYMENT", layer1="결제 레이어",
         layer2_no="LAYER 02 · GOVERNANCE", layer2="거버넌스 레이어",
         boundary="분리 경계 · SEPARATION BOUNDARY",
-        interest="이자", interest_note="준비자산 이자만 위 레이어로",
+        interest="이자만", interest_note="준비자산 이자만 위 레이어로",
         l1=[dict(kicker="준비자산", title="원화 준비자산", m1="예금 30% · 단기국채 70%", m2="매일 대사"),
             dict(kicker="결제 코인", title="Care Cash (KRWC)", m1="원화 1:1 상환", m2="보유 수익 0% · 무이자"),
             dict(kicker="지급 조건", title="조건부 지출", m1="증거가 확인된 몫부터", m2="조건을 통과한 지출만")],
@@ -160,7 +160,7 @@ LABELS = {
         layer1_no="LAYER 01 · PAYMENT", layer1="Payment layer",
         layer2_no="LAYER 02 · GOVERNANCE", layer2="Governance layer",
         boundary="SEPARATION BOUNDARY",
-        interest="interest", interest_note="Only reserve interest moves up a layer",
+        interest="interest only", interest_note="Only reserve interest moves up a layer",
         l1=[dict(kicker="RESERVE", title="Won reserve assets", m1="30% deposits · 70% sovereign", m2="Reconciled daily"),
             dict(kicker="PAYMENT COIN", title="Care Cash (KRWC)", m1="Redeemable 1:1 in won", m2="No yield to holders"),
             dict(kicker="RELEASE", title="Conditional payment", m1="Against confirmed evidence", m2="Only what the condition clears")],
@@ -173,7 +173,7 @@ LABELS = {
         layer1_no="LAYER 01 · PAYMENT", layer1="支付层",
         layer2_no="LAYER 02 · GOVERNANCE", layer2="治理层",
         boundary="分离边界 · SEPARATION BOUNDARY",
-        interest="利息", interest_note="只有准备资产利息上升到上层",
+        interest="只有利息", interest_note="只有准备资产利息上升到上层",
         l1=[dict(kicker="准备资产", title="韩元准备资产", m1="存款30% · 短期国债70%", m2="每日核对"),
             dict(kicker="支付货币", title="Care Cash（KRWC）", m1="按1:1兑回韩元", m2="不计收益"),
             dict(kicker="支付条件", title="条件性支付", m1="以已确认证据为限", m2="通过条件才结算")],
