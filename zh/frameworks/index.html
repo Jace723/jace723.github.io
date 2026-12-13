@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>框架 | 沈俊圭 — AI营销、稳定币与ESG战略模型</title>
-<meta name="description" content="沈俊圭提出的战略框架汇总：赢家通吃框架（WTA）与3C-AI、VRIO-D、STQP、E-E-A-T-C，稳定币信任向量，ESG的A²C²与答案洗白的定义与用法。">
+<meta name="description" content="沈俊圭提出的战略框架汇总：赢家通吃框架（WTA）与3C-AI、VRIO-D、STQP、E-E-A-T-C，稳定币支付货币与治理代币的区分、Care Cash（KRWC）与GOVC设计白皮书与信任向量，ESG的A²C²与答案洗白的定义与用法。">
 <meta name="author" content="Jace Shim (심준규)">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://jaceshim.com/zh/frameworks/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jace Shim · 심준규">
 <meta property="og:title" content="框架 | 沈俊圭 — AI营销、稳定币与ESG战略模型">
-<meta property="og:description" content="沈俊圭提出的战略框架汇总：赢家通吃框架（WTA）与3C-AI、VRIO-D、STQP、E-E-A-T-C，稳定币信任向量，ESG的A²C²与答案洗白的定义与用法。">
+<meta property="og:description" content="沈俊圭提出的战略框架汇总：赢家通吃框架（WTA）与3C-AI、VRIO-D、STQP、E-E-A-T-C，稳定币支付货币与治理代币的区分、Care Cash（KRWC）与GOVC设计白皮书与信任向量，ESG的A²C²与答案洗白的定义与用法。">
 <meta property="og:url" content="https://jaceshim.com/zh/frameworks/">
 <meta property="og:image" content="https://jaceshim.com/jace-shim.jpg">
 <meta property="og:locale" content="zh_CN">
@@ -46,7 +46,40 @@
 .fw-grid .tag{margin-left:.1rem}
 .fw-note{margin-top:1.4rem;font-size:.86rem;line-height:1.8;color:var(--muted)}
 .fw-note a{font-weight:600}
-@media(max-width:700px){.fw-grid{grid-template-columns:1fr}.fw-feature{padding:1.15rem 1.2rem}}
+.fw-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:2.1rem 0 .1rem;font-size:1.04rem;letter-spacing:-.02em}
+.fw-sub .en{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+.fw-subnote{margin:.2rem 0 0;font-size:.9rem;line-height:1.75;color:var(--muted)}
+.fw-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.coin-duo{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1rem}
+.coin-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.4rem;padding:1.55rem 1.5rem 1.3rem;text-decoration:none;color:inherit;background:radial-gradient(130% 100% at 100% 0%,var(--c-soft) 0%,#ffffff 58%);border:1px solid #dde7f0;border-radius:12px;box-shadow:0 1px 1px rgba(15,23,42,.03),0 26px 44px -40px rgba(15,23,42,.55);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s var(--ease)}
+.coin-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--c)}
+.coin-card:hover{transform:translateY(-3px);border-color:#c9dbea;box-shadow:0 3px 4px rgba(15,23,42,.04),0 30px 50px -38px rgba(15,23,42,.55)}
+.coin-krwc{--c:#0f766e;--c-soft:#e6f3f0}
+.coin-govc{--c:#123f66;--c-soft:#e8eff7}
+.coin-defs{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.7rem}
+.cd{background:#fff;border:1px solid var(--rule-soft);border-top:3px solid var(--c);border-radius:10px;padding:1.15rem 1.25rem;box-shadow:0 1px 1px rgba(15,23,42,.02),0 16px 30px -30px rgba(15,23,42,.4)}
+.cd-coin{--c:#0f766e}
+.cd-token{--c:#123f66}
+.cd-label{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.cd h3{margin:.4rem 0 .25rem;font-size:1rem;letter-spacing:-.02em}
+.cd p{margin:0;font-size:.89rem;line-height:1.75;color:var(--ink-2)}
+.coin-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;margin-bottom:.1rem;padding-bottom:.6rem;border-bottom:1px solid var(--c-soft)}
+.coin-kicker{font-size:.66rem;font-weight:700;letter-spacing:.15em;color:var(--c)}
+.coin-role{font-size:.66rem;font-weight:700;letter-spacing:.05em;color:var(--c);background:var(--c-soft);border-radius:999px;padding:.14rem .58rem;white-space:nowrap}
+.coin-card h3{margin:0;font-size:clamp(1.2rem,2vw,1.42rem);letter-spacing:-.03em;line-height:1.3}
+.coin-card h3 span{font-size:.8em;font-weight:500;color:var(--c);letter-spacing:0}
+.coin-en{margin:0;font-size:.77rem;line-height:1.55;color:var(--muted-2)}
+.coin-meta{margin:0;font-size:.73rem;line-height:1.6;color:var(--muted-2);letter-spacing:.01em}
+.coin-q{margin:.5rem 0 0;font-size:1.02rem;font-weight:650;line-height:1.5;color:var(--ink)}
+.coin-body{margin:.3rem 0 0;font-size:.92rem;line-height:1.75;color:var(--ink-2)}
+.coin-keys{list-style:none;margin:.55rem 0 0;padding:0;display:grid;gap:.3rem;font-size:.86rem;line-height:1.6;color:var(--ink-2)}
+.coin-keys li{position:relative;padding-left:1.05rem;margin:0}
+.coin-keys li:before{content:"";position:absolute;left:0;top:.52em;width:.4rem;height:.4rem;border-radius:50%;background:var(--c)}
+.coin-go{margin-top:auto;padding-top:.85rem;font-size:.86rem;font-weight:700;color:var(--c)}
+.coin-bridge{display:grid;gap:.1rem;max-width:none;margin:.6rem 0 0;padding:.9rem 1.15rem;background:#f4f8fc;border:1px solid #e2ebf4;border-radius:8px;font-size:.9rem;line-height:1.72;color:var(--ink-2)}
+.coin-bridge b{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark)}
+@media(max-width:900px){.coin-duo,.coin-defs{grid-template-columns:1fr}.fw-grid.three{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.fw-grid,.fw-grid.three{grid-template-columns:1fr}.fw-feature{padding:1.15rem 1.2rem}.coin-card{padding:1.3rem 1.25rem 1.15rem}.coin-q{font-size:.98rem}}
 </style>
 </head>
 <body>
@@ -115,7 +148,76 @@
 </section>
 
 <section id="stablecoin"><h2>稳定币 · 数字货币</h2>
-<p class="fw-lead">处理把支付绑定到条件与已验证结果上的问题。在《Target Money》与研究论文中提出无预缴入驻、条件支付的隐性成本、已验证减排的结算等模型。信任越贵的交易，以什么作为证据越是设计的核心。</p>
+<p class="fw-lead">用于支付的货币与获取系统价值的代币是两种不同的工具。本节从这一区分出发，介绍为照护支付设计的两个代币、支撑它们的代币经济学，以及其后的支付模型。信任越贵的交易，以什么作为证据越是设计的核心。</p>
+
+<h3 class="fw-sub">货币与代币有什么不同 <span class="en">Coin and token</span></h3>
+<div class="coin-defs">
+  <div class="cd cd-coin">
+    <span class="cd-label">稳定币 · 货币与支付层</span>
+    <h3>货币（Coin）</h3>
+    <p>与现金按1:1固定价值、用于实际照护与目的性支付的货币。不附加利息与价格波动，保持支付手段的可靠性。Care Cash（KRWC）在这一位置。</p>
+  </div>
+  <div class="cd cd-token">
+    <span class="cd-label">治理代币 · 资本与决策层</span>
+    <h3>代币（Token）</h3>
+    <p>这里的代币不是支付手段，而是获取结算之外产生的手续费与准备资产收益、并决定验证与政策规则的资本与治理工具。GOVC在这一位置。</p>
+  </div>
+</div>
+
+<div class="coin-duo">
+<a class="coin-card coin-krwc" href="/stablecoin/care-cash-krwc.html">
+  <div class="coin-top"><span class="coin-kicker">DESIGN WHITE PAPER · 01</span><span class="coin-role">支付货币（Coin）</span></div>
+  <h3>Care Cash <span>(KRWC)</span></h3>
+  <p class="coin-en">与韩元联动的支付用稳定币 · 技术与监管设计白皮书</p>
+  <p class="coin-meta">《Target Money》第15章 · DOI 10.5281/zenodo.24612001</p>
+  <p class="coin-q">照护费用以什么证据支付？</p>
+  <p class="coin-body">与韩元按1:1固定价值的支付用稳定币。按条件结算实际照护费用，白皮书设计发行与赎回、准备资产构成与每日核对、条件性支付流程，以及实施前必须通过的关口。</p>
+  <ul class="coin-keys">
+    <li>1:1韩元参照 · 准备资产示例：韩元存款30% / 短期国债70%</li>
+    <li>不向持有者支付利息与收益</li>
+    <li>对已确认证据的部分先行条件性支付</li>
+  </ul>
+  <span class="coin-go">阅读白皮书 →</span>
+</a>
+<a class="coin-card coin-govc" href="/stablecoin/care-governance-token-govc.html">
+  <div class="coin-top"><span class="coin-kicker">DESIGN WHITE PAPER · 02</span><span class="coin-role">治理代币（Token）</span></div>
+  <h3>Care Governance Token <span>(GOVC)</span></h3>
+  <p class="coin-en">与支付分离的治理代币 · 技术与资本设计白皮书</p>
+  <p class="coin-meta">《Target Money》第16章 · DOI 10.5281/zenodo.24612003</p>
+  <p class="coin-q">照护支付系统创造的价值由谁获取？</p>
+  <p class="coin-body">不是支付手段的治理代币。获取平台手续费与准备资产利息产生的价值，并在限定授权范围内验证政策与分配决定。</p>
+  <ul class="coin-keys">
+    <li>获取手续费收益与准备资产利息</li>
+    <li>以投票验证分配、归属与后备安排</li>
+    <li>准备资产适格性、赎回权与敏感记录访问留在投票之外</li>
+  </ul>
+  <span class="coin-go">阅读白皮书 →</span>
+</a>
+</div>
+<p class="coin-bridge"><b>为什么是两个代币</b>若把支付的稳定性与系统的价值获取重叠在同一资产上，赎回会引发增发，两种价值一起动摇。Terra–Luna就是例子。把支付货币与治理代币分开，监管、会计与激励设计才能同时成立。</p>
+
+<h3 class="fw-sub">核心代币概念与代币经济学 <span class="en">Target Money, Chapters 4 · 7 · 11</span></h3>
+<p class="fw-subnote">支撑两部白皮书的概念模型：为什么要分开代币，以及未定价的价值与条件如何承载在货币中。</p>
+<div class="fw-grid three">
+  <a href="/stablecoin/side-value-catcher.html">
+    <h3>侧价值捕获代币经济学 <span class="tag" lang="en">英文</span></h3>
+    <p class="q">为什么把支付代币与获取价值的代币分开？</p>
+    <p>支付代币以固定价值结算且不支付收益，治理代币获取手续费与准备资产利息产生的价值。前提是一项资产无法同时充当稳定的交换手段与随生态上涨的投资工具，因此把两个资本层分开。</p>
+  </a>
+  <a href="/stablecoin/exogenous-value-monetization.html">
+    <h3>外生价值货币化模型 <span class="tag" lang="en">英文</span></h3>
+    <p class="q">市场未定价的环境与社会价值如何结算？</p>
+    <p>把碳减排与生物多样性成果转换为可验证数据，以稳定支付单位结算。提出以成果量乘以标准价格、证据完整性系数与时间、设备衰减折扣的货币化函数。它是四大信任向量架构的第四个向量。</p>
+  </a>
+  <a href="/stablecoin/programmable-money-three-layers.html">
+    <h3>目的结合型货币三层结构 <span class="tag" lang="en">英文</span></h3>
+    <p class="q">把支付绑定到条件上时，应当把什么分开？</p>
+    <p>把责任分为价值、目的、证据三层：代币负责结算，协议确定条件，证据流程判断条件是否满足。证据要求经常变化而结算义务保持稳定时，分层更有利。</p>
+  </a>
+</div>
+
+<h3 class="fw-sub">支付设计模型 <span class="en">条件性与已验证支付</span></h3>
+<p class="fw-subnote">把支付绑定到条件与已验证结果的四种模型，适用于照护、碳、供应链等确认成本很高的领域。</p>
 <div class="fw-grid">
   <a href="/stablecoin/four-vectors-of-trust.html">
     <h3>四大信任向量架构 <span class="en">Four Vectors of Trust</span> <span class="tag" lang="en">英文</span></h3>
@@ -138,7 +240,7 @@
     <p>把更正与重复主张的控制附加在已验证减排量上进行结算的模型。处理可以事后更正的支付结构。</p>
   </a>
 </div>
-<p class="fw-note">这一领域的研究以英文页面整理。完整的支付模型列表见研究页面。</p>
+<p class="fw-note">这一领域的模型与白皮书以英文撰写。完整模型列表见<a href="/research/">研究页面</a>，DOI与原文PDF见<a href="/papers/">论文列表</a>。</p>
 </section>
 
 <section id="esg"><h2>ESG</h2>
