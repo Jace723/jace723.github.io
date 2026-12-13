@@ -4,12 +4,13 @@ switch, drawer behaviour — at 390 / 768 / 1280 px.
 
 Usage: python3 tools/render_check.py [page ...]
 """
+import os
 import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-BASE = "http://127.0.0.1:8765/"
+BASE = os.environ.get("BASE") or "http://127.0.0.1:8765/"
 DEFAULT_PAGES = ["index.html", "en.html", "about.html", "books.html", "papers/",
                  "essays/", "frameworks/ko.html", "frameworks/", "contact.html"]
 WIDTHS = [390, 768, 1280]
@@ -71,7 +72,7 @@ def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
     problems = 0
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROME_BIN") or None)
         ctx = browser.new_context()
         page = ctx.new_page()
         errors = []

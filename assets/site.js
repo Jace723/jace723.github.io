@@ -8,7 +8,7 @@
     ko: {
       open: "메뉴 열기", close: "메뉴 닫기", all: "전체",
       sent: "문의가 전송되었습니다. 확인 후 회신드리겠습니다.",
-      invalid: "이름, 소속, 이메일, 문의 내용을 모두 적어 주세요.",
+      invalid: "이름, 이메일, 문의 내용을 적어 주세요. 소속은 비워 두셔도 됩니다.",
       sending: "보내는 중입니다…", sendingBtn: "보내는 중…",
       failed: "메일을 보내지 못했습니다. 잠시 뒤 다시 시도하시거나 junkyushim@gmail.com으로 보내 주세요.",
       send: "보내기"
@@ -16,7 +16,7 @@
     en: {
       open: "Open menu", close: "Close menu", all: "All",
       sent: "Your message has been sent. I will reply after reviewing it.",
-      invalid: "Please fill in your name, affiliation, email, and message.",
+      invalid: "Please fill in your name, email, and message. Organization is optional.",
       sending: "Sending…", sendingBtn: "Sending…",
       failed: "The message could not be sent. Please try again shortly or write to junkyushim@gmail.com.",
       send: "Send"
@@ -24,7 +24,7 @@
     zh: {
       open: "打开菜单", close: "关闭菜单", all: "全部",
       sent: "留言已发送，确认后将尽快回复。",
-      invalid: "请填写姓名、所属、邮箱和咨询内容。",
+      invalid: "请填写姓名、邮箱和咨询内容，所属机构可以留空。",
       sending: "正在发送…", sendingBtn: "发送中…",
       failed: "未能发送。请稍后重试，或直接发送邮件至 junkyushim@gmail.com。",
       send: "发送"
