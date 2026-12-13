@@ -95,6 +95,12 @@
 .thesis{margin:2.2rem 0 0;padding:1.05rem 1.4rem 1.15rem 1.5rem;border-left:3px solid #0082c8;border-radius:0 12px 12px 0;background:linear-gradient(105deg,rgba(233,245,252,.92) 0%,rgba(255,255,255,0) 74%);max-width:72ch;box-shadow:0 14px 30px -26px rgba(0,130,200,.55)}
 .thesis-kicker{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.02em;color:#0082c8}
 .thesis-p{margin:.6rem 0 0;font-size:1.05rem;line-height:1.92;letter-spacing:-.012em;color:#0f172a}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+#stablecoin>h2,.cmp-h,.folio-krwc .folio-name{-webkit-text-fill-color:#0f172a;color:#0f172a;background:none;filter:none}
+}
+@media print, (forced-colors:active){
+#stablecoin>h2,.cmp-h,.folio-krwc .folio-name{background:none!important;-webkit-text-fill-color:inherit!important;color:#0f172a!important;filter:none!important}
+}
 @media(max-width:860px){
 .cmp{grid-template-columns:1fr}
 .cmp-col{padding:1.1rem 0}
