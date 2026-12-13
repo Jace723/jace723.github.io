@@ -33,36 +33,79 @@
 .fw-sub .en{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
 .fw-subnote{margin:.2rem 0 0;font-size:.9rem;line-height:1.75;color:var(--muted)}
 .fw-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.coin-duo{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1rem}
-.coin-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.4rem;padding:1.55rem 1.5rem 1.3rem;text-decoration:none;color:inherit;background:radial-gradient(130% 100% at 100% 0%,var(--c-soft) 0%,#ffffff 58%);border:1px solid #dde7f0;border-radius:12px;box-shadow:0 1px 1px rgba(15,23,42,.03),0 26px 44px -40px rgba(15,23,42,.55);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s var(--ease)}
-.coin-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--c)}
-.coin-card:hover{transform:translateY(-3px);border-color:#c9dbea;box-shadow:0 3px 4px rgba(15,23,42,.04),0 30px 50px -38px rgba(15,23,42,.55)}
-.coin-krwc{--c:#0f766e;--c-soft:#e6f3f0}
-.coin-govc{--c:#123f66;--c-soft:#e8eff7}
-.coin-defs{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.7rem}
-.cd{background:#fff;border:1px solid var(--rule-soft);border-top:3px solid var(--c);border-radius:10px;padding:1.15rem 1.25rem;box-shadow:0 1px 1px rgba(15,23,42,.02),0 16px 30px -30px rgba(15,23,42,.4)}
-.cd-coin{--c:#0f766e}
-.cd-token{--c:#123f66}
-.cd-label{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
-.cd h3{margin:.4rem 0 .25rem;font-size:1rem;letter-spacing:-.02em}
-.cd p{margin:0;font-size:.89rem;line-height:1.75;color:var(--ink-2)}
-.coin-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;margin-bottom:.1rem;padding-bottom:.6rem;border-bottom:1px solid var(--c-soft)}
-.coin-kicker{font-size:.66rem;font-weight:700;letter-spacing:.15em;color:var(--c)}
-.coin-role{font-size:.66rem;font-weight:700;letter-spacing:.05em;color:var(--c);background:var(--c-soft);border-radius:999px;padding:.14rem .58rem;white-space:nowrap}
-.coin-card h3{margin:0;font-size:clamp(1.2rem,2vw,1.42rem);letter-spacing:-.03em;line-height:1.3}
-.coin-card h3 span{font-size:.8em;font-weight:500;color:var(--c);letter-spacing:0}
-.coin-en{margin:0;font-size:.77rem;line-height:1.55;color:var(--muted-2)}
-.coin-meta{margin:0;font-size:.73rem;line-height:1.6;color:var(--muted-2);letter-spacing:.01em}
-.coin-q{margin:.5rem 0 0;font-size:1.02rem;font-weight:650;line-height:1.5;color:var(--ink)}
-.coin-body{margin:.3rem 0 0;font-size:.92rem;line-height:1.75;color:var(--ink-2)}
-.coin-keys{list-style:none;margin:.55rem 0 0;padding:0;display:grid;gap:.3rem;font-size:.86rem;line-height:1.6;color:var(--ink-2)}
-.coin-keys li{position:relative;padding-left:1.05rem;margin:0}
-.coin-keys li:before{content:"";position:absolute;left:0;top:.52em;width:.4rem;height:.4rem;border-radius:50%;background:var(--c)}
-.coin-go{margin-top:auto;padding-top:.85rem;font-size:.86rem;font-weight:700;color:var(--c)}
-.coin-bridge{display:grid;gap:.1rem;max-width:none;margin:.6rem 0 0;padding:.9rem 1.15rem;background:#f4f8fc;border:1px solid #e2ebf4;border-radius:8px;font-size:.9rem;line-height:1.72;color:var(--ink-2)}
-.coin-bridge b{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark)}
-@media(max-width:900px){.coin-duo,.coin-defs{grid-template-columns:1fr}.fw-grid.three{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.fw-grid,.fw-grid.three{grid-template-columns:1fr}.fw-feature{padding:1.15rem 1.2rem}.coin-card{padding:1.3rem 1.25rem 1.15rem}.coin-q{font-size:.98rem}}
+/* stablecoin — two-layer figure, comparison columns, white-paper folio ---- */
+.sb-mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace!important;font-variant-ligatures:none;font-feature-settings:"tnum" 1}
+.cmp{display:grid;grid-template-columns:1fr 1fr;margin-top:1.7rem;border-top:2px solid #111827}
+.cmp-col{padding:1.15rem 2.1rem 1.2rem 0}
+.cmp-col + .cmp-col{border-left:1px solid #dfe4ea;padding-left:2.2rem;padding-right:0}
+.cmp-idx{display:flex;align-items:baseline;gap:.55rem;margin:0;font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6d7684}
+.cmp-idx b{font-weight:700;font-size:.76rem;letter-spacing:.06em;color:#111827}
+.cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:.7rem 0 0;font-size:clamp(1.5rem,2.7vw,1.95rem);font-weight:700;letter-spacing:-.045em;line-height:1.12;color:#111827}
+.cmp-h em{font-style:normal;font-size:.4em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#96a0ae}
+.cmp-p{margin:.8rem 0 0;font-size:.94rem;line-height:1.85;color:#2b3444}
+.layers{margin:2.2rem 0 0;padding-top:1rem;border-top:1px solid #dfe4ea}
+.layers-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.75rem}
+.layers-fig{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0082c8}
+.layers-title{margin:0;font-size:.95rem;font-weight:650;letter-spacing:-.02em;color:#111827}
+.layers-art{margin-top:1.1rem}
+.layers-art svg{display:block;width:100%;height:auto}
+.layers-art .m{display:none}
+.layers-cap{margin:1rem 0 0;padding-left:.95rem;border-left:2px solid #c9d2dc;font-size:.82rem;line-height:1.78;color:#4b5563;max-width:74ch}
+.folio{display:grid;grid-template-columns:1fr 1fr;margin-top:2.2rem;border:1px solid #d5dae2}
+.folio-panel{display:flex;flex-direction:column;padding:1.7rem 1.85rem 1.6rem;text-decoration:none;background:#fff;color:#111827;transition:background-color .22s var(--ease)}
+.folio-krwc{background:#faf8f2}
+.folio-govc{background:#0f2438;color:#e9eef5}
+.folio-kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:.55rem;margin:0;padding-bottom:.6rem;border-bottom:1px solid rgba(17,24,39,.16);font-size:.63rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5f6b7a}
+.folio-govc .folio-kicker{border-bottom-color:rgba(255,255,255,.2);color:#a6b8cd}
+.folio-no{font-weight:700;letter-spacing:.06em;color:#111827}
+.folio-govc .folio-no{color:#d3b273}
+.folio-name{margin:1rem 0 0;font-size:clamp(1.18rem,2vw,1.42rem);font-weight:700;letter-spacing:-.04em;line-height:1.24;color:#111827}
+.folio-name span{font-size:.66em;font-weight:500;letter-spacing:.02em;color:#5f6b7a}
+.folio-govc .folio-name{color:#f5f8fc}
+.folio-govc .folio-name span{color:#9fb3ca}
+.folio-sub{margin:.5rem 0 0;font-size:.82rem;line-height:1.7;color:#4b5563}
+.folio-govc .folio-sub{color:#bccbdd}
+.folio-src{margin:.45rem 0 0;font-size:.7rem;line-height:1.6;letter-spacing:.01em;color:#77808d}
+.folio-govc .folio-src{color:#8ea4bd}
+.folio-q{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid rgba(17,24,39,.13);font-size:1.05rem;font-weight:650;line-height:1.55;letter-spacing:-.022em;color:#111827}
+.folio-govc .folio-q{border-top-color:rgba(255,255,255,.17);color:#fff}
+.folio-body{margin:.55rem 0 0;font-size:.9rem;line-height:1.8;color:#2b3444}
+.folio-govc .folio-body{color:#c7d4e4}
+.folio-spec{margin:1.2rem 0 0;border-top:1px solid rgba(17,24,39,.16)}
+.folio-spec div{display:grid;grid-template-columns:6.4em 1fr;gap:.85rem;padding:.55rem 0;border-bottom:1px solid rgba(17,24,39,.09)}
+.folio-spec dt{margin:0;padding-top:.1rem;font-size:.66rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#5f6b7a}
+.folio-spec dd{margin:0;font-size:.83rem;line-height:1.65;color:#111827}
+.folio-govc .folio-spec{border-top-color:rgba(255,255,255,.2)}
+.folio-govc .folio-spec div{border-bottom-color:rgba(255,255,255,.1)}
+.folio-govc .folio-spec dt{color:#93a8c0}
+.folio-govc .folio-spec dd{color:#e9eef5}
+.folio-link{display:inline-flex;align-items:center;gap:.45rem;align-self:flex-start;margin-top:auto;padding-top:1.5rem;font-size:.79rem;font-weight:700;letter-spacing:.01em;color:#111827}
+.folio-govc .folio-link{color:#f0d9a8}
+.folio-panel:hover .folio-link{text-decoration:underline;text-underline-offset:.34em;text-decoration-thickness:1px}
+.folio-krwc.folio-panel:hover{background:#f4f1e6}
+.folio-govc.folio-panel:hover{background:#132c45}
+.thesis{margin:2.2rem 0 0;padding:.1rem 0 .1rem 1.5rem;border-left:3px solid #111827;max-width:72ch}
+.thesis-kicker{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#6d7684}
+.thesis-p{margin:.6rem 0 0;font-size:1.05rem;line-height:1.92;letter-spacing:-.012em;color:#111827}
+@media(max-width:860px){
+.cmp{grid-template-columns:1fr}
+.cmp-col{padding:1.1rem 0}
+.cmp-col + .cmp-col{margin-top:1.3rem;border-left:0;border-top:1px solid #dfe4ea;padding:1.3rem 0 0}
+.folio{grid-template-columns:1fr}
+.folio-panel{padding:1.45rem 1.25rem 1.4rem}
+.folio-govc{border-top:1px solid #0f2438}
+.folio-spec div{grid-template-columns:5.6em 1fr;gap:.7rem}
+}
+@media(max-width:760px){
+.layers-art .d{display:none}
+.layers-art .m{display:block}
+.cmp-h{font-size:1.55rem}
+.thesis{padding-left:1.05rem}
+.thesis-p{font-size:1rem;line-height:1.85}
+.folio-spec div{grid-template-columns:1fr;gap:.15rem}
+}
+@media(max-width:900px){.fw-grid.three{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.fw-grid,.fw-grid.three{grid-template-columns:1fr}.fw-feature{padding:1.15rem 1.2rem}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,50 +182,52 @@
 <p class="fw-lead">The coin people pay with and the token that captures what the system earns are different instruments. This section starts from that distinction, then sets out the two tokens designed for care payment, the tokenomics behind them and the settlement models that follow. Where trust is expensive, the design question is what counts as evidence.</p>
 
 <h3 class="fw-sub">What is the difference between a coin and a token? <span class="en">Coin and token</span></h3>
-<div class="coin-defs">
-  <div class="cd cd-coin">
-    <span class="cd-label">Stablecoin · money and payment layer</span>
-    <h3>Coin</h3>
-    <p>A coin is money whose value is fixed 1:1 to cash and used to pay for actual care and other purpose-bound purchases. It carries no interest and no price volatility, so it stays reliable as a means of payment. Care Cash (KRWC) sits here.</p>
+<div class="cmp">
+  <div class="cmp-col">
+    <p class="cmp-idx"><b>01</b>Money · payment layer</p>
+    <h4 class="cmp-h">Coin <em>Coin</em></h4>
+    <p class="cmp-p">A coin is money whose value is fixed 1:1 to cash and used to pay for actual care and other purpose-bound purchases. It carries no interest and no price volatility, so it stays reliable as a means of payment. Care Cash (KRWC) sits here.</p>
   </div>
-  <div class="cd cd-token">
-    <span class="cd-label">Governance token · capital and decision layer</span>
-    <h3>Token</h3>
-    <p>A token here is not a means of payment. It captures fee and reserve income that arises outside settlement and decides verification and policy rules: the capital and governance layer. GOVC sits here.</p>
+  <div class="cmp-col">
+    <p class="cmp-idx"><b>02</b>Capital · governance layer</p>
+    <h4 class="cmp-h">Token <em>Token</em></h4>
+    <p class="cmp-p">A token here is not a means of payment. It captures fee and reserve income that arises outside settlement and decides verification and policy rules: the capital and governance layer. GOVC sits here.</p>
   </div>
 </div>
 
-<div class="coin-duo">
-<a class="coin-card coin-krwc" href="../stablecoin/care-cash-krwc.html">
-  <div class="coin-top"><span class="coin-kicker">DESIGN WHITE PAPER · 01</span><span class="coin-role">Payment coin (Coin)</span></div>
-  <h3>Care Cash <span>(KRWC)</span></h3>
-  <p class="coin-en">Won-pegged stablecoin for payment · Technical and regulatory design white paper</p>
-  <p class="coin-meta">Target Money, Chapter 15 · DOI 10.5281/zenodo.24612001</p>
-  <p class="coin-q">What evidence releases payment for care?</p>
-  <p class="coin-body">A payment stablecoin designed to hold its value 1:1 against the won. It settles care payments against conditions, and the white paper designs issuance and redemption, a reserve mix with daily reconciliation, conditional release, and the gates an implementation must pass.</p>
-  <ul class="coin-keys">
-    <li>1:1 won reference · illustrative reserve of 30% won deposits and 70% short-dated sovereign paper</li>
-    <li>No interest or yield paid to holders</li>
-    <li>Releases the supported portion first, against evidence</li>
-  </ul>
-  <span class="coin-go">Read the white paper →</span>
-</a>
-<a class="coin-card coin-govc" href="../stablecoin/care-governance-token-govc.html">
-  <div class="coin-top"><span class="coin-kicker">DESIGN WHITE PAPER · 02</span><span class="coin-role">Governance token (Token)</span></div>
-  <h3>Care Governance Token <span>(GOVC)</span></h3>
-  <p class="coin-en">Governance token separate from payment · Technical and capital-engineering design white paper</p>
-  <p class="coin-meta">Target Money, Chapter 16 · DOI 10.5281/zenodo.24612003</p>
-  <p class="coin-q">Who captures the value the care payment system creates?</p>
-  <p class="coin-body">A governance token, not a means of payment. It captures value from platform fees and interest on reserve assets, and verifies the policy and allocation decisions made inside a defined mandate.</p>
-  <ul class="coin-keys">
-    <li>Captures fee revenue and reserve interest</li>
-    <li>Votes on allocation, vesting and backstops</li>
-    <li>Reserve eligibility, redemption rights and sensitive records stay outside the vote</li>
-  </ul>
-  <span class="coin-go">Read the white paper →</span>
-</a>
+<figure class="layers">
+  <div class="layers-head"><span class="layers-fig">Fig. 01</span><p class="layers-title">Two layers of care payment — the payment coin and the governance token</p></div>
+  <div class="layers-art"><svg class="d" viewBox="-6 -6 964 408" width="964" height="408" role="img" aria-label="Diagram of the two care-payment layers. The payment layer runs from won reserve assets through Care Cash (KRWC) to conditional payment; below the separation boundary the governance layer runs from fee and interest income through Care Governance (GOVC) to policy and allocation votes."><line x1="0" y1="24" x2="0" y2="136" stroke="#111827" stroke-width="2"/><text x="14" y="35" font-size="9" font-weight="700" letter-spacing="1.6" fill="#6d7684">LAYER 01 · PAYMENT</text><text x="14" y="62" font-size="15.5" font-weight="700" letter-spacing="-.2" fill="#111827">Payment layer</text><rect x="176" y="24" width="210" height="112" fill="#ffffff" stroke="#d5dae2" stroke-width="1"/><text x="192" y="48" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="#6d7684">RESERVE</text><text x="192" y="79" font-size="16.5" font-weight="700" letter-spacing="-.2" fill="#111827">Won reserve assets</text><text x="192" y="105" font-size="10.8" fill="#4b5563">30% deposits · 70% sovereign</text><text x="192" y="123" font-size="10.8" fill="#4b5563">Reconciled daily</text><rect x="426" y="24" width="240" height="112" fill="#fbf8f0" stroke="#ded6c4" stroke-width="1"/><text x="442" y="48" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="#7a6f5c">PAYMENT COIN</text><text x="442" y="79" font-size="16.5" font-weight="700" letter-spacing="-.2" fill="#111827">Care Cash (KRWC)</text><text x="442" y="105" font-size="10.8" fill="#4a4438">Redeemable 1:1 in won</text><text x="442" y="123" font-size="10.8" fill="#4a4438">No yield to holders</text><rect x="706" y="24" width="246" height="112" fill="#ffffff" stroke="#d5dae2" stroke-width="1"/><text x="722" y="48" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="#6d7684">RELEASE</text><text x="722" y="79" font-size="16.5" font-weight="700" letter-spacing="-.2" fill="#111827">Conditional payment</text><text x="722" y="105" font-size="10.8" fill="#4b5563">Against confirmed evidence</text><text x="722" y="123" font-size="10.8" fill="#4b5563">Only what the condition clears</text><path d="M394 80H421" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="butt"/><path d="M418 75.5L424 80L418 84.5" fill="none" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="square"/><path d="M674 80H701" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="butt"/><path d="M698 75.5L704 80L698 84.5" fill="none" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="square"/><line x1="0" y1="272" x2="0" y2="384" stroke="#111827" stroke-width="2"/><text x="14" y="283" font-size="9" font-weight="700" letter-spacing="1.6" fill="#6d7684">LAYER 02 · GOVERNANCE</text><text x="14" y="310" font-size="15.5" font-weight="700" letter-spacing="-.2" fill="#111827">Governance layer</text><rect x="176" y="272" width="210" height="112" fill="#ffffff" stroke="#d5dae2" stroke-width="1"/><text x="192" y="296" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="#6d7684">REVENUE</text><text x="192" y="327" font-size="16.5" font-weight="700" letter-spacing="-.2" fill="#111827">Fees · interest</text><text x="192" y="353" font-size="10.8" fill="#4b5563">Reserve interest included</text><text x="192" y="371" font-size="10.8" fill="#4b5563">Arises outside settlement</text><rect x="426" y="272" width="240" height="112" fill="#0f2438" stroke="#0f2438" stroke-width="1"/><text x="442" y="296" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="#93a8c0">GOVERNANCE TOKEN</text><text x="442" y="327" font-size="16.5" font-weight="700" letter-spacing="-.2" fill="#f5f8fc">Care Governance (GOVC)</text><text x="442" y="353" font-size="10.8" fill="#b8c7d9">Captures the value</text><text x="442" y="371" font-size="10.8" fill="#b8c7d9">Votes inside the mandate</text><rect x="706" y="272" width="246" height="112" fill="#ffffff" stroke="#d5dae2" stroke-width="1"/><text x="722" y="296" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="#6d7684">DECISION</text><text x="722" y="327" font-size="16.5" font-weight="700" letter-spacing="-.2" fill="#111827">Policy and allocation</text><text x="722" y="353" font-size="10.8" fill="#4b5563">Allocation · vesting · backstop</text><text x="722" y="371" font-size="10.8" fill="#4b5563">Eligibility and redemption: no vote</text><path d="M394 328H421" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="butt"/><path d="M418 323.5L424 328L418 332.5" fill="none" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="square"/><path d="M674 328H701" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="butt"/><path d="M698 323.5L704 328L698 332.5" fill="none" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="square"/><line x1="0" y1="204" x2="952" y2="204" stroke="#8b95a3" stroke-width="1" stroke-dasharray="4 5"/><text x="952" y="196" text-anchor="end" font-size="9" font-weight="600" letter-spacing="1.5" fill="#6d7684">SEPARATION BOUNDARY</text><path d="M281 140V265" stroke="#5f6b7a" stroke-width="1.2" stroke-linecap="butt" stroke-dasharray="3 4"/><path d="M276.5 262L281 268L285.5 262" fill="none" stroke="#5f6b7a" stroke-width="1.2" stroke-linecap="square" stroke-dasharray="3 4"/><text x="271" y="158" text-anchor="end" font-size="10" font-weight="600" fill="#5f6b7a">interest only</text></svg><svg class="m" viewBox="0 0 360 800" width="360" height="800" role="img" aria-label="Diagram of the two care-payment layers. The payment layer runs from won reserve assets through Care Cash (KRWC) to conditional payment; below the separation boundary the governance layer runs from fee and interest income through Care Governance (GOVC) to policy and allocation votes."><text x="8" y="14" font-size="9" font-weight="700" letter-spacing="1.5" fill="#6d7684">LAYER 01 · PAYMENT</text><text x="8" y="36" font-size="13.5" font-weight="700" letter-spacing="-.2" fill="#111827">Payment layer</text><line x1="8" y1="46" x2="352" y2="46" stroke="#dfe4ea" stroke-width="1"/><rect x="8" y="56" width="344" height="76" fill="#ffffff" stroke="#d5dae2" stroke-width="1"/><text x="24" y="73" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#6d7684">RESERVE</text><text x="24" y="97" font-size="14" font-weight="700" letter-spacing="-.2" fill="#111827">Won reserve assets</text><text x="24" y="114" font-size="9.6" fill="#4b5563">30% deposits · 70% sovereign</text><text x="24" y="127" font-size="9.6" fill="#4b5563">Reconciled daily</text><path d="M180 136V149" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="butt"/><path d="M175.5 146L180 152L184.5 146" fill="none" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="square"/><rect x="8" y="164" width="344" height="76" fill="#fbf8f0" stroke="#ded6c4" stroke-width="1"/><text x="24" y="181" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#7a6f5c">PAYMENT COIN</text><text x="24" y="205" font-size="14" font-weight="700" letter-spacing="-.2" fill="#111827">Care Cash (KRWC)</text><text x="24" y="222" font-size="9.6" fill="#4a4438">Redeemable 1:1 in won</text><text x="24" y="235" font-size="9.6" fill="#4a4438">No yield to holders</text><path d="M180 244V257" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="butt"/><path d="M175.5 254L180 260L184.5 254" fill="none" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="square"/><rect x="8" y="272" width="344" height="76" fill="#ffffff" stroke="#d5dae2" stroke-width="1"/><text x="24" y="289" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#6d7684">RELEASE</text><text x="24" y="313" font-size="14" font-weight="700" letter-spacing="-.2" fill="#111827">Conditional payment</text><text x="24" y="330" font-size="9.6" fill="#4b5563">Against confirmed evidence</text><text x="24" y="343" font-size="9.6" fill="#4b5563">Only what the condition clears</text><line x1="8" y1="392" x2="352" y2="392" stroke="#8b95a3" stroke-width="1" stroke-dasharray="4 5"/><text x="352" y="386" text-anchor="end" font-size="8.2" font-weight="600" letter-spacing="1.3" fill="#6d7684">SEPARATION BOUNDARY</text><text x="8" y="410" font-size="9.4" fill="#5f6b7a">Only reserve interest moves up a layer</text><text x="8" y="440" font-size="9" font-weight="700" letter-spacing="1.5" fill="#6d7684">LAYER 02 · GOVERNANCE</text><text x="8" y="462" font-size="13.5" font-weight="700" letter-spacing="-.2" fill="#111827">Governance layer</text><line x1="8" y1="472" x2="352" y2="472" stroke="#dfe4ea" stroke-width="1"/><rect x="8" y="482" width="344" height="76" fill="#ffffff" stroke="#d5dae2" stroke-width="1"/><text x="24" y="499" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#6d7684">REVENUE</text><text x="24" y="523" font-size="14" font-weight="700" letter-spacing="-.2" fill="#111827">Fees · interest</text><text x="24" y="540" font-size="9.6" fill="#4b5563">Reserve interest included</text><text x="24" y="553" font-size="9.6" fill="#4b5563">Arises outside settlement</text><path d="M180 562V575" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="butt"/><path d="M175.5 572L180 578L184.5 572" fill="none" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="square"/><rect x="8" y="590" width="344" height="76" fill="#0f2438" stroke="#0f2438" stroke-width="1"/><text x="24" y="607" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#93a8c0">GOVERNANCE TOKEN</text><text x="24" y="631" font-size="14" font-weight="700" letter-spacing="-.2" fill="#f5f8fc">Care Governance (GOVC)</text><text x="24" y="648" font-size="9.6" fill="#b8c7d9">Captures the value</text><text x="24" y="661" font-size="9.6" fill="#b8c7d9">Votes inside the mandate</text><path d="M180 670V683" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="butt"/><path d="M175.5 680L180 686L184.5 680" fill="none" stroke="#8b95a3" stroke-width="1.2" stroke-linecap="square"/><rect x="8" y="698" width="344" height="76" fill="#ffffff" stroke="#d5dae2" stroke-width="1"/><text x="24" y="715" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#6d7684">DECISION</text><text x="24" y="739" font-size="14" font-weight="700" letter-spacing="-.2" fill="#111827">Policy and allocation</text><text x="24" y="756" font-size="9.6" fill="#4b5563">Allocation · vesting · backstop</text><text x="24" y="769" font-size="9.6" fill="#4b5563">Eligibility and redemption: no vote</text></svg></div>
+  <figcaption class="layers-cap">The dashed line is the separation boundary. Only the interest the reserve earns moves up to the governance layer, and the vote there never reaches the coin's redemption rights, reserve eligibility or access to sensitive records. Payment is conditional on evidence; the vote stays inside its mandate.</figcaption>
+</figure>
+
+<div class="folio">
+  <a class="folio-panel folio-krwc" href="../stablecoin/care-cash-krwc.html">
+    <p class="folio-kicker"><span class="folio-no">01</span>Design white paper · payment coin</p>
+    <h4 class="folio-name">Care Cash <span>(KRWC)</span></h4>
+    <p class="folio-sub">Won-pegged stablecoin for payment · Technical and regulatory design white paper</p>
+    <p class="folio-src">Target Money, Chapter 15 · <span class="sb-mono">DOI 10.5281/zenodo.24612001</span></p>
+    <p class="folio-q">What evidence releases payment for care?</p>
+    <p class="folio-body">A payment stablecoin designed to hold its value 1:1 against the won. It settles care payments against conditions, and the white paper designs issuance and redemption, a reserve mix with daily reconciliation, conditional release, and the gates an implementation must pass.</p>
+    <dl class="folio-spec"><div><dt>Reference</dt><dd>1:1 to the won</dd></div><div><dt>Reserve</dt><dd>30% won deposits · 70% short-dated sovereign, reconciled daily</dd></div><div><dt>Yield to holders</dt><dd>0% — no interest or yield</dd></div><div><dt>Release</dt><dd>The confirmed portion first, against evidence</dd></div></dl>
+    <span class="folio-link">Read the white paper <i aria-hidden="true">→</i></span>
+  </a>
+  <a class="folio-panel folio-govc" href="../stablecoin/care-governance-token-govc.html">
+    <p class="folio-kicker"><span class="folio-no">02</span>Design white paper · governance token</p>
+    <h4 class="folio-name">Care Governance Token <span>(GOVC)</span></h4>
+    <p class="folio-sub">Governance token separate from payment · Technical and capital-engineering design white paper</p>
+    <p class="folio-src">Target Money, Chapter 16 · <span class="sb-mono">DOI 10.5281/zenodo.24612003</span></p>
+    <p class="folio-q">Who captures the value the care payment system creates?</p>
+    <p class="folio-body">A governance token, not a means of payment. It captures value from platform fees and interest on reserve assets, and verifies the policy and allocation decisions made inside a defined mandate.</p>
+    <dl class="folio-spec"><div><dt>Value capture</dt><dd>Platform fees · reserve interest</dd></div><div><dt>Vote</dt><dd>Allocation · vesting · backstop</dd></div><div><dt>Outside the vote</dt><dd>Reserve eligibility · redemption rights · sensitive records</dd></div></dl>
+    <span class="folio-link">Read the white paper <i aria-hidden="true">→</i></span>
+  </a>
 </div>
-<p class="coin-bridge"><b>Why two tokens</b>If the stability of payment and the value capture of the system sit in one asset, redemptions call for new issuance and both values fall together. Terra–Luna is the case. Separating the payment coin from the governance token is what lets regulation, accounting and incentives hold at once.</p>
+
+<div class="thesis">
+  <p class="thesis-kicker">Why two tokens</p>
+  <p class="thesis-p">If the stability of payment and the value capture of the system sit in one asset, redemptions call for new issuance and both values fall together. Terra–Luna is the case. Separating the payment coin from the governance token is what lets regulation, accounting and incentives hold at once.</p>
+</div>
 
 <h3 class="fw-sub">Core coin concepts and tokenomics <span class="en">Target Money, Chapters 4 · 7 · 11</span></h3>
 <p class="fw-subnote">The conceptual models behind the two white papers: why the tokens are separated, and how unpriced value and conditions are carried in money.</p>
