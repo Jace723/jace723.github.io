@@ -41,7 +41,7 @@ def section_of(rel: str) -> str:
 
 NAV_RE = re.compile(r'<nav class="nav" id="site-nav"[^>]*>.*?</nav>', re.S)
 FOOT_RE = re.compile(r'(<p class="foot-label" id="foot-pages">Pages</p>\s*<ul class="foot-list">\n)(.*?)(\s*</ul>)', re.S)
-RES_RE = re.compile(r'(<p class="foot-label" id="foot-research">Research</p>\s*<ul class="foot-list">\n)(.*?)(\s*</ul>)', re.S)
+RES_RE = re.compile(r'(<p class="foot-label" id="foot-focus">Focus areas</p>\s*<ul class="foot-list">\n)(.*?)(\s*</ul>)', re.S)
 
 
 def main():
@@ -65,9 +65,10 @@ def main():
                           for label, k in NAV)
         src = FOOT_RE.sub(lambda m: m.group(1) + pages + m.group(3), src, count=1)
 
-        research = ("          <li><a href=\"/research/\">Research &amp; frameworks</a></li>\n"
+        research = ("          <li><a href=\"/research/#esg\">ESG</a></li>\n"
                     "          <li><a href=\"/stablecoin/\">Stablecoin</a></li>\n"
-                    "          <li><a href=\"/research/#esg\">ESG</a></li>")
+                    "          <li><a href=\"/research/#ai-marketing\">AI Marketing</a></li>\n"
+                    "          <li><a href=\"/research/#business-model-innovation\">Business Models</a></li>")
         src = RES_RE.sub(lambda m: m.group(1) + research + m.group(3), src, count=1)
 
         src = src.replace('<a class="brand" href="../en.html">', '<a class="brand" href="/en.html">')

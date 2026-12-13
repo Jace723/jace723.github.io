@@ -36,11 +36,11 @@ LBL = {"ko": "KR", "en": "EN", "zh": "中文"}
 FOOT = {
     "en": dict(brand="Business scholar and consultant",
                note="Consulting · speaking · research",
-               groups=("Pages", "Research", "Channels"),
+               groups=("Pages", "Focus areas", "Channels"),
                legal="© 2026 Jace Shim"),
     "zh": dict(brand="沈俊圭 · 经营学者、顾问",
                note="咨询 · 演讲 · 研究",
-               groups=("Pages", "Research", "Channels"),
+               groups=("Pages", "Focus areas", "Channels"),
                legal="© 2026 沈俊圭 (Jace Shim)"),
 }
 
@@ -118,7 +118,9 @@ def footer(lang, section):
     p = PATHS[lang]
     f = FOOT[lang]
     pages = "\n".join('          <li><a href="%s">%s</a></li>' % (p[k], l) for l, k in NAV)
-    research_items = [("Research &amp; frameworks", p["research"]), ("Stablecoin", "/stablecoin/" if lang == "en" else "/zh/papers/"), ("ESG", p["research"] + "#esg" if lang == "en" else "/zh/papers/")]
+    research_items = [("ESG", "/research/#esg"), ("Stablecoin", "/stablecoin/"),
+                      ("AI Marketing", "/research/#ai-marketing"),
+                      ("Business Models", "/research/#business-model-innovation")]
     research = "\n".join('          <li><a href="%s">%s</a></li>' % (u, l) for l, u in research_items)
     return f"""<footer class="site-foot">
   <div class="wrap">
@@ -133,8 +135,8 @@ def footer(lang, section):
 {pages}
         </ul>
       </nav>
-      <nav class="foot-group" aria-labelledby="foot-research">
-        <p class="foot-label" id="foot-research">{f['groups'][1]}</p>
+      <nav class="foot-group" aria-labelledby="foot-focus">
+        <p class="foot-label" id="foot-focus">{f['groups'][1]}</p>
         <ul class="foot-list">
 {research}
         </ul>

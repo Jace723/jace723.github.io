@@ -685,7 +685,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 }
 .about-vision {
   margin: 1rem auto 0;
-  max-width: 32ch;
+  max-width: 40ch;
   font-size: clamp(1.06rem, 1.8vw, 1.3rem);
   font-weight: 600;
   line-height: 1.62;
@@ -694,6 +694,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
   text-wrap: balance;
 }
 .about-vision .hl { color: var(--accent); }
+:lang(ko) .about-vision .hl { white-space: nowrap; }
 .portrait-inline { display: none; }
 
 /* about page — credentials as a structured profile list */
@@ -1025,6 +1026,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 
   .sec { padding: 1.9rem 0; }
   .sec-head h2 { font-size: 1.2rem; }
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
 
   .book-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; }
   .bstrip .ttl { font-size: 0.85rem; margin-top: 0.55rem; }
