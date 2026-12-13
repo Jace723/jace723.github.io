@@ -296,7 +296,8 @@ CSS = """/* stablecoin — two-layer figure, comparison columns, white-paper fol
 .folio-govc .folio-name span{color:#9fb3ca}
 .folio-sub{margin:.5rem 0 0;font-size:.82rem;line-height:1.7;color:#4b5563}
 .folio-govc .folio-sub{color:#bccbdd}
-.folio-src{margin:.45rem 0 0;font-size:.7rem;line-height:1.6;letter-spacing:.01em;color:#77808d}
+.folio-src{margin:.45rem 0 0;font-size:.72rem;line-height:1.7;letter-spacing:.01em;color:#77808d}
+.folio-src .sb-mono{font-size:.95em;letter-spacing:0;white-space:nowrap}
 .folio-govc .folio-src{color:#8ea4bd}
 .folio-q{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid rgba(17,24,39,.13);font-size:1.05rem;font-weight:650;line-height:1.55;letter-spacing:-.022em;color:#111827}
 .folio-govc .folio-q{border-top-color:rgba(255,255,255,.17);color:#fff}
@@ -338,6 +339,13 @@ CSS = """/* stablecoin — two-layer figure, comparison columns, white-paper fol
 """
 
 
+def src_line(text):
+    if " · DOI " in text:
+        pre, doi = text.split(" · DOI ")
+        return f'{pre} · <span class="sb-mono">DOI {doi}</span>'
+    return text
+
+
 def spec_rows(rows):
     return "".join(f"<div><dt>{dt}</dt><dd>{dd}</dd></div>" for dt, dd in rows)
 
@@ -373,7 +381,7 @@ def section_body(lang):
     <p class="folio-kicker"><span class="folio-no">01</span>{t['wp01']}</p>
     <h4 class="folio-name">{t['n1']} <span>{t['n1sub']}</span></h4>
     <p class="folio-sub">{t['s1']}</p>
-    <p class="folio-src sb-mono">{t['src1']}</p>
+    <p class="folio-src">{src_line(t['src1'])}</p>
     <p class="folio-q">{t['q1']}</p>
     <p class="folio-body">{t['b1']}</p>
     <dl class="folio-spec">{spec_rows(t['spec1'])}</dl>
@@ -383,7 +391,7 @@ def section_body(lang):
     <p class="folio-kicker"><span class="folio-no">02</span>{t['wp02']}</p>
     <h4 class="folio-name">{t['n2']} <span>{t['n2sub']}</span></h4>
     <p class="folio-sub">{t['s2']}</p>
-    <p class="folio-src sb-mono">{t['src2']}</p>
+    <p class="folio-src">{src_line(t['src2'])}</p>
     <p class="folio-q">{t['q2']}</p>
     <p class="folio-body">{t['b2']}</p>
     <dl class="folio-spec">{spec_rows(t['spec2'])}</dl>
