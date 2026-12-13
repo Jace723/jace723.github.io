@@ -5,8 +5,12 @@
 Replaces the 2x2 rounded "AI slide" cards with
   1) an editorial coin/token comparison (hairline columns, mono index),
   2) an inline SVG two-layer architecture diagram (desktop + mobile, KR/EN/ZH),
-  3) a white-paper folio (warm paper KRWC panel / deep navy GOVC panel),
-  4) a thesis block with a heavy left rule.
+  3) a white-paper folio (iced-blue KRWC card / clear cobalt GOVC card),
+  4) a thesis block with a blue left rule.
+
+Palette: clear white + site accent blue (#0082c8 / #006ba4). No beige, cream,
+khaki gold or murky navy. Depth comes from linear gradients, soft shadows,
+8-12px rounding and gradient headline text.
 
 Usage:
   python3 tools/build_stablecoin.py            # write the three pages
@@ -31,10 +35,26 @@ PREVIEW = {
 # ---------------------------------------------------------------- SVG diagram
 
 C = {
-    "plain": dict(fill="#ffffff", stroke="#d5dae2", kick="#6d7684", title="#111827", meta="#4b5563"),
-    "paper": dict(fill="#fbf8f0", stroke="#ded6c4", kick="#7a6f5c", title="#111827", meta="#4a4438"),
-    "dark": dict(fill="#0f2438", stroke="#0f2438", kick="#93a8c0", title="#f5f8fc", meta="#b8c7d9"),
+    "plain": dict(g="Plain", sh="Soft", stroke="#d5dae2", kick="#6d7684", title="#111827", meta="#4b5563"),
+    "paper": dict(g="Iced", sh="Soft", stroke="#7cc4eb", kick="#0082c8", title="#0f172a", meta="#475569"),
+    "dark": dict(g="Cobalt", sh="Deep", stroke="#006ba4", kick="#bae6fd", title="#ffffff", meta="#e0f2fe"),
 }
+
+
+def defs(pre):
+    """Gradients + soft drop shadows for one diagram (ids prefixed per SVG)."""
+    return (f'<defs>'
+            f'<linearGradient id="{pre}Plain" x1="0" y1="0" x2="0.18" y2="1">'
+            f'<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f7fb"/></linearGradient>'
+            f'<linearGradient id="{pre}Iced" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="#fbfdff"/><stop offset="1" stop-color="#e6f4fd"/></linearGradient>'
+            f'<linearGradient id="{pre}Cobalt" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="#1c9ada"/><stop offset="1" stop-color="#005b96"/></linearGradient>'
+            f'<filter id="{pre}Soft" x="-14%" y="-26%" width="128%" height="162%">'
+            f'<feDropShadow dx="0" dy="2.4" stdDeviation="3.2" flood-color="#0f172a" flood-opacity="0.10"/></filter>'
+            f'<filter id="{pre}Deep" x="-14%" y="-26%" width="128%" height="162%">'
+            f'<feDropShadow dx="0" dy="3.4" stdDeviation="4.4" flood-color="#005b96" flood-opacity="0.30"/></filter>'
+            f'</defs>')
 
 
 def esc(s):
@@ -53,9 +73,9 @@ def arrow(x1, y1, x2, y2, color="#8b95a3", w="1.2", dash=None):
     return f'<path d="M{x1} {y1}V{y2 + 3 * s}" stroke="{color}" stroke-width="{w}" stroke-linecap="butt"{d}/>{head}'
 
 
-def node_d(x, y, w, h, n, kind="plain", kls=1.3):
+def node_d(x, y, w, h, n, kind="plain", kls=1.3, pre="d"):
     c = C[kind]
-    t = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c["fill"]}" stroke="{c["stroke"]}" stroke-width="1"/>'
+    t = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="url(#{pre}{c["g"]})" stroke="{c["stroke"]}" stroke-width="1" filter="url(#{pre}{c["sh"]})"/>'
          f'<text x="{x + 16}" y="{y + 24}" font-size="9.5" font-weight="600" letter-spacing="{kls}" fill="{c["kick"]}">{esc(n["kicker"].upper() if n.get("up", True) else n["kicker"])}</text>'
          f'<text x="{x + 16}" y="{y + 55}" font-size="16.5" font-weight="700" letter-spacing="-.2" fill="{c["title"]}">{esc(n["title"])}</text>'
          f'<text x="{x + 16}" y="{y + 81}" font-size="10.8" fill="{c["meta"]}">{esc(n["m1"])}</text>')
@@ -64,10 +84,10 @@ def node_d(x, y, w, h, n, kind="plain", kls=1.3):
     return t
 
 
-def node_m2(x, y, w, h, n, kind="plain", kls=1.1):
+def node_m2(x, y, w, h, n, kind="plain", kls=1.1, pre="m"):
     """mobile node: kicker / title / meta (one or two meta lines on one baseline pair)."""
     c = C[kind]
-    t = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c["fill"]}" stroke="{c["stroke"]}" stroke-width="1"/>'
+    t = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="url(#{pre}{c["g"]})" stroke="{c["stroke"]}" stroke-width="1" filter="url(#{pre}{c["sh"]})"/>'
          f'<text x="{x + 16}" y="{y + 17}" font-size="8.6" font-weight="600" letter-spacing="{kls}" fill="{c["kick"]}">{esc(n["kicker"])}</text>'
          f'<text x="{x + 16}" y="{y + 41}" font-size="14" font-weight="700" letter-spacing="-.2" fill="{c["title"]}">{esc(n["title"])}</text>')
     metas = [m for m in (n.get("m1"), n.get("m2")) if m]
@@ -83,19 +103,20 @@ def svg_desktop(L):
     for n in L["l1"] + L["l2"]:
         n.pop("up", None)
     out = [f'<svg class="d" viewBox="-6 -6 964 408" width="964" height="408" role="img" aria-label="{esc(L["alt"])}">']
+    out.append(defs("d"))
     # layer 1
-    out.append('<line x1="0" y1="24" x2="0" y2="136" stroke="#111827" stroke-width="2"/>')
-    out.append(f'<text x="14" y="35" font-size="9" font-weight="700" letter-spacing="1.6" fill="#6d7684">{esc(L["layer1_no"])}</text>')
-    out.append(f'<text x="14" y="62" font-size="15.5" font-weight="700" letter-spacing="-.2" fill="#111827">{esc(L["layer1"])}</text>')
+    out.append('<line x1="0" y1="24" x2="0" y2="136" stroke="#0082c8" stroke-width="2"/>')
+    out.append(f'<text x="14" y="35" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0082c8">{esc(L["layer1_no"])}</text>')
+    out.append(f'<text x="14" y="62" font-size="15.5" font-weight="700" letter-spacing="-.2" fill="#0f172a">{esc(L["layer1"])}</text>')
     out.append(node_d(A["x"], 24, A["w"], 112, L["l1"][0], "plain", L["kls"]))
     out.append(node_d(B["x"], 24, B["w"], 112, L["l1"][1], "paper", L["kls"]))
     out.append(node_d(Cc["x"], 24, Cc["w"], 112, L["l1"][2], "plain", L["kls"]))
     out.append(arrow(A["x"] + A["w"] + 8, 80, A["x"] + A["w"] + 38, 80))
     out.append(arrow(B["x"] + B["w"] + 8, 80, B["x"] + B["w"] + 38, 80))
     # layer 2
-    out.append('<line x1="0" y1="272" x2="0" y2="384" stroke="#111827" stroke-width="2"/>')
-    out.append(f'<text x="14" y="283" font-size="9" font-weight="700" letter-spacing="1.6" fill="#6d7684">{esc(L["layer2_no"])}</text>')
-    out.append(f'<text x="14" y="310" font-size="15.5" font-weight="700" letter-spacing="-.2" fill="#111827">{esc(L["layer2"])}</text>')
+    out.append('<line x1="0" y1="272" x2="0" y2="384" stroke="#0082c8" stroke-width="2"/>')
+    out.append(f'<text x="14" y="283" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0082c8">{esc(L["layer2_no"])}</text>')
+    out.append(f'<text x="14" y="310" font-size="15.5" font-weight="700" letter-spacing="-.2" fill="#0f172a">{esc(L["layer2"])}</text>')
     out.append(node_d(A["x"], 272, A["w"], 112, L["l2"][0], "plain", L["kls"]))
     out.append(node_d(B["x"], 272, B["w"], 112, L["l2"][1], "dark", L["kls"]))
     out.append(node_d(Cc["x"], 272, Cc["w"], 112, L["l2"][2], "plain", L["kls"]))
@@ -103,7 +124,7 @@ def svg_desktop(L):
     out.append(arrow(B["x"] + B["w"] + 8, 328, B["x"] + B["w"] + 38, 328))
     # separation boundary + the one flow that crosses it
     out.append(f'<line x1="0" y1="204" x2="952" y2="204" stroke="#8b95a3" stroke-width="1" stroke-dasharray="4 5"/>')
-    out.append(f'<text x="952" y="196" text-anchor="end" font-size="9" font-weight="600" letter-spacing="1.5" fill="#6d7684">{esc(L["boundary"])}</text>')
+    out.append(f'<text x="952" y="196" text-anchor="end" font-size="9" font-weight="600" letter-spacing="1.5" fill="#0082c8">{esc(L["boundary"])}</text>')
     out.append(arrow(281, 140, 281, 268, color="#5f6b7a", dash="3 4"))
     out.append(f'<text x="271" y="158" text-anchor="end" font-size="10" font-weight="600" fill="#5f6b7a">{esc(L["interest"])}</text>')
     out.append("</svg>")
@@ -112,8 +133,9 @@ def svg_desktop(L):
 
 def svg_mobile(L):
     out = [f'<svg class="m" viewBox="0 0 360 800" width="360" height="800" role="img" aria-label="{esc(L["alt"])}">']
-    out.append(f'<text x="8" y="14" font-size="9" font-weight="700" letter-spacing="1.5" fill="#6d7684">{esc(L["layer1_no"])}</text>')
-    out.append(f'<text x="8" y="36" font-size="13.5" font-weight="700" letter-spacing="-.2" fill="#111827">{esc(L["layer1"])}</text>')
+    out.append(defs("m"))
+    out.append(f'<text x="8" y="14" font-size="9" font-weight="700" letter-spacing="1.5" fill="#0082c8">{esc(L["layer1_no"])}</text>')
+    out.append(f'<text x="8" y="36" font-size="13.5" font-weight="700" letter-spacing="-.2" fill="#0f172a">{esc(L["layer1"])}</text>')
     out.append('<line x1="8" y1="46" x2="352" y2="46" stroke="#dfe4ea" stroke-width="1"/>')
     y = 56
     kinds = ["plain", "paper", "plain"]
@@ -123,10 +145,10 @@ def svg_mobile(L):
             out.append(arrow(180, y + 80, 180, y + 96, color="#8b95a3"))
         y += 108
     out.append('<line x1="8" y1="392" x2="352" y2="392" stroke="#8b95a3" stroke-width="1" stroke-dasharray="4 5"/>')
-    out.append(f'<text x="352" y="386" text-anchor="end" font-size="8.2" font-weight="600" letter-spacing="1.3" fill="#6d7684">{esc(L["boundary"])}</text>')
+    out.append(f'<text x="352" y="386" text-anchor="end" font-size="8.2" font-weight="600" letter-spacing="1.3" fill="#0082c8">{esc(L["boundary"])}</text>')
     out.append(f'<text x="8" y="410" font-size="9.4" fill="#5f6b7a">{esc(L["interest_note"])}</text>')
-    out.append(f'<text x="8" y="440" font-size="9" font-weight="700" letter-spacing="1.5" fill="#6d7684">{esc(L["layer2_no"])}</text>')
-    out.append(f'<text x="8" y="462" font-size="13.5" font-weight="700" letter-spacing="-.2" fill="#111827">{esc(L["layer2"])}</text>')
+    out.append(f'<text x="8" y="440" font-size="9" font-weight="700" letter-spacing="1.5" fill="#0082c8">{esc(L["layer2_no"])}</text>')
+    out.append(f'<text x="8" y="462" font-size="13.5" font-weight="700" letter-spacing="-.2" fill="#0f172a">{esc(L["layer2"])}</text>')
     out.append('<line x1="8" y1="472" x2="352" y2="472" stroke="#dfe4ea" stroke-width="1"/>')
     y = 482
     kinds = ["plain", "dark", "plain"]
@@ -264,70 +286,76 @@ TEXT = {
     ),
 }
 
+MARK = "/* stablecoin — two-layer figure"
+MARK_END = ".folio-spec div{grid-template-columns:1fr;gap:.15rem}\n}\n"
+
 CSS = """/* stablecoin — two-layer figure, comparison columns, white-paper folio ---- */
+#stablecoin>h2{width:max-content;max-width:100%;background:linear-gradient(118deg,#0f172a 8%,#0b6ea8 62%,#0082c8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(0,130,200,.14))}
 .sb-mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace!important;font-variant-ligatures:none;font-feature-settings:"tnum" 1}
-.cmp{display:grid;grid-template-columns:1fr 1fr;margin-top:1.7rem;border-top:2px solid #111827}
+.cmp{display:grid;grid-template-columns:1fr 1fr;margin-top:1.7rem;background:linear-gradient(90deg,#0f172a 0%,#0f172a 26%,#0082c8 72%,rgba(0,130,200,0) 100%) top left/100% 2px no-repeat}
 .cmp-col{padding:1.15rem 2.1rem 1.2rem 0}
 .cmp-col + .cmp-col{border-left:1px solid #dfe4ea;padding-left:2.2rem;padding-right:0}
 .cmp-idx{display:flex;align-items:baseline;gap:.55rem;margin:0;font-size:.65rem;font-weight:600;letter-spacing:.02em;color:#6d7684}
-.cmp-idx b{font-weight:700;font-size:.76rem;letter-spacing:.06em;color:#111827}
+.cmp-idx b{font-weight:700;font-size:.76rem;letter-spacing:.06em;color:#0082c8}
 .cmp-idx span{letter-spacing:.16em;text-transform:uppercase}
-.cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:.7rem 0 0;font-size:clamp(1.5rem,2.7vw,1.95rem);font-weight:700;letter-spacing:-.045em;line-height:1.12;color:#111827}
-.cmp-h em{font-style:normal;font-size:.4em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#96a0ae}
+.cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;width:max-content;max-width:100%;margin:.7rem 0 0;font-size:clamp(1.5rem,2.7vw,1.95rem);font-weight:700;letter-spacing:-.045em;line-height:1.12;background:linear-gradient(118deg,#0f172a 6%,#0b6ea8 60%,#0089d4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(0,130,200,.14))}
+.cmp-h em{font-style:normal;font-size:.4em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#96a0ae;-webkit-text-fill-color:#96a0ae;filter:none}
 .cmp-p{margin:.8rem 0 0;font-size:.94rem;line-height:1.85;color:#2b3444}
 .layers{margin:2.2rem 0 0;padding-top:1rem;border-top:1px solid #dfe4ea}
 .layers-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.75rem}
 .layers-fig{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0082c8}
-.layers-title{margin:0;font-size:.95rem;font-weight:650;letter-spacing:-.02em;color:#111827}
-.layers-art{margin-top:1.1rem}
+.layers-title{margin:0;padding-bottom:.3rem;font-size:.95rem;font-weight:650;letter-spacing:-.02em;color:#0f172a;background:linear-gradient(90deg,rgba(0,130,200,.5) 0%,rgba(0,130,200,0) 62%) bottom left/100% 2px no-repeat;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.layers-art{margin-top:1.1rem;padding:1.1rem 1.2rem;border:1px solid #e2eef8;border-radius:12px;background:linear-gradient(180deg,#ffffff 0%,#f7fbfe 100%);box-shadow:0 14px 32px -24px rgba(15,23,42,.4),0 2px 6px rgba(15,23,42,.03)}
 .layers-art svg{display:block;width:100%;height:auto}
 .layers-art .m{display:none}
-.layers-cap{margin:1rem 0 0;padding-left:.95rem;border-left:2px solid #c9d2dc;font-size:.82rem;line-height:1.78;color:#4b5563;max-width:74ch}
-.folio{display:grid;grid-template-columns:1fr 1fr;margin-top:2.2rem;border:1px solid #d5dae2}
-.folio-panel{display:flex;flex-direction:column;padding:1.7rem 1.85rem 1.6rem;text-decoration:none;background:#fff;color:#111827;transition:background-color .22s var(--ease)}
-.folio-krwc{background:#faf8f2}
-.folio-govc{background:#0f2438;color:#e9eef5}
-.folio-kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:0;padding-bottom:.6rem;border-bottom:1px solid rgba(17,24,39,.16);font-size:.63rem;font-weight:600;letter-spacing:.02em;color:#5f6b7a}
+.layers-cap{margin:1rem 0 0;padding-left:.95rem;border-left:2px solid #bcdcf1;font-size:.82rem;line-height:1.78;color:#4b5563;max-width:74ch}
+.folio{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2.2rem;border:0}
+.folio-panel{display:flex;flex-direction:column;padding:1.7rem 1.85rem 1.6rem;text-decoration:none;border-radius:12px;transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .22s var(--ease)}
+.folio-krwc{background:linear-gradient(155deg,#ffffff 0%,#f1f8fe 100%);border:1px solid #cbe4f5;color:#111827;box-shadow:0 10px 28px -10px rgba(0,130,200,.14),0 2px 6px rgba(15,23,42,.04)}
+.folio-govc{background:linear-gradient(145deg,#0284c7 0%,#005b96 100%);border:1px solid rgba(255,255,255,.16);color:#f0f9ff;box-shadow:0 16px 36px -12px rgba(2,132,199,.36),0 4px 10px rgba(0,91,150,.16)}
+.folio-krwc.folio-panel:hover{transform:translateY(-3px);border-color:#a9d6ef;box-shadow:0 20px 40px -12px rgba(0,130,200,.26),0 4px 10px rgba(15,23,42,.06)}
+.folio-govc.folio-panel:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3);box-shadow:0 26px 50px -14px rgba(2,132,199,.46),0 6px 14px rgba(0,91,150,.24)}
+.folio-kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:0;padding-bottom:.6rem;border-bottom:1px solid rgba(15,23,42,.12);font-size:.63rem;font-weight:600;letter-spacing:.02em;color:#5f6b7a}
 .folio-cat{letter-spacing:.16em;text-transform:uppercase}
-.folio-govc .folio-kicker{border-bottom-color:rgba(255,255,255,.2);color:#a6b8cd}
-.folio-no{font-weight:700;letter-spacing:.06em;color:#111827}
-.folio-govc .folio-no{color:#d3b273}
+.folio-govc .folio-kicker{border-bottom-color:rgba(255,255,255,.24);color:#cde9fb}
+.folio-no{font-weight:700;letter-spacing:.06em;color:#0082c8}
+.folio-govc .folio-no{padding:.05rem .48rem;border-radius:999px;background:rgba(255,255,255,.18);color:#f0fbff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
 .folio-name{margin:1rem 0 0;font-size:clamp(1.18rem,2vw,1.42rem);font-weight:700;letter-spacing:-.04em;line-height:1.24;color:#111827}
+.folio-krwc .folio-name{background:linear-gradient(118deg,#0f172a 8%,#0b6ea8 58%,#0089d4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px rgba(0,130,200,.13))}
 .folio-name span{font-size:.66em;font-weight:500;letter-spacing:.02em;color:#5f6b7a}
-.folio-govc .folio-name{color:#f5f8fc}
-.folio-govc .folio-name span{color:#9fb3ca}
+.folio-krwc .folio-name span{-webkit-text-fill-color:#5f6b7a;color:#5f6b7a;filter:none}
+.folio-govc .folio-name{color:#ffffff;text-shadow:0 2px 10px rgba(0,35,70,.28)}
+.folio-govc .folio-name span{color:#bfe1f7;text-shadow:none}
 .folio-sub{margin:.5rem 0 0;font-size:.82rem;line-height:1.7;color:#4b5563}
-.folio-govc .folio-sub{color:#bccbdd}
+.folio-govc .folio-sub{color:#d6ecfa}
 .folio-src{margin:.45rem 0 0;font-size:.72rem;line-height:1.7;letter-spacing:.01em;color:#77808d}
 .folio-src .sb-mono{font-size:.95em;letter-spacing:0;white-space:nowrap}
-.folio-govc .folio-src{color:#8ea4bd}
-.folio-q{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid rgba(17,24,39,.13);font-size:1.05rem;font-weight:650;line-height:1.55;letter-spacing:-.022em;color:#111827}
-.folio-govc .folio-q{border-top-color:rgba(255,255,255,.17);color:#fff}
+.folio-govc .folio-src{color:#a7d3ea}
+.folio-q{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid rgba(15,23,42,.11);font-size:1.05rem;font-weight:650;line-height:1.55;letter-spacing:-.022em;color:#0f172a}
+.folio-govc .folio-q{border-top-color:rgba(255,255,255,.2);color:#ffffff}
 .folio-body{margin:.55rem 0 0;font-size:.9rem;line-height:1.8;color:#2b3444}
-.folio-govc .folio-body{color:#c7d4e4}
-.folio-spec{margin:1.2rem 0 0;border-top:1px solid rgba(17,24,39,.16)}
-.folio-spec div{display:grid;grid-template-columns:6.4em 1fr;gap:.85rem;padding:.55rem 0;border-bottom:1px solid rgba(17,24,39,.09)}
+.folio-govc .folio-body{color:#d7e9f7}
+.folio-spec{margin:1.2rem 0 0;border-top:1px solid rgba(15,23,42,.12)}
+.folio-spec div{display:grid;grid-template-columns:6.4em 1fr;gap:.85rem;padding:.55rem 0;border-bottom:1px solid rgba(15,23,42,.08)}
 .folio-spec dt{margin:0;padding-top:.1rem;font-size:.68rem;font-weight:600;letter-spacing:.02em;color:#5f6b7a}
-.folio-spec dd{margin:0;font-size:.83rem;line-height:1.65;color:#111827}
-.folio-govc .folio-spec{border-top-color:rgba(255,255,255,.2)}
-.folio-govc .folio-spec div{border-bottom-color:rgba(255,255,255,.1)}
-.folio-govc .folio-spec dt{color:#93a8c0}
-.folio-govc .folio-spec dd{color:#e9eef5}
-.folio-link{display:inline-flex;align-items:center;gap:.45rem;align-self:flex-start;margin-top:auto;padding-top:1.5rem;font-size:.79rem;font-weight:700;letter-spacing:.01em;color:#111827}
-.folio-govc .folio-link{color:#f0d9a8}
+.folio-spec dd{margin:0;font-size:.83rem;line-height:1.65;color:#0f172a}
+.folio-govc .folio-spec{border-top-color:rgba(255,255,255,.24)}
+.folio-govc .folio-spec div{border-bottom-color:rgba(255,255,255,.14)}
+.folio-govc .folio-spec dt{color:#a7d3ea}
+.folio-govc .folio-spec dd{color:#eaf6fd}
+.folio-link{display:inline-flex;align-items:center;gap:.45rem;align-self:flex-start;margin-top:auto;padding-top:1.5rem;font-size:.79rem;font-weight:700;letter-spacing:.01em;color:#006ba4}
+.folio-govc .folio-link{color:#e0f2fe;text-shadow:0 1px 6px rgba(0,35,70,.3)}
 .folio-panel:hover .folio-link{text-decoration:underline;text-underline-offset:.34em;text-decoration-thickness:1px}
-.folio-krwc.folio-panel:hover{background:#f4f1e6}
-.folio-govc.folio-panel:hover{background:#132c45}
-.thesis{margin:2.2rem 0 0;padding:.1rem 0 .1rem 1.5rem;border-left:3px solid #111827;max-width:72ch}
-.thesis-kicker{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.02em;color:#6d7684}
-.thesis-p{margin:.6rem 0 0;font-size:1.05rem;line-height:1.92;letter-spacing:-.012em;color:#111827}
+.thesis{margin:2.2rem 0 0;padding:1.05rem 1.4rem 1.15rem 1.5rem;border-left:3px solid #0082c8;border-radius:0 12px 12px 0;background:linear-gradient(105deg,rgba(233,245,252,.92) 0%,rgba(255,255,255,0) 74%);max-width:72ch;box-shadow:0 14px 30px -26px rgba(0,130,200,.55)}
+.thesis-kicker{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.02em;color:#0082c8}
+.thesis-p{margin:.6rem 0 0;font-size:1.05rem;line-height:1.92;letter-spacing:-.012em;color:#0f172a}
 @media(max-width:860px){
 .cmp{grid-template-columns:1fr}
 .cmp-col{padding:1.1rem 0}
 .cmp-col + .cmp-col{margin-top:1.3rem;border-left:0;border-top:1px solid #dfe4ea;padding:1.3rem 0 0}
-.folio{grid-template-columns:1fr}
+.folio{grid-template-columns:1fr;gap:1rem}
 .folio-panel{padding:1.45rem 1.25rem 1.4rem}
-.folio-govc{border-top:1px solid #0f2438}
+.layers-art{padding:.9rem .8rem;border-radius:10px}
 .folio-spec div{grid-template-columns:5.6em 1fr;gap:.7rem}
 }
 @media(max-width:760px){
@@ -432,6 +460,12 @@ def rebuild(lang, path, preview=False):
         ce = html.index(".coin-bridge b{")
         ce = html.index("\n", ce) + 1
         html = html[:cs] + CSS + html[ce:]
+    else:
+        # already migrated: swap the previous stablecoin CSS block for the new one
+        cs = html.find(MARK)
+        ce = html.find(MARK_END, cs)
+        if cs != -1 and ce != -1:
+            html = html[:cs] + CSS + html[ce + len(MARK_END):]
 
     # media queries no longer mention the old classes
     html = html.replace(
