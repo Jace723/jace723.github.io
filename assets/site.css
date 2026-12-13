@@ -876,7 +876,6 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 .form-foot { margin-top: 1.3rem; padding-top: 1.15rem; border-top: 1px solid var(--rule-soft); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .form-foot .btn { cursor: pointer; font-family: inherit; }
 .form-foot .btn[disabled] { opacity: 0.6; cursor: progress; }
-.form-note { font-size: 0.8rem; color: var(--muted-2); }
 .form-status { margin-top: 0.9rem; font-size: 0.88rem; line-height: 1.7; color: var(--muted); min-height: 1.5rem; }
 .form-status.ok { color: #047857; }
 .form-status.err { color: #b91c1c; }

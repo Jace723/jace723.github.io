@@ -965,7 +965,7 @@ CONTACT = {
         org="Affiliation", org_ph="Company · institution · school",
         email="Email", email_ph="name@example.com",
         msg="Message", msg_ph="Tell me which of consulting, talks, workshops or media work this is about, with dates, audience and size, and I can reply faster.",
-        send="Send message", note="It arrives directly at junkyushim@gmail.com.",
+        send="Send message",
         direct="Direct",
         d1="If you would rather not use the form, write to this address. I read and reply.",
         d2="For a talk or an interview with a date, include it. One or two sentences on what you want to do together is enough.",
@@ -982,7 +982,7 @@ CONTACT = {
         org="所属", org_ph="公司 · 机构 · 学校",
         email="邮箱", email_ph="name@example.com",
         msg="咨询内容", msg_ph="请一并写明是咨询、演讲、工作坊还是媒体撰稿，以及时间、对象与规模，这样可以更快回复。",
-        send="发送留言", note="将直接发送至 junkyushim@gmail.com。",
+        send="发送留言",
         direct="Direct",
         d1="不想用表单，可以直接写信到这个地址。我会阅读并回复。",
         d2="如果有具体日期的演讲或采访，请一并写明日期。比起长篇说明，用一两句话说明想一起做什么就足够。",
@@ -1034,7 +1034,6 @@ def page_contact(lang):
 
         <div class="form-foot">
           <button class="btn" type="submit">{c['send']}</button>
-          <span class="form-note">{c['note']}</span>
         </div>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
