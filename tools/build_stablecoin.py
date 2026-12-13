@@ -53,10 +53,10 @@ def arrow(x1, y1, x2, y2, color="#8b95a3", w="1.2", dash=None):
     return f'<path d="M{x1} {y1}V{y2 + 3 * s}" stroke="{color}" stroke-width="{w}" stroke-linecap="butt"{d}/>{head}'
 
 
-def node_d(x, y, w, h, n, kind="plain"):
+def node_d(x, y, w, h, n, kind="plain", kls=1.3):
     c = C[kind]
     t = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c["fill"]}" stroke="{c["stroke"]}" stroke-width="1"/>'
-         f'<text x="{x + 16}" y="{y + 24}" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="{c["kick"]}">{esc(n["kicker"].upper() if n.get("up", True) else n["kicker"])}</text>'
+         f'<text x="{x + 16}" y="{y + 24}" font-size="9.5" font-weight="600" letter-spacing="{kls}" fill="{c["kick"]}">{esc(n["kicker"].upper() if n.get("up", True) else n["kicker"])}</text>'
          f'<text x="{x + 16}" y="{y + 55}" font-size="16.5" font-weight="700" letter-spacing="-.2" fill="{c["title"]}">{esc(n["title"])}</text>'
          f'<text x="{x + 16}" y="{y + 81}" font-size="10.8" fill="{c["meta"]}">{esc(n["m1"])}</text>')
     if n.get("m2"):
@@ -64,11 +64,11 @@ def node_d(x, y, w, h, n, kind="plain"):
     return t
 
 
-def node_m2(x, y, w, h, n, kind="plain"):
+def node_m2(x, y, w, h, n, kind="plain", kls=1.1):
     """mobile node: kicker / title / meta (one or two meta lines on one baseline pair)."""
     c = C[kind]
     t = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c["fill"]}" stroke="{c["stroke"]}" stroke-width="1"/>'
-         f'<text x="{x + 16}" y="{y + 17}" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="{c["kick"]}">{esc(n["kicker"])}</text>'
+         f'<text x="{x + 16}" y="{y + 17}" font-size="8.6" font-weight="600" letter-spacing="{kls}" fill="{c["kick"]}">{esc(n["kicker"])}</text>'
          f'<text x="{x + 16}" y="{y + 41}" font-size="14" font-weight="700" letter-spacing="-.2" fill="{c["title"]}">{esc(n["title"])}</text>')
     metas = [m for m in (n.get("m1"), n.get("m2")) if m]
     for i, m in enumerate(metas):
@@ -87,18 +87,18 @@ def svg_desktop(L):
     out.append('<line x1="0" y1="24" x2="0" y2="136" stroke="#111827" stroke-width="2"/>')
     out.append(f'<text x="14" y="35" font-size="9" font-weight="700" letter-spacing="1.6" fill="#6d7684">{esc(L["layer1_no"])}</text>')
     out.append(f'<text x="14" y="62" font-size="15.5" font-weight="700" letter-spacing="-.2" fill="#111827">{esc(L["layer1"])}</text>')
-    out.append(node_d(A["x"], 24, A["w"], 112, L["l1"][0], "plain"))
-    out.append(node_d(B["x"], 24, B["w"], 112, L["l1"][1], "paper"))
-    out.append(node_d(Cc["x"], 24, Cc["w"], 112, L["l1"][2], "plain"))
+    out.append(node_d(A["x"], 24, A["w"], 112, L["l1"][0], "plain", L["kls"]))
+    out.append(node_d(B["x"], 24, B["w"], 112, L["l1"][1], "paper", L["kls"]))
+    out.append(node_d(Cc["x"], 24, Cc["w"], 112, L["l1"][2], "plain", L["kls"]))
     out.append(arrow(A["x"] + A["w"] + 8, 80, A["x"] + A["w"] + 38, 80))
     out.append(arrow(B["x"] + B["w"] + 8, 80, B["x"] + B["w"] + 38, 80))
     # layer 2
     out.append('<line x1="0" y1="272" x2="0" y2="384" stroke="#111827" stroke-width="2"/>')
     out.append(f'<text x="14" y="283" font-size="9" font-weight="700" letter-spacing="1.6" fill="#6d7684">{esc(L["layer2_no"])}</text>')
     out.append(f'<text x="14" y="310" font-size="15.5" font-weight="700" letter-spacing="-.2" fill="#111827">{esc(L["layer2"])}</text>')
-    out.append(node_d(A["x"], 272, A["w"], 112, L["l2"][0], "plain"))
-    out.append(node_d(B["x"], 272, B["w"], 112, L["l2"][1], "dark"))
-    out.append(node_d(Cc["x"], 272, Cc["w"], 112, L["l2"][2], "plain"))
+    out.append(node_d(A["x"], 272, A["w"], 112, L["l2"][0], "plain", L["kls"]))
+    out.append(node_d(B["x"], 272, B["w"], 112, L["l2"][1], "dark", L["kls"]))
+    out.append(node_d(Cc["x"], 272, Cc["w"], 112, L["l2"][2], "plain", L["kls"]))
     out.append(arrow(A["x"] + A["w"] + 8, 328, A["x"] + A["w"] + 38, 328))
     out.append(arrow(B["x"] + B["w"] + 8, 328, B["x"] + B["w"] + 38, 328))
     # separation boundary + the one flow that crosses it
@@ -118,7 +118,7 @@ def svg_mobile(L):
     y = 56
     kinds = ["plain", "paper", "plain"]
     for i, n in enumerate(L["l1"]):
-        out.append(node_m2(8, y, 344, 76, n, kinds[i]))
+        out.append(node_m2(8, y, 344, 76, n, kinds[i], L["kls_m"]))
         if i < 2:
             out.append(arrow(180, y + 80, 180, y + 96, color="#8b95a3"))
         y += 108
@@ -131,7 +131,7 @@ def svg_mobile(L):
     y = 482
     kinds = ["plain", "dark", "plain"]
     for i, n in enumerate(L["l2"]):
-        out.append(node_m2(8, y, 344, 76, n, kinds[i]))
+        out.append(node_m2(8, y, 344, 76, n, kinds[i], L["kls_m"]))
         if i < 2:
             out.append(arrow(180, y + 80, 180, y + 96, color="#8b95a3"))
         y += 108
@@ -144,7 +144,7 @@ def svg_mobile(L):
 LABELS = {
     "ko": dict(
         alt="돌봄 결제의 두 계층 도식. 결제 레이어는 원화 준비자산, Care Cash(KRWC), 조건부 지출로 이어지고, 분리 경계 아래 거버넌스 레이어는 수수료와 이자 수입, Care Governance(GOVC), 정책·배분 투표로 이어진다.",
-        layer1_no="LAYER 01 · PAYMENT", layer1="결제 레이어",
+        layer1_no="LAYER 01 · PAYMENT", layer1="결제 레이어", kls=0.4, kls_m=0.3,
         layer2_no="LAYER 02 · GOVERNANCE", layer2="거버넌스 레이어",
         boundary="분리 경계 · SEPARATION BOUNDARY",
         interest="이자만", interest_note="준비자산 이자만 위 레이어로",
@@ -157,7 +157,7 @@ LABELS = {
     ),
     "en": dict(
         alt="Diagram of the two care-payment layers. The payment layer runs from won reserve assets through Care Cash (KRWC) to conditional payment; below the separation boundary the governance layer runs from fee and interest income through Care Governance (GOVC) to policy and allocation votes.",
-        layer1_no="LAYER 01 · PAYMENT", layer1="Payment layer",
+        layer1_no="LAYER 01 · PAYMENT", layer1="Payment layer", kls=1.3, kls_m=1.1,
         layer2_no="LAYER 02 · GOVERNANCE", layer2="Governance layer",
         boundary="SEPARATION BOUNDARY",
         interest="interest only", interest_note="Only reserve interest moves up a layer",
@@ -170,7 +170,7 @@ LABELS = {
     ),
     "zh": dict(
         alt="照护支付两个层级示意图。支付层由韩元准备资产经 Care Cash（KRWC）到条件性支付；分离边界之下，治理层由手续费与利息收入经 Care Governance（GOVC）到政策与分配投票。",
-        layer1_no="LAYER 01 · PAYMENT", layer1="支付层",
+        layer1_no="LAYER 01 · PAYMENT", layer1="支付层", kls=0.4, kls_m=0.3,
         layer2_no="LAYER 02 · GOVERNANCE", layer2="治理层",
         boundary="分离边界 · SEPARATION BOUNDARY",
         interest="只有利息", interest_note="只有准备资产利息上升到上层",
@@ -192,7 +192,7 @@ TEXT = {
         p2="결제 수단이 아니라, 시스템 밖에서 생기는 수수료와 준비자산 수익을 포착하고 검증·정책 규칙을 결정하는 자본·거버넌스 수단입니다. GOVC가 이 자리에 있습니다.",
         fig="Fig. 01", fig_title="돌봄 결제의 두 계층 — 결제 코인과 거버넌스 토큰",
         cap="점선이 분리 경계입니다. 준비자산에서 생기는 이자만 위 레이어로 올라가고, 위 레이어의 투표는 코인의 상환권, 준비자산 적격성, 민감 기록 접근에 닿지 않습니다. 결제는 증거에 조건부로 묶여 있고, 투표는 위임 범위 안에 머뭅니다.",
-        wp01="Design white paper · 결제 코인", wp02="Design white paper · 거버넌스 토큰",
+        wp01="결제 코인", wp02="거버넌스 토큰",
         n1="Care Cash", n1sub="(KRWC)", s1="원화 연동 결제용 스테이블코인 · 기술·규제 설계 백서",
         src1="《타겟 머니》 15장 · DOI 10.5281/zenodo.24612001",
         q1="돌봄비는 무엇을 증거로 지급되는가?",
@@ -218,7 +218,7 @@ TEXT = {
         p2="A token here is not a means of payment. It captures fee and reserve income that arises outside settlement and decides verification and policy rules: the capital and governance layer. GOVC sits here.",
         fig="Fig. 01", fig_title="Two layers of care payment — the payment coin and the governance token",
         cap="The dashed line is the separation boundary. Only the interest the reserve earns moves up to the governance layer, and the vote there never reaches the coin's redemption rights, reserve eligibility or access to sensitive records. Payment is conditional on evidence; the vote stays inside its mandate.",
-        wp01="Design white paper · payment coin", wp02="Design white paper · governance token",
+        wp01="payment coin", wp02="governance token",
         n1="Care Cash", n1sub="(KRWC)", s1="Won-pegged stablecoin for payment · Technical and regulatory design white paper",
         src1="Target Money, Chapter 15 · DOI 10.5281/zenodo.24612001",
         q1="What evidence releases payment for care?",
@@ -244,7 +244,7 @@ TEXT = {
         p2="这里的代币不是支付手段，而是获取结算之外产生的手续费与准备资产收益、并决定验证与政策规则的资本与治理工具。GOVC在这一位置。",
         fig="Fig. 01", fig_title="照护支付的两个层级 —— 支付货币与治理代币",
         cap="虚线是分离边界。准备资产产生的利息只上升到治理层，治理层的投票不会触及货币的赎回权、准备资产适格性与敏感记录的访问。支付以证据为条件，投票限制在授权范围内。",
-        wp01="Design white paper · 支付货币", wp02="Design white paper · 治理代币",
+        wp01="支付货币", wp02="治理代币",
         n1="Care Cash", n1sub="(KRWC)", s1="与韩元联动的支付用稳定币 · 技术与监管设计白皮书",
         src1="《Target Money》第15章 · DOI 10.5281/zenodo.24612001",
         q1="照护费用以什么证据支付？",
@@ -269,8 +269,9 @@ CSS = """/* stablecoin — two-layer figure, comparison columns, white-paper fol
 .cmp{display:grid;grid-template-columns:1fr 1fr;margin-top:1.7rem;border-top:2px solid #111827}
 .cmp-col{padding:1.15rem 2.1rem 1.2rem 0}
 .cmp-col + .cmp-col{border-left:1px solid #dfe4ea;padding-left:2.2rem;padding-right:0}
-.cmp-idx{display:flex;align-items:baseline;gap:.55rem;margin:0;font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6d7684}
+.cmp-idx{display:flex;align-items:baseline;gap:.55rem;margin:0;font-size:.65rem;font-weight:600;letter-spacing:.02em;color:#6d7684}
 .cmp-idx b{font-weight:700;font-size:.76rem;letter-spacing:.06em;color:#111827}
+.cmp-idx span{letter-spacing:.16em;text-transform:uppercase}
 .cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:.7rem 0 0;font-size:clamp(1.5rem,2.7vw,1.95rem);font-weight:700;letter-spacing:-.045em;line-height:1.12;color:#111827}
 .cmp-h em{font-style:normal;font-size:.4em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#96a0ae}
 .cmp-p{margin:.8rem 0 0;font-size:.94rem;line-height:1.85;color:#2b3444}
@@ -286,7 +287,8 @@ CSS = """/* stablecoin — two-layer figure, comparison columns, white-paper fol
 .folio-panel{display:flex;flex-direction:column;padding:1.7rem 1.85rem 1.6rem;text-decoration:none;background:#fff;color:#111827;transition:background-color .22s var(--ease)}
 .folio-krwc{background:#faf8f2}
 .folio-govc{background:#0f2438;color:#e9eef5}
-.folio-kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:.55rem;margin:0;padding-bottom:.6rem;border-bottom:1px solid rgba(17,24,39,.16);font-size:.63rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5f6b7a}
+.folio-kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:0;padding-bottom:.6rem;border-bottom:1px solid rgba(17,24,39,.16);font-size:.63rem;font-weight:600;letter-spacing:.02em;color:#5f6b7a}
+.folio-cat{letter-spacing:.16em;text-transform:uppercase}
 .folio-govc .folio-kicker{border-bottom-color:rgba(255,255,255,.2);color:#a6b8cd}
 .folio-no{font-weight:700;letter-spacing:.06em;color:#111827}
 .folio-govc .folio-no{color:#d3b273}
@@ -305,7 +307,7 @@ CSS = """/* stablecoin — two-layer figure, comparison columns, white-paper fol
 .folio-govc .folio-body{color:#c7d4e4}
 .folio-spec{margin:1.2rem 0 0;border-top:1px solid rgba(17,24,39,.16)}
 .folio-spec div{display:grid;grid-template-columns:6.4em 1fr;gap:.85rem;padding:.55rem 0;border-bottom:1px solid rgba(17,24,39,.09)}
-.folio-spec dt{margin:0;padding-top:.1rem;font-size:.66rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#5f6b7a}
+.folio-spec dt{margin:0;padding-top:.1rem;font-size:.68rem;font-weight:600;letter-spacing:.02em;color:#5f6b7a}
 .folio-spec dd{margin:0;font-size:.83rem;line-height:1.65;color:#111827}
 .folio-govc .folio-spec{border-top-color:rgba(255,255,255,.2)}
 .folio-govc .folio-spec div{border-bottom-color:rgba(255,255,255,.1)}
@@ -317,7 +319,7 @@ CSS = """/* stablecoin — two-layer figure, comparison columns, white-paper fol
 .folio-krwc.folio-panel:hover{background:#f4f1e6}
 .folio-govc.folio-panel:hover{background:#132c45}
 .thesis{margin:2.2rem 0 0;padding:.1rem 0 .1rem 1.5rem;border-left:3px solid #111827;max-width:72ch}
-.thesis-kicker{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#6d7684}
+.thesis-kicker{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.02em;color:#6d7684}
 .thesis-p{margin:.6rem 0 0;font-size:1.05rem;line-height:1.92;letter-spacing:-.012em;color:#111827}
 @media(max-width:860px){
 .cmp{grid-template-columns:1fr}
@@ -378,7 +380,7 @@ def section_body(lang):
 
 <div class="folio">
   <a class="folio-panel folio-krwc" href="{t['href']}care-cash-krwc.html">
-    <p class="folio-kicker"><span class="folio-no">01</span>{t['wp01']}</p>
+    <p class="folio-kicker"><span class="folio-no">01</span><span class="folio-cat">Design white paper</span>·  {t['wp01']}</p>
     <h4 class="folio-name">{t['n1']} <span>{t['n1sub']}</span></h4>
     <p class="folio-sub">{t['s1']}</p>
     <p class="folio-src">{src_line(t['src1'])}</p>
@@ -388,7 +390,7 @@ def section_body(lang):
     <span class="folio-link">{t['read']} <i aria-hidden="true">→</i></span>
   </a>
   <a class="folio-panel folio-govc" href="{t['href']}care-governance-token-govc.html">
-    <p class="folio-kicker"><span class="folio-no">02</span>{t['wp02']}</p>
+    <p class="folio-kicker"><span class="folio-no">02</span><span class="folio-cat">Design white paper</span>·  {t['wp02']}</p>
     <h4 class="folio-name">{t['n2']} <span>{t['n2sub']}</span></h4>
     <p class="folio-sub">{t['s2']}</p>
     <p class="folio-src">{src_line(t['src2'])}</p>
