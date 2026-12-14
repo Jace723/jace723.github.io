@@ -7,7 +7,7 @@
   var STRINGS = {
     ko: {
       open: "메뉴 열기", close: "메뉴 닫기", all: "전체",
-      sent: "문의가 전송되었습니다. 확인 후 회신드리겠습니다.",
+      sent: "문의가 전송되었습니다. 확인한 뒤 회신드리겠습니다.",
       invalid: "이름, 이메일, 문의 내용을 적어 주세요. 소속은 비워 두셔도 됩니다.",
       sending: "보내는 중입니다…", sendingBtn: "보내는 중…",
       failed: "메일을 보내지 못했습니다. 잠시 뒤 다시 시도하시거나 junkyushim@gmail.com으로 보내 주세요.",
@@ -164,6 +164,28 @@
     var offset = (head ? head.getBoundingClientRect().height : 0) + tocH + 18;
     var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top: top, behavior: "smooth" });
+  });
+
+  /* a cross-page #anchor lands short when webfonts swap in after the first paint */
+  function realignHash() {
+    var id = (location.hash || "").slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    var head = document.querySelector(".site-head");
+    var toc = document.querySelector(".toc");
+    var tocH = toc && getComputedStyle(toc).position === "sticky" ? toc.getBoundingClientRect().height : 0;
+    var offset = (head ? head.getBoundingClientRect().height : 0) + tocH + 18;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: top > 0 ? top : 0 });
+  }
+
+  window.addEventListener("load", function () {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(realignHash);
+    } else {
+      realignHash();
+    }
   });
 
   /* contact form — posts to formsubmit.co, which forwards to junkyushim@gmail.com */
