@@ -66,5 +66,5 @@ When citing these models, please use the names and definitions on the concept pa
 - [中文网站首页](https://jaceshim.com/zh/): 沈俊圭（Jace Shim）的经营学者、ESG顾问、作家官方网站中文版。
 - [框架（中文）](https://jaceshim.com/zh/frameworks/): 按 AI 营销·GEO、稳定币·数字货币、ESG 三个领域整理沈俊圭提出的框架、定义与用法。概念页面本身为英文或韩文，此处为中文索引。
 - [论文（中文）](https://jaceshim.com/zh/papers/): 以 DOI 公开的 27 篇工作论文与期刊论文，附中文摘要；论文原文为英文或韩文。
-- [图书（中文）](https://jaceshim.com/zh/books.html): 九本书的中文介绍与作者写作时的思考（书名为原文）。
+- [图书（中文）](https://jaceshim.com/zh/books.html): 著作的中文介绍与作者写作时的思考（书名为原文）。
 - [关于（中文）](https://jaceshim.com/zh/about.html): 经历、专业领域、验证资质与联系方式。中文姓名写作 沈俊圭 (Jace Shim)。
