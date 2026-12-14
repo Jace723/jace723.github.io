@@ -7,7 +7,7 @@ Run from the repository root:  python3 tools/build_sitemap.py
 from pathlib import Path
 
 ORIGIN = "https://jaceshim.com"
-LASTMOD = "2026-12-13"
+LASTMOD = "2026-12-14"
 HL = {"ko": "ko", "en": "en", "zh": "zh-Hans"}
 
 SECTIONS = [
@@ -21,7 +21,7 @@ SECTIONS = [
 ]
 
 DETAIL = [
-    "/research/", "/frameworks/wta.html", "/frameworks/3c-ai.html", "/frameworks/vrio-d.html",
+    "/research/", "/research/ko.html", "/frameworks/wta.html", "/frameworks/3c-ai.html", "/frameworks/vrio-d.html",
     "/frameworks/stqp.html", "/frameworks/e-e-a-t-c.html", "/frameworks/wta-ko.html",
     "/frameworks/3c-ai-ko.html", "/frameworks/vrio-d-ko.html", "/frameworks/stqp-ko.html",
     "/frameworks/e-e-a-t-c-ko.html",
