@@ -1149,5 +1149,5 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 }
 
 /* company link inside the CV list — clickable but in the site ink */
-.cv-role a { color: var(--ink); text-decoration-color: rgba(0, 130, 200, 0.45); }
+.cv-role a { color: var(--accent); text-decoration-color: rgba(0, 130, 200, 0.45); }
 .cv-role a:hover { color: var(--accent); text-decoration-color: currentColor; }
