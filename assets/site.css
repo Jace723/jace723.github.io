@@ -414,6 +414,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 .prose p + p { margin-top: 1rem; }
 .prose strong { font-weight: 600; color: var(--ink); }
 .prose a { color: var(--accent); }
+.prose a strong, .prose a b { color: inherit; }
 .story-wide { max-width: 68ch; }
 .story-wide p + p { margin-top: 1.05rem; }
 
