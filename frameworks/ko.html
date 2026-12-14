@@ -36,7 +36,6 @@
 .fw-subnote{margin:.2rem 0 0;font-size:.9rem;line-height:1.75;color:var(--muted)}
 .fw-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* stablecoin — two-layer figure, comparison columns, white-paper folio ---- */
-#stablecoin>h2{width:max-content;max-width:100%;background:linear-gradient(118deg,#0f172a 8%,#0b6ea8 62%,#0082c8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(0,130,200,.14))}
 .sb-mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace!important;font-variant-ligatures:none;font-feature-settings:"tnum" 1}
 .cmp{display:grid;grid-template-columns:1fr 1fr;margin-top:1.7rem;background:linear-gradient(90deg,#0f172a 0%,#0f172a 26%,#0082c8 72%,rgba(0,130,200,0) 100%) top left/100% 2px no-repeat}
 .cmp-col{padding:1.15rem 2.1rem 1.2rem 0}
@@ -44,13 +43,13 @@
 .cmp-idx{display:flex;align-items:baseline;gap:.55rem;margin:0;font-size:.65rem;font-weight:600;letter-spacing:.02em;color:#6d7684}
 .cmp-idx b{font-weight:700;font-size:.76rem;letter-spacing:.06em;color:#0082c8}
 .cmp-idx span{letter-spacing:.16em;text-transform:uppercase}
-.cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;width:max-content;max-width:100%;margin:.7rem 0 0;font-size:clamp(1.5rem,2.7vw,1.95rem);font-weight:700;letter-spacing:-.045em;line-height:1.12;background:linear-gradient(118deg,#0f172a 6%,#0b6ea8 60%,#0089d4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(0,130,200,.14))}
-.cmp-h em{font-style:normal;font-size:.4em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#96a0ae;-webkit-text-fill-color:#96a0ae;filter:none}
+.cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:.7rem 0 0;font-size:clamp(1.18rem,2vw,1.42rem);font-weight:700;letter-spacing:-.035em;line-height:1.24;color:var(--ink)}
+.cmp-h em{font-style:normal;font-size:.5em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
 .cmp-p{margin:.8rem 0 0;font-size:.94rem;line-height:1.85;color:#2b3444}
 .layers{margin:2.2rem 0 0;padding-top:1rem;border-top:1px solid #dfe4ea}
 .layers-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.75rem}
 .layers-fig{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0082c8}
-.layers-title{margin:0;padding-bottom:.3rem;font-size:.95rem;font-weight:650;letter-spacing:-.02em;color:#0f172a;background:linear-gradient(90deg,rgba(0,130,200,.5) 0%,rgba(0,130,200,0) 62%) bottom left/100% 2px no-repeat;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.layers-title{margin:0;font-size:.95rem;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
 .layers-art{margin-top:1.1rem;padding:1.1rem 1.2rem;border:1px solid #e2eef8;border-radius:12px;background:linear-gradient(180deg,#ffffff 0%,#f7fbfe 100%);box-shadow:0 14px 32px -24px rgba(15,23,42,.4),0 2px 6px rgba(15,23,42,.03)}
 .layers-art svg{display:block;width:100%;height:auto}
 .layers-art .m{display:none}
@@ -66,12 +65,10 @@
 .folio-govc .folio-kicker{border-bottom-color:rgba(255,255,255,.24);color:#cde9fb}
 .folio-no{font-weight:700;letter-spacing:.06em;color:#0082c8}
 .folio-govc .folio-no{padding:.05rem .48rem;border-radius:999px;background:rgba(255,255,255,.18);color:#f0fbff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-.folio-name{margin:1rem 0 0;font-size:clamp(1.18rem,2vw,1.42rem);font-weight:700;letter-spacing:-.04em;line-height:1.24;color:#111827}
-.folio-krwc .folio-name{background:linear-gradient(118deg,#0f172a 8%,#0b6ea8 58%,#0089d4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px rgba(0,130,200,.13))}
+.folio-name{margin:1rem 0 0;font-size:clamp(1.18rem,2vw,1.42rem);font-weight:700;letter-spacing:-.035em;line-height:1.24;color:var(--ink)}
 .folio-name span{font-size:.66em;font-weight:500;letter-spacing:.02em;color:#5f6b7a}
-.folio-krwc .folio-name span{-webkit-text-fill-color:#5f6b7a;color:#5f6b7a;filter:none}
-.folio-govc .folio-name{color:#ffffff;text-shadow:0 2px 10px rgba(0,35,70,.28)}
-.folio-govc .folio-name span{color:#bfe1f7;text-shadow:none}
+.folio-govc .folio-name{color:#ffffff}
+.folio-govc .folio-name span{color:#bfe1f7}
 .folio-sub{margin:.5rem 0 0;font-size:.82rem;line-height:1.7;color:#4b5563}
 .folio-govc .folio-sub{color:#d6ecfa}
 .folio-src{margin:.45rem 0 0;font-size:.72rem;line-height:1.7;letter-spacing:.01em;color:#77808d}
@@ -90,17 +87,11 @@
 .folio-govc .folio-spec dt{color:#a7d3ea}
 .folio-govc .folio-spec dd{color:#eaf6fd}
 .folio-link{display:inline-flex;align-items:center;gap:.45rem;align-self:flex-start;margin-top:auto;padding-top:1.5rem;font-size:.79rem;font-weight:700;letter-spacing:.01em;color:#006ba4}
-.folio-govc .folio-link{color:#e0f2fe;text-shadow:0 1px 6px rgba(0,35,70,.3)}
+.folio-govc .folio-link{color:#e0f2fe}
 .folio-panel:hover .folio-link{text-decoration:underline;text-underline-offset:.34em;text-decoration-thickness:1px}
 .thesis{margin:2.2rem 0 0;padding:1.05rem 1.4rem 1.15rem 1.5rem;border-left:3px solid #0082c8;border-radius:0 12px 12px 0;background:linear-gradient(105deg,rgba(233,245,252,.92) 0%,rgba(255,255,255,0) 74%);max-width:72ch;box-shadow:0 14px 30px -26px rgba(0,130,200,.55)}
 .thesis-kicker{margin:0;font-size:.65rem;font-weight:700;letter-spacing:.02em;color:#0082c8}
 .thesis-p{margin:.6rem 0 0;font-size:1.05rem;line-height:1.92;letter-spacing:-.012em;color:#0f172a}
-@supports not ((-webkit-background-clip:text) or (background-clip:text)){
-#stablecoin>h2,.cmp-h,.folio-krwc .folio-name{-webkit-text-fill-color:#0f172a;color:#0f172a;background:none;filter:none}
-}
-@media print, (forced-colors:active){
-#stablecoin>h2,.cmp-h,.folio-krwc .folio-name{background:none!important;-webkit-text-fill-color:inherit!important;color:#0f172a!important;filter:none!important}
-}
 @media(max-width:860px){
 .cmp{grid-template-columns:1fr}
 .cmp-col{padding:1.1rem 0}
@@ -113,7 +104,6 @@
 @media(max-width:760px){
 .layers-art .d{display:none}
 .layers-art .m{display:block}
-.cmp-h{font-size:1.55rem}
 .thesis{padding-left:1.05rem}
 .thesis-p{font-size:1rem;line-height:1.85}
 .folio-spec div{grid-template-columns:1fr;gap:.15rem}
