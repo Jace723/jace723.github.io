@@ -158,7 +158,10 @@
     if (!target) return;
     ev.preventDefault();
     var head = document.querySelector(".site-head");
-    var offset = (head ? head.getBoundingClientRect().height : 0) + 18;
+    var toc = document.querySelector(".toc");
+    /* a sticky toc stays on screen under the header, so the target must clear both */
+    var tocH = toc && getComputedStyle(toc).position === "sticky" ? toc.getBoundingClientRect().height : 0;
+    var offset = (head ? head.getBoundingClientRect().height : 0) + tocH + 18;
     var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top: top, behavior: "smooth" });
   });

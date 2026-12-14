@@ -342,6 +342,9 @@ td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
 .toc a:hover { border-color: var(--accent); color: var(--accent); }
+/* a sticky toc sits under the fixed header, so an anchor target needs both heights */
+html:has(.toc) main section[id] { scroll-margin-top: calc(var(--head-h, 66px) + 3.9rem); }
+@media (max-width: 700px) { html:has(.toc) main section[id] { scroll-margin-top: calc(var(--head-h, 66px) + 0.9rem); } }
 
 .share { border-top: 1px solid var(--rule-soft); }
 .share h2 { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 0.7rem; }
