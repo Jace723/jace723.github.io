@@ -172,10 +172,26 @@
   <url>
     <loc>https://jaceshim.com/research/</loc>
     <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jaceshim.com/research/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaceshim.com/research/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jaceshim.com/zh/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaceshim.com/research/"/>
   </url>
   <url>
     <loc>https://jaceshim.com/research/ko.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jaceshim.com/research/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaceshim.com/research/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jaceshim.com/zh/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaceshim.com/research/"/>
+  </url>
+  <url>
+    <loc>https://jaceshim.com/zh/research/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jaceshim.com/research/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jaceshim.com/research/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jaceshim.com/zh/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jaceshim.com/research/"/>
   </url>
   <url>
     <loc>https://jaceshim.com/frameworks/wta.html</loc>

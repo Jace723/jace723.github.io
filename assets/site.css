@@ -893,6 +893,9 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 .form-status { margin-top: 0.9rem; font-size: 0.88rem; line-height: 1.7; color: var(--muted); min-height: 1.5rem; }
 .form-status.ok { color: #047857; }
 .form-status.err { color: #b91c1c; }
+.form-company { margin-top: 0.85rem; font-size: 0.84rem; line-height: 1.7; color: var(--muted); }
+.form-company a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(0, 130, 200, 0.35); padding-bottom: 0.05rem; }
+.form-company a:hover { border-color: currentColor; }
 
 .direct .lbl { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .contact-grid > .direct { padding-top: clamp(1.25rem, 2.6vw, 1.9rem); }
@@ -940,6 +943,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 .foot-note { font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
 .foot-note a { color: var(--accent); text-decoration: none; }
 .foot-note a:hover { text-decoration: underline; }
+.foot-note .foot-co { font-weight: 600; }
 .foot-groups {
   margin-top: 1.7rem;
   padding-top: 0;
@@ -1142,3 +1146,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
   .nav, .lang, .subscribe { display: none; }
   body { background: #fff; }
 }
+
+/* company link inside the CV list — clickable but in the site ink */
+.cv-role a { color: var(--ink); text-decoration-color: rgba(0, 130, 200, 0.45); }
+.cv-role a:hover { color: var(--accent); text-decoration-color: currentColor; }
