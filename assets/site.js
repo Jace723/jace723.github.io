@@ -188,6 +188,11 @@
     }
   });
 
+  /* a link that only changes the hash never fires load, so settle it the same way */
+  window.addEventListener("hashchange", function () {
+    setTimeout(realignHash, 80);
+  });
+
   /* contact form — posts to formsubmit.co, which forwards to junkyushim@gmail.com */
   function initContactForm() {
     var form = document.getElementById("contact-form");
