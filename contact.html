@@ -17,7 +17,13 @@
 <meta property="og:description" content="컨설팅·강연·교육·언론 문의, 그리고 책과 연구에 대한 개인적인 질문.">
 <meta property="og:url" content="https://jaceshim.com/contact.html">
 <meta property="og:image" content="https://jaceshim.com/jace-shim.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="msapplication-TileColor" content="#0082C8">
+<meta name="msapplication-TileImage" content="/favicon-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -28,13 +34,13 @@
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-
 <header class="site-head">
   <div class="headbar">
     <a class="brand" href="./">Jace Shim</a>
     <nav class="nav" id="site-nav" aria-label="주 메뉴">
-      <a href="./">Home</a>
+      <a href="index.html">Home</a>
       <a href="about.html">About</a>
+      <a href="research/ko.html">Focus Areas</a>
       <a href="frameworks/ko.html">Frameworks</a>
       <a href="books.html">Books</a>
       <a href="papers/">Papers</a>
@@ -49,14 +55,12 @@
     </div>
   </div>
 </header>
-
 <main id="main">
   <div class="wrap">
     <section class="page-head">
       <h1>Contact</h1>
-      <p class="lead">기업 자문과 강연·교육, 언론 기고 문의를 받습니다. 책이나 연구, 칼럼을 읽고 질문이 생겼다면 소속과 관계없이 아래 양식이나 메일로 보내 주셔도 좋습니다.</p>
+      <p class="lead">기업 자문과 강연·교육, 언론 기고 문의를 받습니다. 책과 연구, 칼럼에 대한 질문과 의견도 아래 양식이나 메일로 보내 주시면 감사하겠습니다.</p>
     </section>
-
     <section class="contact-grid">
       <form class="contact-form" id="contact-form" action="https://formsubmit.co/junkyushim@gmail.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="[jaceshim.com 문의]">
@@ -64,7 +68,6 @@
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://jaceshim.com/contact.html?sent=1">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
         <p class="form-lbl">Message</p>
         <div class="form-grid">
           <div class="form-row">
@@ -86,14 +89,12 @@
             <textarea id="f-message" name="message" rows="6" placeholder="컨설팅·강연 일정과 규모, 글과 연구에 대해 궁금한 점을 함께 적어 주시면 됩니다." required></textarea>
           </div>
         </div>
-
         <div class="form-foot">
           <button class="btn" type="submit">문의 보내기</button>
         </div>
-        <p class="form-company">기업 자문과 프로젝트 문의는 <a href="https://tscbgroup.com" target="_blank" rel="noopener">(주)더솔루션컴퍼니비 (tscbgroup.com) ↗</a>에서 받습니다.</p>
+        <p class="form-company">기업 자문과 프로젝트 문의는 회사 홈페이지에서 받습니다.<br><a class="btn btn-ghost" href="https://tscbgroup.com" target="_blank" rel="noopener">(주)더솔루션컴퍼니비 · tscbgroup.com ↗</a></p>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
-
       <aside class="direct">
         <p class="lbl">Direct</p>
         <a class="mailto" href="mailto:junkyushim@gmail.com">junkyushim@gmail.com</a>
@@ -108,14 +109,12 @@
         </div>
       </aside>
     </section>
-
     <div class="contact-line">
       <p>컨설팅 · 강연 · 교육 문의 외에 책과 글에 관한 이야기도 같은 주소로 받습니다.</p>
       <a href="about.html">저자 소개 보기 →</a>
     </div>
   </div>
 </main>
-
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -126,13 +125,14 @@
       <nav class="foot-group" aria-labelledby="foot-pages">
         <p class="foot-label" id="foot-pages">Pages</p>
         <ul class="foot-list">
-          <li><a href="./">Home</a></li>
-          <li><a href="./about.html">About</a></li>
-          <li><a href="./frameworks/ko.html">Frameworks</a></li>
-          <li><a href="./books.html">Books</a></li>
-          <li><a href="./papers/">Papers</a></li>
-          <li><a href="./essays/">Essays</a></li>
-          <li><a href="./contact.html">Contact</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research/ko.html">Focus Areas</a></li>
+          <li><a href="frameworks/ko.html">Frameworks</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="papers/">Papers</a></li>
+          <li><a href="essays/">Essays</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
       <nav class="foot-group" aria-labelledby="foot-focus">

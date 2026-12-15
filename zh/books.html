@@ -19,7 +19,13 @@
 <meta property="og:url" content="https://jaceshim.com/zh/books.html">
 <meta property="og:image" content="https://jaceshim.com/jace-shim.jpg">
 <meta property="og:locale" content="zh_CN">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="msapplication-TileColor" content="#0082C8">
+<meta name="msapplication-TileImage" content="/favicon-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -32,9 +38,10 @@
 <header class="site-head">
   <div class="headbar">
     <a class="brand" href="/zh/">Jace Shim</a>
-    <nav class="nav" id="site-nav" aria-label="Main menu">
+    <nav class="nav" id="site-nav" aria-label="主菜单">
       <a href="/zh/">Home</a>
       <a href="/zh/about.html">About</a>
+      <a href="/zh/research/">Focus Areas</a>
       <a href="/zh/frameworks/">Frameworks</a>
       <a href="/zh/books.html" aria-current="page">Books</a>
       <a href="/zh/papers/">Papers</a>
@@ -55,7 +62,6 @@
       <h1>Books</h1>
       <p class="lead">这些书是对流通与营销现场、资本市场以及 AI 与 ESG 变化的分析记录。时代向企业提出的每一个问题，都从企业以什么结构创造价值、又如何引领市场来分析，并整理出其中的核心要素。</p>
     </section>
-
     <div class="filters" data-filters="#shelf" data-unit=" 本" data-all-label="全部" role="group" aria-label="Books by topic">
       <button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button>
       <button class="filter" type="button" data-filter="esg" aria-pressed="false">ESG</button>
@@ -64,7 +70,6 @@
       <button class="filter" type="button" data-filter="bizmodel" aria-pressed="false">商业模式</button>
       <span class="filter-status" aria-live="polite"></span>
     </div>
-
     <div id="shelf">
       <section class="shelf-group" id="cat-ai">
         <header class="group-head">
@@ -82,9 +87,10 @@
             <a class="btn sm" href="https://www.kobo.com/gb/en/ebook/winner-takes-the-answer" target="_blank" rel="noopener">购买</a>
           </div>
           <p class="item-meta">AI · Raonbook Plus · 2026 · <span class="nowrap">ISBN 979-11-24852-08-8</span></p>
+          <p class="edition-line">其他购买渠道：<a href="https://www.amazon.com/dp/B0HNVVHRCD" target="_blank" rel="noopener">Amazon Kindle ↗</a> · <a href="https://books.apple.com/us/book/winner-takes-the-answer/id6825653993" target="_blank" rel="noopener">Apple Books ↗</a></p>
           <p class="item-desc">生成式AI时代的GEO营销战略。提出3C-AI、VRIO-D、STQP、E-E-A-T-C四个模型，以及把四者串成一个循环的“赢家通吃”框架，并讨论企业真实竞争力与AI答案所传递的竞争力之间的“引用差距”。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>课堂上我总问同一个问题：当顾客不再搜索、转而向AI提问，我们公司会以怎样的一句话被介绍？答案不在广告费里，而在可以被引用的证据里。这本书记录了构建这些证据的四个模型。</p>
           </div>
           <p class="tags"><span>GEO</span><span>3C-AI</span><span>VRIO-D</span><span>STQP</span><span>E-E-A-T-C</span></p>
@@ -101,9 +107,10 @@
             <a class="btn sm" href="https://play.google.com/store/books/details/Jace_Shim_AI_Native_Marketing?id=_T8XEgAAQBAJ" target="_blank" rel="noopener">购买</a>
           </div>
           <p class="item-meta">AI · Raon Book · 2026 · <span class="nowrap">ISBN 979-11-99890-67-1</span></p>
+          <p class="edition-line">其他购买渠道：<a href="https://www.amazon.com/dp/B0HM81NGSM" target="_blank" rel="noopener">Amazon Kindle ↗</a> · <a href="https://books.apple.com/us/book/ai-native-marketing/id6820114344" target="_blank" rel="noopener">Apple Books ↗</a></p>
           <p class="item-desc">搜索与推荐转向AI之后的营销结构。以研究生课程“数字营销战略”的内容为基础写成。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>在MBA讲授数字营销战略时，我每个学期都看到教材里的搜索优化已经与现场脱节。课程材料最后成了一本书，重点说明技术的变化与营销原则在哪里相遇。</p>
           </div>
           <p class="tags"><span>搜索</span><span>生成式AI</span><span>代理商务</span></p>
@@ -126,9 +133,10 @@
             <a class="btn sm" href="https://play.google.com/store/books/details/Jace_Shim_Target_Money?id=nIUNEgAAQBAJ" target="_blank" rel="noopener">购买</a>
           </div>
           <p class="item-meta">稳定币 · Raon Book · 2026 · <span class="nowrap">ISBN 979-11-24852-03-3</span></p>
+          <p class="edition-line">其他购买渠道：<a href="https://www.amazon.com/dp/B0HJWGPH7L" target="_blank" rel="noopener">Amazon Kindle ↗</a> · <a href="https://books.apple.com/us/book/target-money/id6812307627" target="_blank" rel="noopener">Apple Books ↗</a></p>
           <p class="item-desc">可编程货币如何把交易条件与履约证据连接起来。提出“四大信任向量”架构与“不信任税”概念。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>在钱款往来的场合，制造成本的不只是手续费。因为还无法信任对方而留下的凭证、核对与被暂缓的支付，是更大的成本。我把它称为“不信任税”。这本书计算的，是把条件与证据写进代码能减少多少这样的税。</p>
           </div>
           <p class="tags"><span>四大信任向量</span><span>不信任税</span><span>可编程货币</span></p>
@@ -145,9 +153,10 @@
             <a class="btn sm" href="https://www.kobo.com/sg/en/ebook/dollar-on-chain" target="_blank" rel="noopener">购买</a>
           </div>
           <p class="item-meta">稳定币 · Raon Book · 2026 · <span class="nowrap">ISBN 979-11-99890-63-3</span></p>
+          <p class="edition-line">其他购买渠道：<a href="https://www.amazon.com/dp/B0H2HB5XG3" target="_blank" rel="noopener">Amazon Kindle ↗</a> · <a href="https://books.apple.com/us/book/dollar-on-chain/id6771671463" target="_blank" rel="noopener">Apple Books ↗</a></p>
           <p class="item-desc">美元稳定币与全球金融基础设施。英文版《Dollar on Chain》是为海外读者重写、增补的版本。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>把稳定币看作支付基础设施而不是投资标的，看到的东西就不一样。谁发行、谁流通，以及两者之间议价能力往哪里转移，决定了事业的走向。这本书记录的就是这场转移。</p>
           </div>
           <p class="tags"><span>稳定币</span><span>支付基础设施</span><span>美元</span></p>
@@ -172,7 +181,7 @@
           <p class="item-meta">ESG · Provence · 2025</p>
           <p class="item-desc">把可持续经营翻译成实务语言的指南，讲的是做出ESG成果的人按什么顺序做事。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>第一次写ESG报告的负责人最常问的是“什么内容写在哪里”。这本书把实务的顺序放在概念说明之前，按顺序解答我在验证现场反复听到的问题。</p>
           </div>
           <p class="tags"><span>可持续经营</span><span>ESG实务</span></p>
@@ -191,7 +200,7 @@
           <p class="item-meta">ESG · SDG Institute · 2025 · 合著</p>
           <p class="item-desc">从金融视角看ESG披露与资金的流向。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>只把ESG当作企业的故事，就解释不了资金为什么流向那里。我和合著者一起整理了金融机构依据什么移动资金，以及判断的材料在哪里产生。</p>
           </div>
           <p class="tags"><span>绿色金融</span><span>ESG披露</span><span>合著</span></p>
@@ -210,7 +219,7 @@
           <p class="item-meta">ESG · Hankyungsa · 2024 · 合著</p>
           <p class="item-desc">为制定并落地的ESG战略而写的参考书。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>战略不是靠宣言完成的，而是靠日程、负责人和凭证完成的。这本书把重心放在企业真正握得住的执行程序上。</p>
           </div>
           <p class="tags"><span>ESG战略</span><span>执行</span><span>合著</span></p>
@@ -233,9 +242,10 @@
             <a class="btn sm" href="https://play.google.com/store/books/details/Jace_Shim_RULE_BREAKERS?id=YoUNEgAAQBAJ" target="_blank" rel="noopener">购买</a>
           </div>
           <p class="item-meta">商业模式 · Raon Book · 2026 · <span class="nowrap">ISBN 979-11-99890-68-8</span></p>
+          <p class="edition-line">其他购买渠道：<a href="https://www.amazon.com/dp/B0HJVY7TVV" target="_blank" rel="noopener">Amazon Kindle ↗</a> · <a href="https://books.apple.com/us/book/rule-breakers/id6812310062" target="_blank" rel="noopener">Apple Books ↗</a></p>
           <p class="item-desc">AI、平台与数据如何改变企业创造价值的方式。另有英文版《RULE BREAKERS》。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>这门课在韩国找不到合适的教材，于是我决定自己写。按领域收集全球企业的最新案例，课堂上讲不通的部分再改。书里的句子在学生面前反复验证过。</p>
           </div>
           <p class="tags"><span>价值创造</span><span>平台</span><span>课程教材</span></p>
@@ -254,7 +264,7 @@
           <p class="item-meta">商业模式 · Humancube · 2015</p>
           <p class="item-desc">为制定营销战略的人提供的视角与准则。</p>
           <div class="reflection">
-            <span class="lbl">作者的思考</span>
+            <span class="lbl">写作缘起</span>
             <p>这是我最早的一本书。我试着把自己的语言用来整理现场遇到的问题，现在读来解释还很粗糙。但它提出的问题——顾客为什么买、又为什么停下——至今仍是我的问题。</p>
           </div>
           <p class="tags"><span>营销战略</span><span>理解顾客</span></p>
@@ -262,6 +272,49 @@
       </article>
       </section>
     </div>
+    <section class="ebook-sec" id="english-ebooks">
+      <div class="sec-head">
+        <h2>英文电子书</h2>
+      </div>
+      <p class="lead-sm">五本著作已出版英文电子书，经 PublishDrive 发行，在 Amazon Kindle 与 Apple Books 上架，Google Play Books 依 Raon Book 登记信息提供。每个封面都链接到已确认的商店页面。</p>
+      <ul class="ebook-grid">
+        <li class="ebook" data-cat="ai">
+          <span class="cover"><img src="/assets/books/en-winner-takes-the-answer.jpg" alt="《Winner Takes the Answer》封面" width="600" height="900" loading="lazy"></span>
+          <h3>Winner Takes the Answer</h3>
+          <p class="sub">韩文版：AI 승자독식（AI 赢家通吃）</p>
+          <p class="meta">Raonbook Plus · 2026 · <span class="nowrap">ISBN 979-11-24852-09-5</span></p>
+          <p class="links"><a href="https://www.amazon.com/dp/B0HNVVHRCD" target="_blank" rel="noopener">Amazon Kindle ↗</a><a href="https://books.apple.com/us/book/winner-takes-the-answer/id6825653993" target="_blank" rel="noopener">Apple Books ↗</a></p>
+        </li>
+        <li class="ebook" data-cat="ai">
+          <span class="cover"><img src="/assets/books/en-ai-native-marketing.jpg" alt="《AI-Native Marketing》封面" width="600" height="900" loading="lazy"></span>
+          <h3>AI-Native Marketing</h3>
+          <p class="sub">韩文版：AI 마케팅 패러다임（AI 原生营销）</p>
+          <p class="meta">Raon Book · 2026 · <span class="nowrap">ISBN 979-11-24852-01-9</span></p>
+          <p class="links"><a href="https://www.amazon.com/dp/B0HM81NGSM" target="_blank" rel="noopener">Amazon Kindle ↗</a><a href="https://books.apple.com/us/book/ai-native-marketing/id6820114344" target="_blank" rel="noopener">Apple Books ↗</a><a href="https://play.google.com/store/books/details/Jace_Shim_AI_Native_Marketing?id=_T8XEgAAQBAJ" target="_blank" rel="noopener">Google Play ↗</a></p>
+        </li>
+        <li class="ebook" data-cat="stablecoin">
+          <span class="cover"><img src="/assets/books/en-target-money.jpg" alt="《Target Money》封面" width="600" height="900" loading="lazy"></span>
+          <h3>Target Money</h3>
+          <p class="sub">韩文版：타겟 머니（目标货币）</p>
+          <p class="meta">Raon Book · 2026 · <span class="nowrap">ISBN 979-11-24852-04-0</span></p>
+          <p class="links"><a href="https://www.amazon.com/dp/B0HJWGPH7L" target="_blank" rel="noopener">Amazon Kindle ↗</a><a href="https://books.apple.com/us/book/target-money/id6812307627" target="_blank" rel="noopener">Apple Books ↗</a><a href="https://play.google.com/store/books/details/Jace_Shim_Target_Money?id=nIUNEgAAQBAJ" target="_blank" rel="noopener">Google Play ↗</a></p>
+        </li>
+        <li class="ebook" data-cat="stablecoin">
+          <span class="cover"><img src="/assets/books/en-dollar-on-chain.jpg" alt="《Dollar on Chain》封面" width="600" height="900" loading="lazy"></span>
+          <h3>Dollar on Chain</h3>
+          <p class="sub">英文修订扩充版</p>
+          <p class="meta">Raon Book · 2026 · <span class="nowrap">ISBN 979-11-99890-62-6</span></p>
+          <p class="links"><a href="https://www.amazon.com/dp/B0H2HB5XG3" target="_blank" rel="noopener">Amazon Kindle ↗</a><a href="https://books.apple.com/us/book/dollar-on-chain/id6771671463" target="_blank" rel="noopener">Apple Books ↗</a></p>
+        </li>
+        <li class="ebook" data-cat="bizmodel">
+          <span class="cover"><img src="/assets/books/en-rule-breakers.jpg" alt="《RULE BREAKERS》封面" width="600" height="900" loading="lazy"></span>
+          <h3>RULE BREAKERS</h3>
+          <p class="sub">韩文版：비즈니스 모델 혁신（商业模式创新）</p>
+          <p class="meta">Raon Book · 2026 · <span class="nowrap">ISBN 979-11-24852-00-2</span></p>
+          <p class="links"><a href="https://www.amazon.com/dp/B0HJVY7TVV" target="_blank" rel="noopener">Amazon Kindle ↗</a><a href="https://books.apple.com/us/book/rule-breakers/id6812310062" target="_blank" rel="noopener">Apple Books ↗</a><a href="https://play.google.com/store/books/details/Jace_Shim_RULE_BREAKERS?id=YoUNEgAAQBAJ" target="_blank" rel="noopener">Google Play ↗</a></p>
+        </li>
+      </ul>
+    </section>
 
     <div class="contact-line">
       <p>演讲、企业咨询与授课邀约，欢迎来信，确认后回复。</p>
@@ -292,6 +345,7 @@
         <ul class="foot-list">
           <li><a href="/zh/">Home</a></li>
           <li><a href="/zh/about.html">About</a></li>
+          <li><a href="/zh/research/">Focus Areas</a></li>
           <li><a href="/zh/frameworks/">Frameworks</a></li>
           <li><a href="/zh/books.html">Books</a></li>
           <li><a href="/zh/papers/">Papers</a></li>

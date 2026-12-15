@@ -19,7 +19,13 @@
 <meta property="og:url" content="https://jaceshim.com/en/papers/">
 <meta property="og:image" content="https://jaceshim.com/jace-shim.jpg">
 <meta property="og:locale" content="en_US">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="msapplication-TileColor" content="#0082C8">
+<meta name="msapplication-TileImage" content="/favicon-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -35,6 +41,7 @@
     <nav class="nav" id="site-nav" aria-label="Main menu">
       <a href="/en.html">Home</a>
       <a href="/en/about.html">About</a>
+      <a href="/research/">Focus Areas</a>
       <a href="/frameworks/">Frameworks</a>
       <a href="/en/books.html">Books</a>
       <a href="/en/papers/" aria-current="page">Papers</a>
@@ -55,7 +62,6 @@
       <h1>Papers</h1>
       <p class="lead">Structural questions that practice and markets had not resolved, framed as hypotheses and tested against data and cases. The research continues on answer-washing in ESG information, competitiveness in the AI era, and stablecoin design; the working papers, the KCI-indexed journal articles and the models proposed here sit together.</p>
     </section>
-
     <div class="filters" data-filters="#papers" data-unit=" papers" data-all-label="All" role="group" aria-label="논문 분류">
       <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
       <button class="filter" type="button" data-filter="esg" aria-pressed="false">ESG</button>
@@ -64,7 +70,12 @@
       <button class="filter" type="button" data-filter="bizmodel" aria-pressed="false">Business model</button>
       <span class="filter-status" aria-live="polite"></span>
     </div>
-
+    <p class="filter-note" hidden
+       data-note-all="<b>All 27 papers</b> — working papers, a KCI-indexed journal article and the models they propose, in one index. Press a field to keep only its research; each entry shows the fields it belongs to."
+       data-note-esg="<b>ESG · 7 papers</b> — sustainability disclosure and third-party assurance, supply-chain evidence, and what happens to ESG information inside AI answers. <span class='q'>Answer-washing and A²C² also belong to AI, so they stay at the top of the AI tab.</span>"
+       data-note-ai="<b>AI · 4 papers</b> — generative engine optimisation, the citation gap, and marketing strategy when the answer rather than the link is the interface. <span class='q'>Answer-washing and A²C² also belong to ESG.</span>"
+       data-note-stablecoin="<b>Stablecoin · 17 papers</b> — settlement and payment models, two design white papers, and the design of conditional payment and evidence."
+       data-note-bizmodel="<b>Business model · 4 papers</b> — how the way a company creates and delivers value changes when the technology underneath it changes."></p>
     <div id="papers">
       <article class="pub" data-cat="esg ai">
         <div class="yr">2026</div>
@@ -310,7 +321,6 @@
         <div class="doi"></div>
       </article>
     </div>
-
     <div class="contact-line">
       <p>Questions about a paper, or a request to cite or interview, can come by email.</p>
       <a href="/en/contact.html">Get in touch →</a>
@@ -340,6 +350,7 @@
         <ul class="foot-list">
           <li><a href="/en.html">Home</a></li>
           <li><a href="/en/about.html">About</a></li>
+          <li><a href="/research/">Focus Areas</a></li>
           <li><a href="/frameworks/">Frameworks</a></li>
           <li><a href="/en/books.html">Books</a></li>
           <li><a href="/en/papers/">Papers</a></li>

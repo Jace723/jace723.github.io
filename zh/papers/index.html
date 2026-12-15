@@ -19,7 +19,13 @@
 <meta property="og:url" content="https://jaceshim.com/zh/papers/">
 <meta property="og:image" content="https://jaceshim.com/jace-shim.jpg">
 <meta property="og:locale" content="zh_CN">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230082c8'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial,sans-serif' font-size='18' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="msapplication-TileColor" content="#0082C8">
+<meta name="msapplication-TileImage" content="/favicon-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -33,9 +39,10 @@
 <header class="site-head">
   <div class="headbar">
     <a class="brand" href="/zh/">Jace Shim</a>
-    <nav class="nav" id="site-nav" aria-label="Main menu">
+    <nav class="nav" id="site-nav" aria-label="主菜单">
       <a href="/zh/">Home</a>
       <a href="/zh/about.html">About</a>
+      <a href="/zh/research/">Focus Areas</a>
       <a href="/zh/frameworks/">Frameworks</a>
       <a href="/zh/books.html">Books</a>
       <a href="/zh/papers/" aria-current="page">Papers</a>
@@ -56,7 +63,6 @@
       <h1>Papers</h1>
       <p class="lead">把实务与市场中长期未解的结构性问题立为假设，用数据与案例进行分析与验证的研究成果。研究围绕 ESG 信息在 AI 回答中的失真（Answer-washing）、AI 时代的竞争力以及稳定币设计持续展开，工作论文、KCI 收录期刊论文与提出的理论模型都在这里。</p>
     </section>
-
     <div class="filters" data-filters="#papers" data-unit=" 篇" data-all-label="全部" role="group" aria-label="论文分类">
       <button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button>
       <button class="filter" type="button" data-filter="esg" aria-pressed="false">ESG</button>
@@ -65,7 +71,12 @@
       <button class="filter" type="button" data-filter="bizmodel" aria-pressed="false">商业模式</button>
       <span class="filter-status" aria-live="polite"></span>
     </div>
-
+    <p class="filter-note" hidden
+       data-note-all="<b>全部 27 篇</b> —— 工作论文、KCI 收录期刊论文与提出的理论模型汇总在一份清单里。点击领域标签只保留该领域的研究，每篇论文下方标出它所属的领域。"
+       data-note-esg="<b>ESG · 7 篇</b> —— 可持续披露与第三方验证、供应链证据，以及 ESG 信息进入 AI 回答后的变化。 <span class='q'>Answer-washing 与 A²C² 同时属于 AI 领域，因此在 AI 标签下也排在最前。</span>"
+       data-note-ai="<b>AI · 4 篇</b> —— 生成式引擎优化（GEO）与引用差距，以及 AI 时代的营销与竞争力研究。 <span class='q'>Answer-washing 与 A²C² 也同时属于 ESG 领域。</span>"
+       data-note-stablecoin="<b>稳定币 · 17 篇</b> —— 支付与结算模型、两份设计白皮书，以及条件支付与证据的设计。"
+       data-note-bizmodel="<b>商业模式 · 4 篇</b> —— 技术改变时，企业创造与传递价值的结构如何随之改变。"></p>
     <div id="papers">
       <article class="pub" data-cat="esg ai">
         <div class="yr">2026</div>
@@ -311,7 +322,6 @@
         <div class="doi"></div>
       </article>
     </div>
-
     <div class="contact-line">
       <p>关于论文的提问、引用或采访邀约，欢迎来信。</p>
       <a href="/zh/contact.html">联系我们 →</a>
@@ -341,6 +351,7 @@
         <ul class="foot-list">
           <li><a href="/zh/">Home</a></li>
           <li><a href="/zh/about.html">About</a></li>
+          <li><a href="/zh/research/">Focus Areas</a></li>
           <li><a href="/zh/frameworks/">Frameworks</a></li>
           <li><a href="/zh/books.html">Books</a></li>
           <li><a href="/zh/papers/">Papers</a></li>
