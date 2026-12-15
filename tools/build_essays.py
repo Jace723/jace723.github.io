@@ -176,7 +176,10 @@ def build_ko():
         ("", "stablecoin", "준비금–유통 피드백 모델 <span class=\"lg\">영문</span>", "../stablecoin/reserve-distribution-feedback-model.html", "개념 · 모형", "결제망의 수요가 국채 시장으로 전달되고, 그 수익이 다시 유통을 밀어 올리는 경로를 다룹니다."),
     ]
     for date, cat, title, href, kind, note in concepts:
-        parts.append(ko_entry(date, cat, title, href, kind, note, "이 사이트의 원문 (영문)"))
+        label = "이 사이트의 원문"
+        if "sustainability-assurance-korea-ko" not in href:
+            label = "이 사이트의 원문 (영문)"
+        parts.append(ko_entry(date, cat, title, href, kind, note, label))
     parts.append("      </section>")
 
     parts.append('      <section class="shelf-group" id="ch-english">')
