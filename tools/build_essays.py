@@ -136,10 +136,10 @@ def build_ko():
     parts.append('      <section class="shelf-group" id="ch-insight-b">')
     parts.append('        <header class="group-head">')
     parts.append("          <h2>INSIGHT B 칼럼</h2>")
-    parts.append("          <p>(주)더솔루션컴퍼니비 인사이트 아카이브에 실린 칼럼 최신분. 각 글의 핵심을 짚은 코멘트와 원문 링크를 함께 남깁니다. 전체 아카이브는 <a href=\"https://tscbgroup.com/insight-b\" target=\"_blank\" rel=\"noopener\">tscbgroup.com/insight-b ↗</a>에 있습니다.</p>")
+    parts.append("          <p>(주)더솔루션컴퍼니비 인사이트 아카이브에 실린 칼럼 최신분. 각 글의 핵심을 짚은 코멘트와 원문 링크를 함께 남깁니다. 전체 아카이브는 <a href=\"https://tscbgroup.com/insight-b?lang=ko\" target=\"_blank\" rel=\"noopener\">tscbgroup.com/insight-b ↗</a>에 있습니다.</p>")
     parts.append("        </header>")
     for date, cat, title, slug, note in INSIGHT_B_KO:
-        parts.append(ko_entry(date, cat, title, "%s?post=%s" % (INSIGHT, slug), "칼럼 · INSIGHT B", note, "원문 보기"))
+        parts.append(ko_entry(date, cat, title, "%s?post=%s&lang=ko" % (INSIGHT, slug), "칼럼 · INSIGHT B", note, "원문 보기"))
     parts.append("      </section>")
 
     parts.append('      <section class="shelf-group" id="ch-remember">')
@@ -266,10 +266,10 @@ def build_zh():
     parts.append('      <section class="shelf-group" id="ch-insight-b">')
     parts.append('        <header class="group-head">')
     parts.append("          <h2>INSIGHT B 专栏</h2>")
-    parts.append("          <p>（株）The Solution Company B 网站洞察档案中的最新专栏，附要点评论与原文链接。全部档案见 <a href=\"https://tscbgroup.com/insight-b\" target=\"_blank\" rel=\"noopener\">tscbgroup.com/insight-b ↗</a>。（韩文原文）</p>")
+    parts.append("          <p>（株）The Solution Company B 网站洞察档案中的最新专栏，附要点评论与原文链接。全部档案见 <a href=\"https://tscbgroup.com/insight-b?lang=zh\" target=\"_blank\" rel=\"noopener\">tscbgroup.com/insight-b ↗</a>。（韩文原文）</p>")
     parts.append("        </header>")
     for date, cat, title, slug, note in ZH_INSIGHT:
-        parts.append(zh_entry(date, cat, title, "%s?post=%s" % (INSIGHT, slug), "专栏 · INSIGHT B", note, "阅读原文（韩文）"))
+        parts.append(zh_entry(date, cat, title, "%s?post=%s&lang=zh" % (INSIGHT, slug), "专栏 · INSIGHT B", note, "阅读原文（韩文）"))
     parts.append("      </section>")
 
     parts.append('      <section class="shelf-group" id="ch-remember">')
