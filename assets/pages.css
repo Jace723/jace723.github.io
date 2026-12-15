@@ -284,10 +284,24 @@ details p { font-size: 0.95rem; line-height: 1.8; }
 .notice {
   background: var(--paper-tint);
   border: 1px solid var(--rule-soft);
+  border-left: 3px solid var(--accent);
   border-radius: 8px;
   padding: 1rem 1.2rem;
   font-size: 0.95rem;
+  line-height: 1.75;
+  color: #374151;
 }
+.notice b {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1F2937;
+  margin-bottom: 0.35rem;
+}
+.notice a { color: var(--accent); }
+.notice strong { color: #1F2937; }
 
 /* 5. Tables --------------------------------------------------------------- */
 .table-wrap { overflow-x: auto; margin: 1rem 0; }
