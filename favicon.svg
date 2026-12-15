@@ -4,10 +4,37 @@
       <stop offset="0" stop-color="#1E9BD8"/>
       <stop offset="1" stop-color="#0072B2"/>
     </linearGradient>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="14.465" x2="0" y2="49.535">
+      <stop offset="0" stop-color="#FBFEFF"/>
+      <stop offset="0.55" stop-color="#F4FAFF"/>
+      <stop offset="1" stop-color="#DFEEF9"/>
+    </linearGradient>
+    <g id="js"><path d="M16.2 49.535Q10.408 49.535 7.284 46.594Q4.16 43.652 4.16 38.18V35.489H12.916V38.271Q12.916 39.913 13.726 40.802Q14.535 41.691 16.04 41.691Q17.545 41.691 18.355 40.802Q19.164 39.913 19.164 38.271V15.012H28.65V38.453Q28.65 43.789 25.424 46.662Q22.197 49.535 16.2 49.535Z"/><path d="M45.36 49.535Q40.663 49.535 37.402 48.167Q34.141 46.799 32.454 44.143Q30.766 41.486 30.766 37.678H39.728Q39.796 39.046 40.515 40.027Q41.233 41.007 42.498 41.532Q43.764 42.056 45.474 42.056Q46.979 42.056 48.097 41.68Q49.214 41.304 49.841 40.631Q50.468 39.958 50.468 39.069Q50.468 38.248 49.875 37.632Q49.282 37.017 48.051 36.561Q46.82 36.105 44.904 35.74L41.529 35.101Q36.604 34.166 34.004 31.635Q31.405 29.104 31.405 25.319Q31.405 22.081 33.161 19.641Q34.916 17.201 38.04 15.833Q41.164 14.465 45.292 14.465Q49.533 14.465 52.589 15.81Q55.644 17.155 57.332 19.686Q59.019 22.218 59.133 25.775H50.422Q50.263 23.996 48.929 22.97Q47.595 21.944 45.474 21.944Q44.152 21.944 43.126 22.32Q42.099 22.696 41.518 23.346Q40.936 23.996 40.936 24.863Q40.936 25.684 41.461 26.254Q41.985 26.824 43.114 27.246Q44.243 27.667 45.999 27.987L48.735 28.488Q51.654 29.036 53.763 29.879Q55.872 30.723 57.218 31.932Q58.563 33.14 59.202 34.736Q59.84 36.333 59.84 38.362Q59.84 41.919 58.141 44.416Q56.442 46.913 53.204 48.224Q49.966 49.535 45.36 49.535Z"/></g>
+    <clipPath id="plate"><rect width="64" height="64" rx="12.16"/></clipPath>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.25"/>
+    </filter>
+    <filter id="hair" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0.12"/>
+    </filter>
+    <filter id="rimb" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0.4"/>
+    </filter>
+    <mask id="hi" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <use href="#js" fill="#fff"/>
+      <use href="#js" fill="#000" transform="translate(0 0.55)"/>
+    </mask>
+    <mask id="bs" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <use href="#js" fill="#fff"/>
+      <use href="#js" fill="#000" transform="translate(0 -0.7)"/>
+    </mask>
   </defs>
   <rect width="64" height="64" rx="12.16" fill="url(#bg)"/>
-  <g transform="matrix(0.022803 0 0 -0.022803 3.133872 48.988124)" fill="#FFFFFF">
-    <path d="M573 -24Q319 -24 182 105Q45 234 45 474V592H429V470Q429 398 464.5 359Q500 320 566 320Q632 320 667.5 359Q703 398 703 470V1490H1119V462Q1119 228 977.5 102Q836 -24 573 -24Z"/>
-    <path d="M1851.8 -24Q1645.8 -24 1502.8 36Q1359.8 96 1285.8 212.5Q1211.8 329 1211.8 496H1604.8Q1607.8 436 1639.3 393Q1670.8 350 1726.3 327Q1781.8 304 1856.8 304Q1922.8 304 1971.8 320.5Q2020.8 337 2048.3 366.5Q2075.8 396 2075.8 435Q2075.8 471 2049.8 498Q2023.8 525 1969.8 545Q1915.8 565 1831.8 581L1683.8 609Q1467.8 650 1353.8 761Q1239.8 872 1239.8 1038Q1239.8 1180 1316.8 1287Q1393.8 1394 1530.8 1454Q1667.8 1514 1848.8 1514Q2034.8 1514 2168.8 1455Q2302.8 1396 2376.8 1285Q2450.8 1174 2455.8 1018H2073.8Q2066.8 1096 2008.3 1141Q1949.8 1186 1856.8 1186Q1798.8 1186 1753.8 1169.5Q1708.8 1153 1683.3 1124.5Q1657.8 1096 1657.8 1058Q1657.8 1022 1680.8 997Q1703.8 972 1753.3 953.5Q1802.8 935 1879.8 921L1999.8 899Q2127.8 875 2220.3 838Q2312.8 801 2371.8 748Q2430.8 695 2458.8 625Q2486.8 555 2486.8 466Q2486.8 310 2412.3 200.5Q2337.8 91 2195.8 33.5Q2053.8 -24 1851.8 -24Z"/>
+  <g clip-path="url(#plate)">
+  <g filter="url(#soft)" opacity="0.38"><use href="#js" fill="#04263D" transform="translate(0.4 1.25)"/></g>
+  <g filter="url(#hair)" opacity="0.32"><use href="#js" fill="#0B4E7B" transform="translate(0 1)"/></g>
+  <use href="#js" fill="url(#face)"/>
+  <g mask="url(#bs)" opacity="0.22"><rect width="64" height="64" fill="#0B4A76"/></g>
+  <g mask="url(#hi)" opacity="1"><rect width="64" height="64" fill="#FFFFFF"/></g>
   </g>
 </svg>
