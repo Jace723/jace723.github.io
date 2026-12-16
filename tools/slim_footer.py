@@ -12,9 +12,9 @@ import re
 from pathlib import Path
 
 LEAD = {
-    "kr": "다양한 채널에서 변화하는 세상에 대한 생각을 접해 보실 수 있습니다.",
-    "en": "Follow ongoing perspectives on a changing world across these channels.",
-    "zh": "欢迎通过以下渠道关注关于时代变化的思考与观察。",
+    "kr": "심준규의 칼럼과 에세이 등 다양한 글을 각 채널에서 접하실 수 있습니다.",
+    "en": "Read Jace Shim's columns, essays, and notes across each of his writing channels.",
+    "zh": "可在以下各平台阅读沈俊圭撰写的专栏、随笔与研究笔记等各类文章。",
 }
 
 FREE = re.compile(r'<footer class="site-foot">.*?</footer>', re.S)

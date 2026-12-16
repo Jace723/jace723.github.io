@@ -37,12 +37,12 @@ FOOT = {
     "en": dict(brand="Business scholar and consultant",
                note="Consulting · speaking · research",
                channels="Channels",
-               lead="Follow ongoing perspectives on a changing world across these channels.",
+               lead="Read Jace Shim's columns, essays, and notes across each of his writing channels.",
                legal="© 2026 Jace Shim"),
     "zh": dict(brand="沈俊圭 · 经营学者、顾问",
                note="咨询 · 演讲 · 研究",
                channels="Channels",
-               lead="欢迎通过以下渠道关注关于时代变化的思考与观察。",
+               lead="可在以下各平台阅读沈俊圭撰写的专栏、随笔与研究笔记等各类文章。",
                legal="© 2026 沈俊圭 (Jace Shim)"),
 }
 
