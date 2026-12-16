@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Local preview: serve the repo and shoot footers (desktop/mobile) plus the
-research/ko.html 구성 안내 section.  Usage: python3 tools/shot_footer.py OUTDIR [BASE]
+research/ko.html 프레임워크와 논문 section.  Usage: python3 tools/shot_footer.py OUTDIR [BASE]
 """
 import functools
 import sys
