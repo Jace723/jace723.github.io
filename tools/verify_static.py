@@ -12,7 +12,8 @@ from pathlib import Path
 from urllib.parse import urlparse, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["Home", "About", "Frameworks", "Books", "Papers", "Essays", "Contact"]
+ORDER = ["Home", "About", "Focus Areas", "Frameworks", "Books", "Papers", "Essays", "Contact"]
+CHANNELS = ["LinkedIn", "Substack", "Medium", "Brunch", "Tistory", "Telegram"]
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "param", "source", "track", "wbr"}
 
@@ -85,12 +86,13 @@ def check_nav(text):
     labels = [l.strip() for l in labels]
     if labels != ORDER:
         return ["nav order is %s" % labels]
-    fm = re.search(r'<p class="foot-label" id="foot-pages">Pages</p>\s*<ul class="foot-list">(.*?)</ul>', text, re.S)
+    # the footer carries only the outside channels; the page list lives in the nav above
+    fm = re.search(r'<nav class="foot-channels"[^>]*>(.*?)</nav>', text, re.S)
     if not fm:
-        return ["no footer pages group"]
+        return ["no footer channels band"]
     flabels = [l.strip() for l in re.findall(r'<li><a [^>]*>([^<]+)</a></li>', fm.group(1))]
-    if flabels != ORDER:
-        return ["footer order is %s" % flabels]
+    if flabels != CHANNELS:
+        return ["footer channels are %s" % flabels]
     return []
 
 

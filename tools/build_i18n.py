@@ -36,11 +36,13 @@ LBL = {"ko": "KR", "en": "EN", "zh": "中文"}
 FOOT = {
     "en": dict(brand="Business scholar and consultant",
                note="Consulting · speaking · research",
-               groups=("Pages", "Focus areas", "Channels"),
+               channels="Channels",
+               lead="Follow ongoing perspectives on a changing world across these channels.",
                legal="© 2026 Jace Shim"),
     "zh": dict(brand="沈俊圭 · 经营学者、顾问",
                note="咨询 · 演讲 · 研究",
-               groups=("Pages", "Focus areas", "Channels"),
+               channels="Channels",
+               lead="欢迎通过以下渠道关注关于时代变化的思考与观察。",
                legal="© 2026 沈俊圭 (Jace Shim)"),
 }
 
@@ -117,42 +119,26 @@ def header(lang, section):
 def footer(lang, section):
     p = PATHS[lang]
     f = FOOT[lang]
-    pages = "\n".join('          <li><a href="%s">%s</a></li>' % (p[k], l) for l, k in NAV)
-    research_items = [("ESG", "/research/#esg"), ("Stablecoin", "/stablecoin/"),
-                      ("AI Marketing", "/research/#ai-marketing"),
-                      ("Business Models", "/research/#business-model-innovation")]
-    research = "\n".join('          <li><a href="%s">%s</a></li>' % (u, l) for l, u in research_items)
     return f"""<footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
       <a class="foot-brand" href="{p['home']}">Jace Shim<span>{f['brand']}</span></a>
       <p class="foot-note">{f['note']} <a href="mailto:junkyushim@gmail.com">junkyushim@gmail.com</a></p>
     </div>
-    <div class="foot-groups">
-      <nav class="foot-group" aria-labelledby="foot-pages">
-        <p class="foot-label" id="foot-pages">{f['groups'][0]}</p>
-        <ul class="foot-list">
-{pages}
-        </ul>
-      </nav>
-      <nav class="foot-group" aria-labelledby="foot-focus">
-        <p class="foot-label" id="foot-focus">{f['groups'][1]}</p>
-        <ul class="foot-list">
-{research}
-        </ul>
-      </nav>
-      <nav class="foot-group" aria-labelledby="foot-channels">
-        <p class="foot-label" id="foot-channels">{f['groups'][2]}</p>
-        <ul class="foot-list">
-          <li><a class="ext" href="https://www.linkedin.com/in/jaceshim/">LinkedIn</a></li>
-          <li><a class="ext" href="https://jaceshim.substack.com/">Substack</a></li>
-          <li><a class="ext" href="https://medium.com/@junkyushim">Medium</a></li>
-          <li><a class="ext" href="https://brunch.co.kr/@jaceshim">Brunch</a></li>
-          <li><a class="ext" href="https://jaceshim.tistory.com">Tistory</a></li>
-          <li><a class="ext" href="https://t.me/insight_b_daily">Telegram</a></li>
-        </ul>
-      </nav>
-    </div>
+    <nav class="foot-channels" aria-labelledby="foot-channels">
+      <div class="foot-channels-lead">
+        <p class="foot-label" id="foot-channels">{f['channels']}</p>
+        <p class="foot-lead">{f['lead']}</p>
+      </div>
+      <ul class="foot-links">
+        <li><a class="ext" href="https://www.linkedin.com/in/jaceshim/">LinkedIn</a></li>
+        <li><a class="ext" href="https://jaceshim.substack.com/">Substack</a></li>
+        <li><a class="ext" href="https://medium.com/@junkyushim">Medium</a></li>
+        <li><a class="ext" href="https://brunch.co.kr/@jaceshim">Brunch</a></li>
+        <li><a class="ext" href="https://jaceshim.tistory.com">Tistory</a></li>
+        <li><a class="ext" href="https://t.me/insight_b_daily">Telegram</a></li>
+      </ul>
+    </nav>
     <p class="foot-legal">{f['legal']}</p>
   </div>
 </footer>
