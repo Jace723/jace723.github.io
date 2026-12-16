@@ -1044,6 +1044,13 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 .foot-links .ext::after { content: " ↗"; color: var(--muted-2); font-size: 0.9em; }
 .foot-legal { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--rule-soft); font-size: 0.76rem; line-height: 1.7; color: var(--muted-2); }
 
+/* below a wide desktop the lead gets too narrow for two columns, so the band stacks */
+@media (max-width: 1020px) {
+  .foot-channels { grid-template-columns: 1fr; }
+  .foot-label { grid-column: auto; }
+  .foot-links { justify-content: flex-start; padding-top: 0.25rem; }
+}
+
 /* 14. Responsive ----------------------------------------------------------- */
 @media (max-width: 900px) {
   .feature-grid { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: clamp(1.4rem, 3.5vw, 2.4rem); }
