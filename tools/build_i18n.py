@@ -126,10 +126,8 @@ def footer(lang, section):
       <p class="foot-note">{f['note']} <a href="mailto:junkyushim@gmail.com">junkyushim@gmail.com</a></p>
     </div>
     <nav class="foot-channels" aria-labelledby="foot-channels">
-      <div class="foot-channels-lead">
-        <p class="foot-label" id="foot-channels">{f['channels']}</p>
-        <p class="foot-lead">{f['lead']}</p>
-      </div>
+      <p class="foot-label" id="foot-channels">{f['channels']}</p>
+      <p class="foot-lead">{f['lead']}</p>
       <ul class="foot-links">
         <li><a class="ext" href="https://www.linkedin.com/in/jaceshim/">LinkedIn</a></li>
         <li><a class="ext" href="https://jaceshim.substack.com/">Substack</a></li>
