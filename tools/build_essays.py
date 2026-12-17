@@ -10,17 +10,31 @@ INSIGHT = "https://tscbgroup.com/insight-b"
 RC = "https://connect.rememberapp.co.kr"
 LI = "https://www.linkedin.com"
 
+# Per-post tweaks: a different source label, or an extra link beside the source
+INSIGHT_B_META = {
+    ("2026.12.17", "krw-stablecoin-law-faq-2026"): {"label": "원문 전체 보기"},
+    ("2026.12.16", "심준규의-esg-모델링42-멈춰-있는-자원의-재발견下-비어-있는-주차-공간을-수익으로-바꾸는-구조"): {
+        "extra": [("https://www.linkedin.com/feed/update/urn:li:share:7538750079441088512/?actorCompanyId=5275978", "링크드인")],
+    },
+}
 
-def ko_entry(date, cat, title, href, kind, note, src_label, src_href=None):
+
+def ko_entry(date, cat, title, href, kind, note, src_label, src_href=None, extra=None):
+    """One archive row. `note` may hold several paragraphs split by a blank line;
+    `extra` adds further links (href, label) after the source link."""
     src = src_href or href
+    paras = "".join("<p>%s</p>" % p.strip() for p in note.split("\n\n") if p.strip())
+    tail = ""
+    for extra_href, extra_label in (extra or []):
+        tail += ' · <a href="%s" target="_blank" rel="noopener">%s ↗</a>' % (extra_href, extra_label)
     parts = [
         '      <article class="pub two" data-cat="%s">' % cat,
         '        <div class="yr">%s</div>' % date,
         "        <div>",
         "          <h3><a href=\"%s\"%s>%s</a></h3>" % (href, ' target="_blank" rel="noopener"' if href.startswith("http") else "", title),
         "          <p class=\"venue\"><span class=\"kind\">%s</span></p>" % kind,
-        '          <div class="note"><p>%s</p></div>' % note,
-        '          <p class="src"><a href="%s" target="_blank" rel="noopener">%s ↗</a></p>' % (src, src_label),
+        '          <div class="note">%s</div>' % paras,
+        '          <p class="src"><a href="%s" target="_blank" rel="noopener">%s ↗</a>%s</p>' % (src, src_label, tail),
         "        </div>",
         "      </article>",
     ]
@@ -32,6 +46,11 @@ def zh_entry(date, cat, title, href, kind, note, src_label, src_href=None):
 
 
 INSIGHT_B_KO = [
+    # 2026-12-17 stablecoin FAQ — two paragraphs and a full-text label
+    ("2026.12.17", "stablecoin", "원화 스테이블코인 법제화 FAQ, 은행 과반 컨소시엄과 15% 출자 한도를 실무 관점에서 정리하다", "krw-stablecoin-law-faq-2026",
+     "금융위원회 제정안(2026.11.24)과 유동수 의원 대표 발의안(11.26)이 원화 스테이블코인을 '디지털지급토큰'이라는 이름으로 규율한다. 발행은 금융위원회 인가와 자기자본 50억 원 이상이 조건이고, 제도 도입 초기에는 은행 지분 합계가 과반인 컨소시엄만 허용된다. 은행법의 15% 출자 한도 탓에 과반을 채우려면 은행 네 곳 이상의 참여가 필요하다. 준비자산 100% 이상 예치·신탁, 보유자의 상환 청구권, 이자 지급 금지가 함께 담겼고, 12월 17일 현재 정무위 법안심사소위 문턱을 넘지 못해 연내 통과는 어려운 상황이다.\n\n제도의 출발점은 누가 발행하느냐지만, 실제 경쟁은 어디서 쓰이느냐에서 갈린다. 이자를 줄 수 없고 준비자산을 100% 이상 쌓아야 하는 구조에서 발행사의 수익은 운용 수익과 결제 수수료뿐이므로, 지분 계산보다 결제 접점과 정산 흐름의 설계가 먼저다."),
+    ("2026.12.16", "esg", "[심준규의 ESG 모델링42] 멈춰 있는 자원의 재발견 下 — 비어 있는 주차 공간을 수익으로 바꾸는 구조", "심준규의-esg-모델링42-멈춰-있는-자원의-재발견下-비어-있는-주차-공간을-수익으로-바꾸는-구조",
+     "평일 낮 만차와 주말 공차를 오가는 오피스 주차장에서 출발한다. 도심 주차난은 공간이 아니라 시간의 연결 문제이고, 비어 있는 시간을 예약으로 연결하면 새 땅을 사지 않고도 매출이 생긴다."),
     ("2026.12.14", "bizmodel", "고과 한 등급에 수억 원, 왜 성과급이 클수록 조직은 시끄러워질까", "year-end-bonus-gap-kpi-transparency-2026",
      "성과급 격차가 커질수록 조직의 논쟁은 금액에서 기준으로 옮겨간다. 등급을 가르는 근거가 공개되지 않으면 같은 성과도 사람마다 다른 점수로 돌아온다."),
     ("2026.12.12", "ai", "AI를 막았더니 절반이 0점, 자소서까지 없앤 기업들의 속내", "ai-hiring-zero-score-verification-2026",
@@ -139,7 +158,10 @@ def build_ko():
     parts.append("          <p>(주)더솔루션컴퍼니비 인사이트 아카이브에 실린 칼럼 최신분. 각 글의 핵심을 짚은 코멘트와 원문 링크를 함께 남깁니다. 전체 아카이브는 <a href=\"https://tscbgroup.com/insight-b?lang=ko\" target=\"_blank\" rel=\"noopener\">tscbgroup.com/insight-b ↗</a>에 있습니다.</p>")
     parts.append("        </header>")
     for date, cat, title, slug, note in INSIGHT_B_KO:
-        parts.append(ko_entry(date, cat, title, "%s?post=%s&lang=ko" % (INSIGHT, slug), "칼럼 · INSIGHT B", note, "원문 보기"))
+        href = "%s?post=%s&lang=ko" % (INSIGHT, slug)
+        meta = INSIGHT_B_META.get((date, slug), {})
+        parts.append(ko_entry(date, cat, title, href, "칼럼 · INSIGHT B", note,
+                              meta.get("label", "원문 보기"), extra=meta.get("extra")))
     parts.append("      </section>")
 
     parts.append('      <section class="shelf-group" id="ch-remember">')
@@ -185,7 +207,7 @@ def build_ko():
     parts.append('      <section class="shelf-group" id="ch-english">')
     parts.append('        <header class="group-head">')
     parts.append("          <h2>영문 에세이</h2>")
-    parts.append("          <p>영문 에세이는 <a href=\"en.html\">Essays &amp; Strategy Notes</a>에 따로 모아 둡니다. Substack(<a href=\"https://jaceshim.substack.com/\" target=\"_blank\" rel=\"noopener\">jaceshim.substack.com ↗</a>)과 Medium(<a href=\"https://medium.com/@junkyushim\" target=\"_blank\" rel=\"noopener\">@junkyushim ↗</a>)에 먼저 올라갑니다.</p>")
+    parts.append("          <p>영문 에세이는 <a href=\"en.html\">Essays</a>에 따로 모아 둡니다. Substack(<a href=\"https://jaceshim.substack.com/\" target=\"_blank\" rel=\"noopener\">jaceshim.substack.com ↗</a>)과 Medium(<a href=\"https://medium.com/@junkyushim\" target=\"_blank\" rel=\"noopener\">@junkyushim ↗</a>)에 먼저 올라갑니다.</p>")
     parts.append("        </header>")
     parts.append(ko_entry("2026.12.08", "ai", "Seoul’s Digital Gatekeepers Have a New Enemy: Your AI Assistant", "seoul-digital-gatekeepers-ai-assistant.html",
                           "영문 에세이", "플랫폼이 외부 AI 비서를 막는 이유를 검색 광고의 지대와 싸이월드·블랙베리의 실패에 견주어 읽습니다.", "이 사이트의 원문 (영문)"))
@@ -312,7 +334,7 @@ def build_zh():
     parts.append('      <section class="shelf-group" id="ch-english">')
     parts.append('        <header class="group-head">')
     parts.append("          <h2>英文随笔</h2>")
-    parts.append("          <p>英文随笔另见 <a href=\"/essays/en.html\">Essays &amp; Strategy Notes</a>，先发布在 <a href=\"https://jaceshim.substack.com/\" target=\"_blank\" rel=\"noopener\">Substack ↗</a> 与 <a href=\"https://medium.com/@junkyushim\" target=\"_blank\" rel=\"noopener\">Medium ↗</a>。</p>")
+    parts.append("          <p>英文随笔另见 <a href=\"/essays/en.html\">Essays</a>，先发布在 <a href=\"https://jaceshim.substack.com/\" target=\"_blank\" rel=\"noopener\">Substack ↗</a> 与 <a href=\"https://medium.com/@junkyushim\" target=\"_blank\" rel=\"noopener\">Medium ↗</a>。</p>")
     parts.append("        </header>")
     parts.append(zh_entry("2026.12.08", "ai", "Seoul’s Digital Gatekeepers Have a New Enemy: Your AI Assistant", "/essays/seoul-digital-gatekeepers-ai-assistant.html",
                           "英文随笔", "平台为什么阻止外部AI助理——与搜索广告的地租、Cyworld与BlackBerry的失败相比较。", "本站原文（英文）"))
