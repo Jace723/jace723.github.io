@@ -96,7 +96,28 @@
     window.setTimeout(function () { copyBtn.focus(); }, 30);
   }
 
+  var copyTimer = null;
+
+  function sayCopied(button) {
+    var strings = t();
+    var tip = button.querySelector('.share-tip');
+    button.classList.add('is-copied');
+    if (tip) tip.textContent = strings.copied;
+    if (copyTimer) window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(function () {
+      button.classList.remove('is-copied');
+      if (tip) tip.textContent = '';
+    }, 1800);
+  }
+
   document.addEventListener('click', function (e) {
+    var copyBtn = e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (copyBtn) {
+      e.preventDefault();
+      var target = copyBtn.getAttribute('data-url') || window.location.href.split('#')[0];
+      copyText(target, function () { sayCopied(copyBtn); });
+      return;
+    }
     var trigger = e.target.closest ? e.target.closest('[data-wechat]') : null;
     if (trigger) {
       e.preventDefault();

@@ -11,9 +11,24 @@ from pathlib import Path
 
 from i18n_content import (BOOKS, SHELF_GROUPS, PAPER_EN_OVERRIDE, PAPER_EN_TITLE,
                           PAPER_VENUE_EN, PAPER_VENUE_ZH, PAPER_ZH)
+from brand_icons import svg as brand_svg
+from share_row import row as share_row
 
 ORIGIN = "https://jaceshim.com"
 ROOT = Path(".")
+
+FOOT_CHANNELS = [
+    ("https://www.linkedin.com/in/jaceshim/", "LinkedIn", "linkedin"),
+    ("https://jaceshim.substack.com/", "Substack", "substack"),
+    ("https://medium.com/@junkyushim", "Medium", "medium"),
+    ("https://brunch.co.kr/@jaceshim", "Brunch", "brunch"),
+    ("https://jaceshim.tistory.com", "Tistory", "tistory"),
+    ("https://jaceshim-insight.blogspot.com/", "Blogger", "blogger"),
+    ("https://t.me/insight_b_daily", "Telegram", "telegram"),
+]
+FOOT_LINKS = "\n".join(
+    '        <li><a href="%s" target="_blank" rel="noopener">%s<span>%s</span></a></li>'
+    % (url, brand_svg(icon, cls="foot-ico"), name) for url, name, icon in FOOT_CHANNELS)
 
 PATHS = {
     "ko": {"home": "/", "about": "/about.html", "books": "/books.html", "papers": "/papers/",
@@ -129,12 +144,7 @@ def footer(lang, section):
       <p class="foot-label" id="foot-channels">{f['channels']}</p>
       <p class="foot-lead">{f['lead']}</p>
       <ul class="foot-links">
-        <li><a class="ext" href="https://www.linkedin.com/in/jaceshim/">LinkedIn</a></li>
-        <li><a class="ext" href="https://jaceshim.substack.com/">Substack</a></li>
-        <li><a class="ext" href="https://medium.com/@junkyushim">Medium</a></li>
-        <li><a class="ext" href="https://brunch.co.kr/@jaceshim">Brunch</a></li>
-        <li><a class="ext" href="https://jaceshim.tistory.com">Tistory</a></li>
-        <li><a class="ext" href="https://t.me/insight_b_daily">Telegram</a></li>
+{FOOT_LINKS}
       </ul>
     </nav>
     <p class="foot-legal">{f['legal']}</p>
@@ -807,12 +817,9 @@ def page_frameworks_zh():
     toc = "".join('<a href="%s">%s</a>' % (h, l) for l, h in c["toc"])
     ai, st, es = c["ai"], c["stable"], c["esg"]
     badge, ftitle, fen, fdesc, fgo, fhref = ai["feature"]
-    share_block = """<section class="share" aria-label="分享"><h2>分享</h2><div class="share-links">
-<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjaceshim.com%2Fzh%2Fframeworks%2F" target="_blank" rel="noopener">LinkedIn</a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjaceshim.com%2Fzh%2Fframeworks%2F" target="_blank" rel="noopener">Facebook</a>
-<a href="https://x.com/intent/post?url=https%3A%2F%2Fjaceshim.com%2Fzh%2Fframeworks%2F&amp;text=%E6%B2%88%E4%BF%8A%E5%9C%AD%E7%9A%84%E6%88%98%E7%95%A5%E6%A1%86%E6%9E%B6" target="_blank" rel="noopener">X</a>
-<button type="button" data-url="https://jaceshim.com/zh/frameworks/" onclick="navigator.clipboard.writeText(this.dataset.url).then(function(){this.textContent='链接已复制'}).catch(function(){prompt('请复制链接',this.dataset.url)})">复制链接</button>
-</div></section>"""
+    share_block = ('<section class="share" aria-label="分享">\n<h2>分享</h2>\n'
+                   + share_row("zh", "https://jaceshim.com/zh/frameworks/", "沈俊圭的战略框架")
+                   + '\n</section>')
     body = f"""<div class="wrap page-head-wrap">
   <section class="page-head">
     <h1>Frameworks</h1>

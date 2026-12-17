@@ -363,21 +363,7 @@ html:has(.toc) main section[id] { scroll-margin-top: calc(var(--head-h, 66px) + 
 .share { border-top: 1px solid var(--rule-soft); }
 .share h2 { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 0.7rem; }
 .share h2::before { display: none; }
-.share-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.share-links a, .share-links button {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--rule-soft);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--ink-2);
-  font: 600 0.82rem var(--sans);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
-}
-.share-links a:hover, .share-links button:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+/* the marks themselves are styled once, in site.css */
 
 .btn, .button, .button-link {
   display: inline-flex;
@@ -766,9 +752,11 @@ body.en-home .share-bar a:hover, body.en-home .share-bar button:hover { color: v
 .site-foot .foot-note a { color: var(--accent); }
 .site-foot .foot-label { color: var(--muted-2); }
 .site-foot .foot-lead { color: var(--ink-2); }
-.site-foot .foot-links { list-style: none; margin: 0; }
+.site-foot .foot-links { list-style: none; margin: 1.05rem 0 0; }
 .site-foot .foot-links a { color: var(--ink-2); }
 .site-foot .foot-links a:hover { color: var(--accent); }
+.site-foot .foot-links .foot-ico { color: var(--muted-2); }
+.site-foot .foot-links a:hover .foot-ico { color: var(--accent); }
 .site-foot .foot-legal { color: var(--muted-2); }
 
 /* page header box on the framework hubs — same measure as the other menu pages */

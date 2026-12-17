@@ -8,18 +8,13 @@ bar get a compact one just above the footer.
 """
 import re
 from pathlib import Path
-from urllib.parse import quote
 
 import qrcode
 import qrcode.image.svg
 
-ROOT = Path(__file__).resolve().parent.parent
+from share_row import heading, row
 
-STRINGS = {
-    "ko": {"share": "공유하기", "copy": "링크 복사"},
-    "en": {"share": "Share", "copy": "Copy link"},
-    "zh": {"share": "分享", "copy": "复制链接"},
-}
+ROOT = Path(__file__).resolve().parent.parent
 
 EXTRA_SHARE = [
     "index.html", "en.html", "zh/index.html",
@@ -65,12 +60,8 @@ def qr_svg(url):
 
 
 def channels(url, title, lang):
-    wa = "https://wa.me/?text=" + quote(title + " " + url, safe="")
-    return (
-        '<a href="%s" target="_blank" rel="noopener">WhatsApp</a>\n'
-        '<button type="button" data-wechat data-url="%s">WeChat</button>'
-        % (wa, url)
-    )
+    """The six icon buttons of one page's share row (marks from brand_icons)."""
+    return row(lang, url, title)
 
 
 def add_script_tag(text):
@@ -108,18 +99,12 @@ def main():
                 print("NO-SECTION", rel)
                 continue
             block = m.group(0)
-            new_block = block
-            x = re.search(r'<a href="https://x\.com/intent/post\?[^"]*"[^>]*>[^<]*</a>', new_block)
-            add = channels(url, title, lang)
-            if x:
-                new_block = new_block[: x.end()] + "\n" + add + new_block[x.end():]
-            else:
-                new_block = new_block.replace("</div>", "\n" + add + "\n</div>", 1)
-            new_block = new_block.replace(
-                "</section>",
-                '\n<div class="share-qr" hidden aria-hidden="true">%s</div>\n</section>' % qr_svg(url),
-                1,
-            )
+            head = re.search(r"<h2>(.*?)</h2>", block, re.S)
+            new_block = (
+                '<section class="share share-bar" aria-label="%s"><h2>%s</h2>\n%s\n'
+                '<div class="share-qr" hidden aria-hidden="true">%s</div></section>'
+            ) % (heading(lang), head.group(1) if head else heading(lang),
+                 channels(url, title, lang), qr_svg(url))
             text = text.replace(block, new_block, 1)
             text = add_script_tag(text)
             p.write_text(text, encoding="utf-8")
@@ -127,23 +112,10 @@ def main():
             continue
 
         if rel in EXTRA_SHARE:
-            s = STRINGS[lang]
             block = (
-                '<div class="wrap">\n<section class="share share-bar" aria-label="%s"><h2>%s</h2><div class="share-links">\n'
-                '<a href="https://www.linkedin.com/sharing/share-offsite/?url=%s" target="_blank" rel="noopener">LinkedIn</a>\n'
-                '<a href="https://www.facebook.com/sharer/sharer.php?u=%s" target="_blank" rel="noopener">Facebook</a>\n'
-                '<a href="https://x.com/intent/post?url=%s&amp;text=%s" target="_blank" rel="noopener">X</a>\n'
-                "%s\n"
-                '<button type="button" data-url="%s" onclick="navigator.clipboard.writeText(this.dataset.url).then(()=>{this.textContent=\'%s\'}).catch(()=>{prompt(\'%s\',this.dataset.url)})">%s</button>\n'
-                '</div>\n<div class="share-qr" hidden aria-hidden="true">%s</div></section>\n</div>\n'
-            ) % (
-                s["share"], s["share"],
-                quote(url, safe=""), quote(url, safe=""),
-                quote(url, safe=""), quote(title, safe=""),
-                channels(url, title, lang),
-                url, s["copy"], s["copy"], s["copy"],
-                qr_svg(url),
-            )
+                '<div class="wrap">\n<section class="share share-bar" aria-label="%s"><h2>%s</h2>\n'
+                '%s\n<div class="share-qr" hidden aria-hidden="true">%s</div></section>\n</div>\n'
+            ) % (heading(lang), heading(lang), channels(url, title, lang), qr_svg(url))
             idx = text.find('<footer class="site-foot">')
             if idx == -1:
                 print("NO-FOOTER", rel)
