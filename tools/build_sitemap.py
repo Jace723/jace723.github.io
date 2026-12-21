@@ -40,6 +40,7 @@ DETAIL = [
     "/stablecoin/side-value-catcher.html",
     "/essays/seoul-digital-gatekeepers-ai-assistant.html",
     "/essays/ai-token-economy-analogy.html",
+    "/essays/ai-agent-organization-2026.html",
 ]
 
 
