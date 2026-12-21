@@ -39,6 +39,7 @@ DETAIL = [
     "/stablecoin/four-vectors-of-trust.html", "/stablecoin/exogenous-value-monetization.html",
     "/stablecoin/side-value-catcher.html",
     "/essays/seoul-digital-gatekeepers-ai-assistant.html",
+    "/essays/ai-token-economy-analogy.html",
 ]
 
 
