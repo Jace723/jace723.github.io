@@ -41,6 +41,7 @@ DETAIL = [
     "/essays/seoul-digital-gatekeepers-ai-assistant.html",
     "/essays/ai-token-economy-analogy.html",
     "/essays/ai-agent-organization-2026.html",
+    "/essays/stablecoin-corporate-treasury-2026.html",
 ]
 
 
