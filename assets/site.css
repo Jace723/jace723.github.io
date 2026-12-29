@@ -1449,7 +1449,9 @@ html.ny-open, body.ny-open { overflow: hidden; }
   cursor: pointer;
   transition: background 0.2s var(--ease);
 }
+.ny-dialog:focus { outline: none; }
 .ny-x:hover { background: #fff; }
+.ny-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ny-actions {
   display: flex;
   align-items: center;

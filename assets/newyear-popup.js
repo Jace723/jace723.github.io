@@ -57,7 +57,7 @@
     var overlay = document.createElement("div");
     overlay.className = "ny-overlay";
     overlay.innerHTML =
-      '<div class="ny-dialog" role="dialog" aria-modal="true" aria-labelledby="ny-title">' +
+      '<div class="ny-dialog" role="dialog" aria-modal="true" aria-labelledby="ny-title" tabindex="-1">' +
         '<h2 id="ny-title" class="vh"></h2>' +
         '<button type="button" class="ny-x" aria-label="">' +
           '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
@@ -105,7 +105,7 @@
     document.body.appendChild(overlay);
     document.documentElement.classList.add("ny-open");
     document.body.classList.add("ny-open");
-    overlay.querySelector(".ny-x").focus();
+    overlay.querySelector(".ny-dialog").focus();
   }
 
   if (document.readyState === "loading") {
