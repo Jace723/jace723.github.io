@@ -1389,3 +1389,111 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 }
 .wx-close:hover { color: var(--ink); }
 
+
+/* 15. New Year 2027 popup — warm ivory · champagne gold ---------------------- */
+html.ny-open, body.ny-open { overflow: hidden; }
+.ny-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 1.75rem);
+  background: rgba(246, 242, 233, 0.78);
+  -webkit-backdrop-filter: blur(10px) saturate(110%);
+  backdrop-filter: blur(10px) saturate(110%);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ny-dialog {
+  position: relative;
+  width: min(432px, 100%);
+  margin: auto;
+  padding: 10px 10px 4px;
+  border: 1px solid rgba(196, 162, 92, 0.5);
+  border-radius: 6px;
+  background: #fcfaf5;
+  box-shadow: 0 34px 76px -32px rgba(122, 99, 52, 0.3), 0 2px 10px rgba(122, 99, 52, 0.06);
+}
+.ny-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease);
+}
+.ny-card:hover { opacity: 0.94; }
+.ny-card img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 168px);
+  max-height: calc(100dvh - 168px);
+  margin: 0 auto;
+  border-radius: 3px;
+}
+.ny-x {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(184, 145, 68, 0.55);
+  border-radius: 999px;
+  background: rgba(252, 250, 245, 0.94);
+  color: #b89144;
+  box-shadow: 0 2px 6px rgba(122, 99, 52, 0.12);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.ny-dialog:focus { outline: none; }
+.ny-x:hover { background: #f3e8ce; color: #8f6f2e; }
+.ny-x:focus-visible { outline: 2px solid #c4a25c; outline-offset: 2px; }
+.ny-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.35rem 0.6rem;
+}
+.ny-today {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: #7a6a4a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ny-today:hover { color: #3f3624; }
+.ny-today:focus-visible { outline: 2px solid #c4a25c; outline-offset: 2px; }
+.ny-close {
+  cursor: pointer;
+  font-family: inherit;
+  background: #b89144;
+  border-color: #b89144;
+  color: #fff;
+}
+.ny-close:hover { background: #a07d37; border-color: #a07d37; }
+.ny-close:focus-visible { outline: 2px solid #b89144; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .ny-dialog { padding: 8px 8px 2px; border-radius: 4px; }
+  .ny-card img { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
+  .ny-x { top: 16px; right: 16px; width: 32px; height: 32px; }
+  .ny-actions { padding: 0.6rem 0.2rem 0.45rem; }
+}
