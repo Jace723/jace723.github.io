@@ -183,6 +183,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   white-space: nowrap;
 }
 .brand:hover { color: var(--accent-dark); }
+/* brushed signature mark in the header (brand-jaceshim-signature.png, 465×160) */
+.brand-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  transition: opacity 0.2s var(--ease);
+}
+.brand:hover .brand-logo { opacity: 0.78; }
 
 .nav {
   position: relative;
@@ -1079,6 +1087,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
   :root { --fs-brand: 1.12rem; --fs-nav: 0.7rem; }
   .headbar { gap: 0.7rem; }
   .brand { font-size: var(--fs-brand); }
+  .brand-logo { height: 32px; }
   .nav { gap: 0.5rem; font-size: var(--fs-nav); letter-spacing: 0.02em; }
   .lang { font-size: var(--fs-nav); }
 }
@@ -1089,6 +1098,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 
   .headbar { gap: 0.5rem; padding: 0 1rem; }
   .brand { font-size: var(--fs-brand); }
+  .brand-logo { height: 30px; }
   .head-tools { margin-left: auto; gap: 0.55rem; }
   .head-tools .lang { padding-right: 0.6rem; border-right: 1px solid var(--rule); }
   .nav-toggle {
@@ -1226,6 +1236,7 @@ body.nav-open .nav-toggle-bars i:nth-child(3) { top: 5px; transform: rotate(-45d
 @media (max-width: 380px) {
   :root { --fs-brand: 1.06rem; }
   .brand { font-size: var(--fs-brand); }
+  .brand-logo { height: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
